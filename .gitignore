@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Moi truong ao
+.venv/
+venv/
+
+# Thong tin bao mat
+.env
+.env.*
+!.env.example
+
+# Database
+*.sqlite3
+*.dump
+*.backup
+*.bak
+
+# Django
+media/
+staticfiles/
+
+# Testing
+.pytest_cache/
+.coverage
+
+# VS Code
+.vscode/
+
+# File tam
+*.log
+.DS_Store
+Thumbs.db
+
+backup_loai_san/
+backup_truoc_nhap_giay/

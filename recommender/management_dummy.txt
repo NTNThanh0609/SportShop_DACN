@@ -1,0 +1,1 @@
+Chuc nang danh gia ngoai tuyen duoc mo ta trong docs/DANH_GIA.md.

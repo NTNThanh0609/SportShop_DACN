@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Gợi ý theo nhu cầu{% endblock %}
+{% block content %}
+<div class="page-heading center"><div class="eyebrow">GỢI Ý SẢN PHẨM</div><h1>Chọn sản phẩm đúng nhu cầu</h1><p>Hệ thống lọc điều kiện bắt buộc, tính điểm ưu tiên, trả tối đa 3 lựa chọn kèm lý do.</p></div>
+<div class="recommend-layout"><div class="panel"><form action="{% url 'recommender:results' %}" method="post" id="recommend-form">{% csrf_token %}
+  {% if form.non_field_errors %}<div class="notice error">{{ form.non_field_errors }}</div>{% endif %}
+  <div class="form-group"><label for="id_kind">Loại sản phẩm *</label>{{ form.kind }}{{ form.kind.errors }}</div>
+  <div class="form-group"><label for="id_budget">Ngân sách tối đa (VNĐ) *</label>{{ form.budget }}{{ form.budget.errors }}</div>
+  <div id="racket-questions" class="question-group"><h3>🏸 Nhu cầu về vợt cầu lông</h3>
+    <div class="form-group"><label for="id_level">Trình độ ưu tiên</label>{{ form.level }}{{ form.level.errors }}</div>
+    <div class="form-group"><label for="id_purpose">Mục đích ưu tiên</label>{{ form.purpose }}{{ form.purpose.errors }}</div>
+  </div>
+  <div id="shoes-questions" class="question-group" hidden><h3>👟 Nhu cầu về giày thể thao</h3>
+    <div class="form-group"><label for="id_size">Kích cỡ *</label>{{ form.size }}{{ form.size.errors }}</div>
+    <div class="form-group"><label for="id_surface">Loại sân *</label>{{ form.surface }}{{ form.surface.errors }}</div>
+    <div class="form-group"><label for="id_collar">Kiểu cổ ưu tiên</label>{{ form.collar }}{{ form.collar.errors }}</div>
+    <div class="form-group"><label for="id_material">Chất liệu ưu tiên</label>{{ form.material }}{{ form.material.errors }}</div>
+  </div>
+  <button class="btn btn-full">✨ Xem sản phẩm phù hợp</button>
+</form></div>
+<aside class="recommend-aside"><h2>Cách hoạt động</h2><div class="step"><b>01</b><span>Chọn nhóm sản phẩm</span></div><div class="step"><b>02</b><span>Nhập yêu cầu bắt buộc và sở thích</span></div><div class="step"><b>03</b><span>Lọc SKU theo giá, cỡ, loại sân và tồn kho</span></div><div class="step"><b>04</b><span>Xếp hạng theo tiêu chí ưu tiên và giải thích</span></div><p class="muted small">Điểm không phải xác suất bạn sẽ thích sản phẩm. Không có sản phẩm đáp ứng, hệ thống không tự bỏ điều kiện.</p></aside></div>
+{% endblock %}

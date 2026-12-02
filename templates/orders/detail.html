@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Đơn #{{ order.id }}{% endblock %}
+{% block content %}
+<p><a href="{% url 'orders:list' %}">← Danh sách đơn hàng</a></p>
+<div class="page-heading"><div class="eyebrow">CHI TIẾT ĐƠN</div><h1>Đơn hàng #{{ order.id }}</h1><p>Đặt lúc {{ order.created_at|date:'d/m/Y H:i' }} • <strong>{{ order.get_status_display }}</strong></p></div>
+<div class="cart-layout"><div class="panel"><h2>Sản phẩm đã đặt</h2>
+  <div class="table-scroll"><table><tr><th>Sản phẩm (lúc đặt)</th><th>SKU</th><th>Số lượng</th><th>Đơn giá lúc đặt</th><th>Thành tiền</th></tr>
+  {% for item in order.items.all %}<tr><td>{{ item.product_name }}</td><td>{{ item.sku_snapshot }}{% if item.size_snapshot %} / {{ item.size_snapshot }}{% endif %}</td><td>{{ item.quantity }}</td><td>{{ item.unit_price|floatformat:0 }} đ</td><td>{{ item.subtotal|floatformat:0 }} đ</td></tr>{% endfor %}</table></div>
+  {% if order.status == 'pending' %}<form method="post" action="{% url 'orders:cancel' order.pk %}" onsubmit="return confirm('Bạn chắc chắn muốn hủy đơn?')">{% csrf_token %}<button class="btn btn-danger">Hủy đơn (hoàn kho)</button></form>{% endif %}
+</div>
+<div class="panel summary"><h3>Thông tin nhận</h3><p>{{ order.recipient_name }}<br>{{ order.phone }}<br>{{ order.address }}</p><p class="muted small">{{ order.note }}</p><hr><div class="summary-row"><span>Phương thức</span><strong>COD (mô phỏng)</strong></div><div class="summary-row"><span>Trạng thái</span><strong>{{ order.get_status_display }}</strong></div><div class="summary-row"><strong>Tổng</strong><strong class="price">{{ order.total|floatformat:0 }} đ</strong></div></div></div>
+{% endblock %}

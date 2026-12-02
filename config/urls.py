@@ -1,0 +1,13 @@
+from django.contrib import admin
+from django.urls import include, path
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', include('catalog.urls')),
+    path('accounts/', include('accounts.urls')),
+    path('cart/', include('cart.urls')),
+    path('orders/', include('orders.urls')),
+    path('recommend/', include('recommender.urls')),
+]
+admin.site.site_header = 'SportShop - Quan tri cua hang'
+admin.site.site_title = 'SportShop Admin'

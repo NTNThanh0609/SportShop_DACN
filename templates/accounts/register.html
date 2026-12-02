@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Đăng ký{% endblock %}
+{% block content %}
+<div class="auth-wrap"><div class="panel"><div class="eyebrow">TÀI KHOẢN</div><h1>Đăng ký</h1><p class="muted">Tạo tài khoản khách hàng để đặt và theo dõi đơn.</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn btn-full">Tạo tài khoản</button></form>
+<p>Đã có tài khoản? <a href="{% url 'accounts:login' %}">Đăng nhập</a></p></div></div>
+{% endblock %}

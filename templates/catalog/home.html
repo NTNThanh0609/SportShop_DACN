@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Trang chủ{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">ĐỒ ÁN WEBSITE THƯƠNG MẠI ĐIỆN TỬ</div>
+    <h1>Chọn đúng dụng cụ.<br><em>Chơi đúng phong cách.</em></h1>
+    <p>Khám phá vợt cầu lông, giày đá bóng và nhận gợi ý dựa trên nhu cầu thực tế, kèm lời giải thích rõ ràng.</p>
+    <div class="hero-actions"><a href="{% url 'recommender:form' %}" class="btn">✨ Tìm sản phẩm phù hợp</a><a href="{% url 'catalog:products' %}" class="btn btn-ghost">Xem sản phẩm →</a></div>
+    <div class="hero-points"><span>✓ Lọc theo ngân sách</span><span>✓ Đúng kích cỡ & loại sân</span><span>✓ Gợi ý có giải thích</span></div>
+  </div>
+  <div class="hero-art" aria-hidden="true"><span>🏸</span><span>⚽</span><b>SPORT<br>SHOP</b></div>
+</section>
+<section class="section"><div class="section-heading"><div><div class="eyebrow">DANH MỤC</div><h2>Lựa chọn theo môn thể thao</h2></div></div>
+  <div class="category-grid">
+    {% for category in categories %}<a class="category-card" href="{% url 'catalog:products' %}?category={{ category.slug }}"><span class="category-emoji">{% if category.slug == 'racket' %}🏸{% else %}⚽{% endif %}</span><div><h3>{{ category.name }}</h3><p>{{ category.sport_name }}</p></div><span class="arrow">→</span></a>{% empty %}<p>Hãy chạy lệnh tạo dữ liệu mẫu trước.</p>{% endfor %}
+  </div>
+</section>
+<section class="section"><div class="section-heading"><div><div class="eyebrow">SẢN PHẨM</div><h2>Khám phá sản phẩm</h2></div><a href="{% url 'catalog:products' %}" class="text-link">Xem tất cả →</a></div>
+  <div class="product-grid">{% for product in products %}{% include 'catalog/_card.html' %}{% empty %}<p>Chưa có dữ liệu. Hãy chạy <code>python manage.py seed_demo</code>.</p>{% endfor %}</div>
+</section>
+<section class="cta-strip"><div><h2>Chưa biết chọn loại nào?</h2><p>Trả lời vài câu hỏi để hệ thống lọc, xếp hạng và giải thích sản phẩm phù hợp.</p></div><a class="btn btn-light" href="{% url 'recommender:form' %}">Nhận gợi ý ngay →</a></section>
+{% endblock %}

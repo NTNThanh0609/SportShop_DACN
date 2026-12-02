@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Đơn hàng{% endblock %}
+{% block content %}
+<div class="page-heading"><div class="eyebrow">ĐƠN HÀNG</div><h1>Lịch sử đặt hàng</h1></div>
+<div class="panel table-scroll"><table><thead><tr><th>Mã đơn</th><th>Ngày đặt</th><th>Trạng thái</th><th>Tổng tiền</th><th>Chi tiết</th></tr></thead><tbody>{% for order in orders %}<tr><td>#{{ order.id }}</td><td>{{ order.created_at|date:'d/m/Y H:i' }}</td><td><span class="status">{{ order.get_status_display }}</span></td><td>{{ order.total|floatformat:0 }} đ</td><td><a href="{% url 'orders:detail' order.id %}">Xem →</a></td></tr>{% empty %}<tr><td colspan="5">Bạn chưa có đơn hàng.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

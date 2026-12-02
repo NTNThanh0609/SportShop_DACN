@@ -1,0 +1,326 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+
+<p>
+    <a class="text-link" href="{% url 'catalog:products' %}">
+        ← Trở lại danh sách sản phẩm
+    </a>
+</p>
+
+<div class="detail-layout">
+
+    <!-- KHU VUC ANH SAN PHAM -->
+    {% if use_color_picker %}
+
+    <div class="detail-visual product-gallery">
+
+        <div class="gallery-stage">
+            <img
+                id="gallery-main-image"
+                src="{{ main_image }}"
+                alt="{{ product.name }}"
+            >
+            <span id="gallery-fallback" hidden>
+                {{ product.emoji }}
+            </span>
+        </div>
+
+        <div class="gallery-thumbs">
+            {% for color in color_options %}
+                {% if color.image %}
+                <button
+                    type="button"
+                    class="gallery-thumb"
+                    data-color="{{ color.name }}"
+                    aria-pressed="false"
+                    aria-label="Xem ảnh màu {{ color.name }}"
+                >
+                    <img
+                        src="{{ color.image }}"
+                        alt="{{ product.name }} - {{ color.name }}"
+                    >
+                </button>
+                {% endif %}
+            {% endfor %}
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <div class="detail-visual">
+        {% if product.image_url %}
+        <img
+            src="{{ product.image_url }}"
+            alt="{{ product.name }}"
+        >
+        {% else %}
+        <span>{{ product.emoji }}</span>
+        {% endif %}
+    </div>
+
+    {% endif %}
+
+
+    <!-- THONG TIN SAN PHAM -->
+    <section class="detail-copy">
+
+        <div class="eyebrow">
+            {{ product.category.name }}
+        </div>
+
+        <h1>{{ product.name }}</h1>
+
+        <p class="muted">
+            Thương hiệu:
+            {{ product.brand|default:"Chưa cập nhật" }}
+        </p>
+
+        <p>{{ product.description }}</p>
+
+
+        <!-- GIAO DIEN CHON MAU -->
+        {% if use_color_picker %}
+
+        <form
+            method="post"
+            action="{% url 'cart:add' %}"
+            class="panel form-panel"
+            id="color-buy-form"
+        >
+            {% csrf_token %}
+
+            {{ variants_data|json_script:"product-variant-data" }}
+
+            <input
+                type="hidden"
+                name="variant_id"
+                id="selected-variant-id"
+                value=""
+            >
+
+            <p class="selected-price" id="chosen-price">
+                Chọn màu và kích cỡ
+            </p>
+
+            <p class="muted small" id="chosen-sku">
+                Chưa chọn kích cỡ
+            </p>
+
+            <label>
+                Màu sắc:
+                <strong id="chosen-color"></strong>
+            </label>
+
+            <div class="color-options">
+
+                {% for color in color_options %}
+
+                <button
+                    type="button"
+                    class="color-choice"
+                    data-color="{{ color.name }}"
+                    data-image="{{ color.image }}"
+                    aria-pressed="false"
+                >
+                    {% if color.image %}
+                    <img
+                        src="{{ color.image }}"
+                        alt=""
+                        loading="lazy"
+                    >
+                    {% endif %}
+
+                    <span>{{ color.name }}</span>
+                </button>
+
+                {% endfor %}
+
+            </div>
+
+            <label>Kích cỡ / loại sân</label>
+
+            <div
+                class="size-options"
+                id="size-options"
+            ></div>
+
+            <p
+                id="selection-notice"
+                class="muted small"
+                aria-live="polite"
+            ></p>
+
+            <label for="qty">Số lượng</label>
+
+            <input
+                id="qty"
+                type="number"
+                name="quantity"
+                min="1"
+                max="100"
+                value="1"
+                required
+            >
+
+            <button
+                type="submit"
+                class="btn btn-full"
+                id="add-button"
+                disabled
+            >
+                Thêm vào giỏ hàng
+            </button>
+
+        </form>
+
+
+        <!-- GIAO DIEN CU CHO SAN PHAM CHUA CO MAU -->
+        {% else %}
+
+        <h3>Chọn biến thể (SKU)</h3>
+
+        <form
+            method="post"
+            action="{% url 'cart:add' %}"
+            class="panel form-panel"
+        >
+            {% csrf_token %}
+
+            <label for="variant">
+                Kích cỡ / Loại sân / Giá bán
+            </label>
+
+            <select name="variant_id" id="variant" required>
+                <option value="">-- Chọn biến thể --</option>
+
+                {% for v in product.variants.all %}
+                <option
+                    value="{{ v.pk }}"
+                    {% if v.stock < 1 %}disabled{% endif %}
+                >
+                    {{ v.sku }}
+
+                    {% if v.size %}
+                    • Size {{ v.size }}
+                    {% endif %}
+
+                    {% if v.surface %}
+                    • {{ v.surface }}
+                    {% endif %}
+
+                    {% if v.option %}
+                    • {{ v.option }}
+                    {% endif %}
+
+                    — {{ v.price|floatformat:0 }}đ
+                    — Còn {{ v.stock }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <label for="qty">Số lượng</label>
+
+            <input
+                id="qty"
+                type="number"
+                name="quantity"
+                min="1"
+                max="100"
+                value="1"
+                required
+            >
+
+            <button type="submit" class="btn btn-full">
+                Thêm vào giỏ hàng
+            </button>
+
+        </form>
+
+        {% endif %}
+
+
+        <!-- THONG SO SAN PHAM -->
+        {% if product.features %}
+
+        <div class="panel">
+            <h3>Thông số & thuộc tính</h3>
+
+            {% if product.category.slug == 'racket' %}
+
+            <p>
+                Trọng lượng:
+                {{ product.features.racket_weight_grams|default:"Chưa có" }} g
+            </p>
+
+            <p>
+                Độ cứng:
+                {{ product.features.racket_flex|default:"Chưa có" }}
+            </p>
+
+            <p>
+                Điểm cân bằng:
+                {{ product.features.racket_balance|default:"Chưa có" }}
+            </p>
+
+            <p>
+                Trình độ phù hợp:
+                {{ product.features.racket_levels|join:", "|default:"Chưa rõ" }}
+            </p>
+
+            <p>
+                Mục đích:
+                {{ product.features.racket_purposes|join:", "|default:"Chưa rõ" }}
+            </p>
+
+            {% else %}
+
+            <p>
+                Kiểu cổ:
+                {{ product.features.shoe_collar|default:"Chưa rõ" }}
+            </p>
+
+            <p>
+                Chất liệu:
+                {{ product.features.shoe_material|default:"Chưa rõ" }}
+            </p>
+
+            {% endif %}
+
+            <p class="muted small">
+                Căn cứ nhãn gợi ý:
+                {{ product.features.label_evidence|default:"Chưa cập nhật" }}
+            </p>
+
+            {% if product.source_url %}
+            <p>
+                <a
+                    href="{{ product.source_url }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Nguồn thông số ↗
+                </a>
+            </p>
+            {% endif %}
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+{% if use_color_picker %}
+<script
+    defer
+    src="{% static 'js/product-colors.js' %}"
+></script>
+{% endif %}
+
+{% endblock %}

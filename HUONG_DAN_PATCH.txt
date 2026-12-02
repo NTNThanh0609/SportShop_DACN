@@ -1,0 +1,34 @@
+# Patch them 2 danh muc cho trang Goi y - SportShop
+
+## Pham vi
+Patch cho MA NGUON GOC SportShop_DACN_VSCode (Django 5.2), them:
+- volleyball-shoes -> Giay bong chuyen
+- badminton-shoes -> Giay cau long
+Gia su 2 danh muc da duoc tao trong database hien tai voi slug dung nhu tren.
+Cac loai giay cung dung bo loc size, surface (IC/TF/FG), collar, material.
+Patch khong them du lieu san pham hay SKU, khong sua schema database.
+
+## Cai dat tren Windows PowerShell
+1. Mo VS Code tai C:\DACN\SportShop\SportShop_DACN_VSCode (chua manage.py).
+2. Sao luu 6 tep truoc khi chen patch (neu da tu chinh sua).
+3. Giai nen ZIP TRUC TIEP vao thu muc chua manage.py; chon ghi de 6 tep goc.
+4. Chay:
+   & "C:\DACN\SportShop_DACN_VSCode\.venv\Scripts\python.exe" manage.py check
+   & "C:\DACN\SportShop_DACN_VSCode\.venv\Scripts\python.exe" manage.py shell -c "from recommender.forms import CATEGORIES; print(CATEGORIES)"
+5. Reload website /recommend/ va Ctrl + Shift + R.
+6. Test: python manage.py test recommender (voi dung .venv; account PostgreSQL co CREATEDB tam thoi neu can).
+
+## Luu y du lieu
+Website loc theo ProductVariant (SKU) co stock>0 va is_active, product is_active,
+product.category.slug khop, price<=budget, size/surface khop.
+Neu chua co san pham voi SKU du dieu kien thi chon danh muc moi se khong co ket qua.
+Giay bong chuyen/cau long hien su dung bo thich ung cua giay da bong de demo.
+Do an nghien cuu chinh thuc can thiet ke thong so nhu dem giay, do bam, ho tro di chuyen ngang.
+
+## Files
+recommender/forms.py
+recommender/services.py
+recommender/tests.py
+static/js/main.js
+templates/recommender/form.html
+templates/recommender/results.html

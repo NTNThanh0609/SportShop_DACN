@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}So sánh sản phẩm{% endblock %}
+{% block content %}
+<div class="page-heading"><div class="eyebrow">SO SÁNH</div><h1>So sánh sản phẩm</h1><p>So sánh tối đa ba sản phẩm cùng nhóm, theo cùng tiêu chí.</p></div>
+<div class="table-scroll"><table class="comparison"><tr><th>Tiêu chí</th>{% for p in products %}<th>{{ p.name }}</th>{% endfor %}</tr>
+  <tr><td>Danh mục</td>{% for p in products %}<td>{{ p.category.name }}</td>{% endfor %}</tr>
+  <tr><td>Thương hiệu</td>{% for p in products %}<td>{{ p.brand|default:'—' }}</td>{% endfor %}</tr>
+  <tr><td>Giá từ</td>{% for p in products %}<td>{% if p.min_price is not None %}{{ p.min_price|floatformat:0 }} đ{% else %}Tạm hết{% endif %}</td>{% endfor %}</tr>
+  {% if products.0.category.slug == 'racket' %}
+    <tr><td>Trình độ phù hợp</td>{% for p in products %}<td>{{ p.features.racket_levels|join:', '|default:'Chưa có' }}</td>{% endfor %}</tr>
+    <tr><td>Mục đích</td>{% for p in products %}<td>{{ p.features.racket_purposes|join:', '|default:'Chưa có' }}</td>{% endfor %}</tr>
+    <tr><td>Trọng lượng</td>{% for p in products %}<td>{{ p.features.racket_weight_grams|default:'Chưa có' }} g</td>{% endfor %}</tr>
+  {% else %}
+    <tr><td>Kiểu cổ</td>{% for p in products %}<td>{{ p.features.shoe_collar|default:'Chưa có' }}</td>{% endfor %}</tr>
+    <tr><td>Chất liệu</td>{% for p in products %}<td>{{ p.features.shoe_material|default:'Chưa có' }}</td>{% endfor %}</tr>
+    <tr><td>SKU / Cỡ / Sân</td>{% for p in products %}<td>{% for v in p.variants.all %}{% if v.stock > 0 and v.is_active %}<div class="small">{{ v.size }} {{ v.surface }} — {{ v.price|floatformat:0 }} đ</div>{% endif %}{% endfor %}</td>{% endfor %}</tr>
+  {% endif %}
+  <tr><td>Xem chi tiết</td>{% for p in products %}<td><a class="text-link" href="{{ p.get_absolute_url }}">Xem →</a></td>{% endfor %}</tr>
+</table></div>
+{% endblock %}

@@ -1,0 +1,44 @@
+SPORTSHOP: NHAP 15 MAU VOT CAU LONG
+=================================
+
+DU AN HIEN TAI:
+C:\DACN\SportShop\SportShop_DACN_VSCode
+
+1. Sao luu du an va du lieu neu can. Tai file ZIP va copy vao:
+   C:\DACN\SportShop_15_VotCauLong.zip
+
+2. Mo Terminal trong VS Code va chay:
+   cd "C:\DACN\SportShop\SportShop_DACN_VSCode"
+   Expand-Archive -LiteralPath "C:\DACN\SportShop_15_VotCauLong.zip" -DestinationPath "." -Force
+
+3. Kiem tra cu phap va du lieu:
+   & "C:\DACN\SportShop_DACN_VSCode\.venv\Scripts\python.exe" manage.py check
+   & "C:\DACN\SportShop_DACN_VSCode\.venv\Scripts\python.exe" manage.py import_badminton_rackets --preview
+
+4. NHAP VAO DATABASE (du lieu demo cho website):
+   & "C:\DACN\SportShop_DACN_VSCode\.venv\Scripts\python.exe" manage.py import_badminton_rackets --stock 5
+
+   Ket qua tren database chua co mau trung:
+   15 Product moi, 15 ProductFeature, 15 ProductVariant SKU moi.
+
+5. Mo website:
+   http://127.0.0.1:8001/products/?category=racket
+   http://127.0.0.1:8001/recommend/
+   Neu Django chay tren cong 8000 thi doi 8001 thanh 8000.
+
+6. Kiem tra so mau vua them:
+   & "C:\DACN\SportShop_DACN_VSCode\.venv\Scripts\python.exe" manage.py shell -c "from catalog.models import Product; from catalog.management.commands.import_badminton_rackets import load_rackets; names=[x[0] for x in load_rackets()]; print(Product.objects.filter(category__slug='racket', name__in=names).count())"
+
+GHI CHU QUAN TRONG:
+- File ZIP CHI THEM 2 FILE import_badminton_rackets.py va badminton_rackets_data.json.
+  KHONG thay models.py, forms.py, services.py, JS, hoac migration.
+- Vot cau long: SKU size='', surface='', option='' (khong phai giay).
+- --stock 5 la ton kho GIA LAP de thu nghiem, KHONG phai ton kho that.
+- Gia tham khao va mo ta lay tu danh sach ban cung cap. Khong xac minh thi truong.
+- Mot so muc dich (practice/attack/control) duoc gan can trong tu mo ta; neu chua du
+  can cu thi de trong, khi goi y he thong se hien gioi han du lieu.
+- Co the chay lai: khong tao lai san pham/SKU va KHONG ghi de gia/ton kho da co.
+- Neu chi muon them san pham/thuoc tinh, khong tao SKU, bo --stock.
+- Neu co san pham demo truoc do, no khong bi xoa. Co the tat kinh doanh trong Admin.
+- Neu giao dien goi y chi hien 3 ket qua, day la gioi han thuat toan;
+  danh sach san pham /products/ cho phep xem tat ca.

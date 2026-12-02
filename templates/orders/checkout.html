@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Đặt hàng{% endblock %}
+{% block content %}
+<div class="page-heading"><div class="eyebrow">THANH TOÁN</div><h1>Xác nhận đặt hàng</h1><p>COD mô phỏng: không thực hiện thanh toán hoặc giao nhận ngoài đời thực.</p></div>
+<div class="cart-layout"><div class="panel"><h2>Thông tin nhận hàng</h2><form method="post">{% csrf_token %}<input type="hidden" name="checkout_key" value="{{ checkout_key }}">{{ form.as_p }}<button class="btn">Xác nhận đặt hàng (COD)</button></form></div>
+<div class="panel summary"><h3>Đơn hàng</h3>{% for line in lines %}<div class="summary-row"><span>{{ line.variant.product.name }} × {{ line.qty }}</span><span>{{ line.subtotal|floatformat:0 }} đ</span></div>{% endfor %}<hr><div class="summary-row"><strong>Tổng</strong><strong class="price">{{ total|floatformat:0 }} đ</strong></div><p class="muted small">Giá và tồn kho sẽ được kiểm tra lại khi xác nhận. Đơn có thể thất bại nếu hàng đã hết.</p></div></div>
+{% endblock %}

@@ -1,0 +1,170 @@
+
+/* Anh lon va anh thu nho */
+
+.detail-visual.product-gallery {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 12px;
+    min-height: 0;
+    background: transparent;
+}
+
+.gallery-stage {
+    width: 100%;
+    height: 450px;
+    display: grid;
+    place-items: center;
+    background: #f1f8f5;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.gallery-stage img {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: contain;
+}
+
+.gallery-thumbs {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 4px 1px;
+}
+
+.gallery-thumb {
+    width: 76px;
+    height: 76px;
+    flex: 0 0 76px;
+    padding: 4px;
+    border: 2px solid #d8e4e0;
+    border-radius: 10px;
+    background: white;
+    cursor: pointer;
+}
+
+.gallery-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.gallery-thumb.active,
+.gallery-thumb:hover {
+    border-color: #0e8b78;
+}
+
+
+/* Gia ban */
+
+.selected-price {
+    color: #e54837;
+    font-size: 30px;
+    font-weight: 800;
+    margin: 0 0 5px;
+}
+
+
+/* Nut chon mau co anh */
+
+.color-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 12px 0 22px;
+}
+
+.color-choice {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 6px 12px 6px 6px;
+    background: #fff;
+    border: 2px solid #dbe3e7;
+    border-radius: 10px;
+    cursor: pointer;
+    color: #182e38;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.color-choice img {
+    width: 42px;
+    height: 42px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.color-choice.active,
+.color-choice:hover {
+    border-color: #0e8b78;
+    background: #edf9f5;
+}
+
+.color-choice.active {
+    box-shadow: 0 0 0 1px #0e8b78;
+}
+
+
+/* Nut chon kich co */
+
+.size-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 12px 0 16px;
+}
+
+.size-choice {
+    min-width: 82px;
+    padding: 12px 16px;
+    border: 2px solid #dbe3e7;
+    background: white;
+    color: #182e38;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.size-choice.active {
+    color: white;
+    background: #0e8b78;
+    border-color: #0e8b78;
+}
+
+.size-choice:disabled {
+    opacity: 0.4;
+    text-decoration: line-through;
+    cursor: not-allowed;
+}
+
+#add-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* Giao dien dien thoai */
+
+@media (max-width: 760px) {
+    .gallery-stage {
+        height: 320px;
+    }
+
+    .gallery-thumb {
+        width: 65px;
+        height: 65px;
+        flex-basis: 65px;
+    }
+
+    .selected-price {
+        font-size: 25px;
+    }
+
+    .color-choice {
+        font-size: 12px;
+    }
+}

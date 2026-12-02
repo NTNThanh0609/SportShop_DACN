@@ -1,0 +1,67 @@
+erDiagram
+  User ||--o{ Order : places
+  Category ||--o{ Product : contains
+  Product ||--o| ProductFeature : has
+  Product ||--o{ ProductImage : has
+  Product ||--o{ ProductVariant : has
+  ProductVariant ||--o{ OrderItem : in
+  Order ||--o{ OrderItem : includes
+  User {
+    int id PK
+    string username
+    string password_hash
+    bool is_staff
+  }
+  Category {
+    int id PK
+    string name
+    string slug UK
+    string sport_name
+  }
+  Product {
+    int id PK
+    int category_id FK
+    string slug UK
+    string name
+    string brand
+    string source_url
+    bool is_active
+  }
+  ProductFeature {
+    int id PK
+    int product_id FK
+    json racket_levels
+    json racket_purposes
+    string shoe_collar
+    string shoe_material
+    string label_evidence
+  }
+  ProductImage {
+    int id PK
+    int product_id FK
+    string url
+  }
+  ProductVariant {
+    int id PK
+    int product_id FK
+    string sku UK
+    string size
+    string surface
+    decimal price
+    int stock
+  }
+  Order {
+    int id PK
+    int user_id FK
+    uuid request_key UK
+    string status
+    decimal total
+  }
+  OrderItem {
+    int id PK
+    int order_id FK
+    int variant_id FK
+    string product_name
+    decimal unit_price
+    int quantity
+  }
