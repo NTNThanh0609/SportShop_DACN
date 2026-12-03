@@ -1,16 +1,159 @@
 {% extends 'base.html' %}
+{% load static %}
+
 {% block title %}Giỏ hàng{% endblock %}
+
 {% block content %}
-<div class="page-heading"><div class="eyebrow">GIỎ HÀNG</div><h1>Giỏ hàng của bạn</h1><p>Tổng tiền được tính lại trên máy chủ khi đặt hàng.</p></div>
-{% if lines %}<div class="cart-layout"><div class="panel">
-  {% for line in lines %}<div class="cart-line"><div class="cart-emoji">{{ line.variant.product.emoji }}</div><div class="cart-info"><h3><a href="{{ line.variant.product.get_absolute_url }}">{{ line.variant.product.name }}</a></h3><p class="muted">SKU {{ line.variant.sku }}
-    
-{% if line.variant.option %}
-    • Màu: {{ line.variant.option }}
+<div class="page-heading">
+    <div class="eyebrow">GIỎ HÀNG</div>
+    <h1>Giỏ hàng của bạn</h1>
+    <p>Tổng tiền được tính lại trên máy chủ khi đặt hàng.</p>
+</div>
+
+{% if lines %}
+<div class="cart-layout">
+    <div class="panel">
+
+        {% for line in lines %}
+        <div class="cart-line">
+
+            <!-- HINH ANH SAN PHAM -->
+            <div class="cart-emoji">
+                {% with image_path=line.variant.image_url|default:line.variant.product.image_url %}
+                    {% if image_path %}
+                        {% if image_path|slice:":4" == "http" or image_path|slice:":1" == "/" %}
+                            <img
+                                src="{{ image_path }}"
+                                alt="{{ line.variant.product.name }}"
+                                class="cart-product-image"
+                            >
+                        {% else %}
+                            <img
+                                src="{% static image_path %}"
+                                alt="{{ line.variant.product.name }}"
+                                class="cart-product-image"
+                            >
+                        {% endif %}
+                    {% else %}
+                        {{ line.variant.product.emoji }}
+                    {% endif %}
+                {% endwith %}
+            </div>
+
+            <!-- THONG TIN SAN PHAM -->
+            <div class="cart-info">
+                <h3>
+                    <a href="{{ line.variant.product.get_absolute_url }}">
+                        {{ line.variant.product.name }}
+                    </a>
+                </h3>
+
+                <p class="muted">
+                    SKU {{ line.variant.sku }}
+
+                    {% if line.variant.option %}
+                        • Màu: {{ line.variant.option }}
+                    {% endif %}
+
+                    {% if line.variant.size %}
+                        • Cỡ {{ line.variant.size }}
+                    {% endif %}
+
+                    {% if line.variant.surface %}
+                        • {{ line.variant.surface }}
+                    {% endif %}
+                </p>
+
+                <p class="price">
+                    {{ line.variant.price|floatformat:0 }} đ
+                </p>
+
+                {% if not line.available %}
+                    <p class="error-text">
+                        Hết hàng hoặc số lượng vượt tồn kho;
+                        hãy cập nhật giỏ.
+                    </p>
+                {% endif %}
+            </div>
+
+            <!-- CAP NHAT SO LUONG -->
+            <form
+                method="post"
+                action="{% url 'cart:update' line.variant.pk %}"
+                class="cart-qty"
+            >
+                {% csrf_token %}
+
+                <label>
+                    Số lượng
+                    <input
+                        type="number"
+                        min="0"
+                        max="100"
+                        name="quantity"
+                        value="{{ line.qty }}"
+                    >
+                </label>
+
+                <button class="btn btn-small">
+                    Cập nhật
+                </button>
+
+                <button
+                    name="quantity"
+                    value="0"
+                    class="text-button"
+                >
+                    Xóa
+                </button>
+            </form>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+    <!-- TONG TIEN -->
+    <aside class="panel summary">
+        <h3>Tạm tính</h3>
+
+        <div class="summary-row">
+            <span>Sản phẩm</span>
+            <strong>{{ total|floatformat:0 }} đ</strong>
+        </div>
+
+        <div class="summary-row">
+            <span>Phí giao (demo)</span>
+            <strong>0 đ</strong>
+        </div>
+
+        <hr>
+
+        <div class="summary-row">
+            <strong>Tổng</strong>
+            <strong class="price">
+                {{ total|floatformat:0 }} đ
+            </strong>
+        </div>
+
+        <a
+            class="btn btn-full"
+            href="{% url 'orders:checkout' %}"
+        >
+            Tiến hành đặt hàng →
+        </a>
+    </aside>
+</div>
+
+{% else %}
+<div class="empty-state">
+    <h2>Giỏ hàng đang trống</h2>
+    <p>Hãy chọn sản phẩm để bắt đầu mua sắm.</p>
+
+    <a class="btn" href="{% url 'catalog:products' %}">
+        Xem sản phẩm
+    </a>
+</div>
 {% endif %}
-{% if line.variant.size %} • Cỡ {{ line.variant.size }}{% endif %}{% if line.variant.surface %} • {{ line.variant.surface }}{% endif %}</p><p class="price">{{ line.variant.price|floatformat:0 }} đ</p>{% if not line.available %}<p class="error-text">Hết hàng hoặc số lượng vượt tồn kho; hãy cập nhật giỏ.</p>{% endif %}</div>
-      <form method="post" action="{% url 'cart:update' line.variant.pk %}" class="cart-qty">{% csrf_token %}<label>Số lượng<input type="number" min="0" max="100" name="quantity" value="{{ line.qty }}"></label><button class="btn btn-small">Cập nhật</button><button name="quantity" value="0" class="text-button">Xóa</button></form>
-    </div>{% endfor %}</div>
-  <aside class="panel summary"><h3>Tạm tính</h3><div class="summary-row"><span>Sản phẩm</span><strong>{{ total|floatformat:0 }} đ</strong></div><div class="summary-row"><span>Phí giao (demo)</span><strong>0 đ</strong></div><hr><div class="summary-row"><strong>Tổng</strong><strong class="price">{{ total|floatformat:0 }} đ</strong></div><a class="btn btn-full" href="{% url 'orders:checkout' %}">Tiến hành đặt hàng →</a></aside></div>
-{% else %}<div class="empty-state"><h2>Giỏ hàng đang trống</h2><p>Hãy chọn sản phẩm để bắt đầu mua sắm.</p><a class="btn" href="{% url 'catalog:products' %}">Xem sản phẩm</a></div>{% endif %}
+
 {% endblock %}
