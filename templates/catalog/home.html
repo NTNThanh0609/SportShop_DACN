@@ -14,15 +14,7 @@
             TỔNG QUAN TÀI KHOẢN
         </p>
 
-        <h2>
-            Xin chào,
-            {% if user.first_name or user.last_name %}
-                {{ user.last_name }} {{ user.first_name }}
-            {% else %}
-                {{ user.username }}
-            {% endif %}
-            !
-        </h2>
+        <h2>Xin chào, {% if user.first_name or user.last_name %}{{ user.last_name }} {{ user.first_name }}{% else %}{{ user.username }}{% endif %}!</h2>
 
         <p class="welcome-description">
             Chào mừng bạn quay trở lại SportShop!
