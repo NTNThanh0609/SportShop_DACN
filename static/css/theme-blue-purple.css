@@ -810,3 +810,105 @@ th, td {
     }
 
 }
+
+
+/* ==========================================
+   SPORTSHOP - FIX MOBILE MENU
+   ========================================== */
+
+@media (max-width: 760px) {
+
+    /* Thanh dieu huong tren dien thoai */
+    .header .nav {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    /* Nut Menu mau trang, chu tim dam */
+    .header .menu-toggle {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+
+        width: auto !important;
+        min-width: 95px;
+        min-height: 42px;
+        margin-left: auto;
+        padding: 10px 14px;
+
+        background: #ffffff !important;
+        color: #4338ca !important;
+        -webkit-text-fill-color: #4338ca !important;
+
+        font-size: 14px !important;
+        font-weight: 800;
+        line-height: 1.2;
+
+        border: 1px solid #ded9ff;
+        border-radius: 12px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+
+        opacity: 1 !important;
+        visibility: visible !important;
+        cursor: pointer;
+    }
+
+    /* Menu an khi chua bam */
+    .header #main-nav {
+        display: none;
+        order: 3;
+        flex-basis: 100%;
+        width: 100%;
+
+        background: #ffffff !important;
+        border-radius: 14px;
+        padding: 10px 14px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+
+    /* Hien menu sau khi bam */
+    .header #main-nav.open {
+        display: flex !important;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    /* Mau chu cac muc trong menu */
+    .header #main-nav > a,
+    .header #main-nav .nav-logout {
+        display: block;
+        color: #24325b !important;
+        font-size: 14px;
+        font-weight: 700;
+        padding: 12px 8px;
+        text-align: left;
+    }
+
+    /* Nut Dang ky */
+    .header #main-nav > a.btn {
+        background: linear-gradient(
+            120deg,
+            #2563eb,
+            #7c3aed
+        ) !important;
+
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff !important;
+
+        text-align: center;
+        justify-content: center;
+        margin-top: 8px;
+    }
+
+    .header #main-nav .nav-form {
+        width: 100%;
+    }
+
+    .header #main-nav .nav-logout {
+        width: 100%;
+    }
+}
