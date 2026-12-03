@@ -5,6 +5,40 @@
 {% block title %}Trang chủ{% endblock %}
 
 {% block content %}
+{% if user.is_authenticated %}
+
+<section class="welcome-account">
+    <div class="welcome-content">
+
+        <p class="welcome-label">
+            TỔNG QUAN TÀI KHOẢN
+        </p>
+
+        <h2>
+            Xin chào,
+            {% if user.first_name or user.last_name %}
+                {{ user.last_name }} {{ user.first_name }}
+            {% else %}
+                {{ user.username }}
+            {% endif %}
+            !
+        </h2>
+
+        <p class="welcome-description">
+            Chào mừng bạn quay trở lại SportShop!
+            Khám phá những sản phẩm thể thao phù hợp
+            với nhu cầu của bạn.
+        </p>
+
+        <a href="{% url 'catalog:products' %}"
+           class="welcome-button">
+            Mua sắm ngay →
+        </a>
+
+    </div>
+</section>
+
+{% endif %}
 
 <!-- =====================================
      1. BANNER TRANG CHU

@@ -43,3 +43,262 @@
     object-fit: contain;
     display: block;
 }
+
+
+/* =========================================
+   WELCOME ACCOUNT - COMPACT VERSION
+   ========================================= */
+
+.welcome-account {
+    max-width: 1100px;
+    margin: 14px auto 18px;
+    padding: 16px 24px;
+    background: linear-gradient(
+        110deg,
+        #ffffff,
+        #eef3ff
+    );
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.welcome-content {
+    max-width: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: 20px;
+    row-gap: 4px;
+}
+
+/* Tieu de nho */
+.welcome-label {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    color: #45619b;
+}
+
+/* Ten nguoi dung */
+.welcome-account h2 {
+    grid-column: 1;
+    grid-row: 2;
+    margin: 0;
+    font-size: 22px;
+    font-weight: 750;
+    line-height: 1.35;
+    color: #172b45;
+    overflow-wrap: anywhere;
+}
+
+/* An mo ta de tiet kiem dien tich */
+.welcome-description {
+    display: none;
+}
+
+/* Nut mua sam ben phai */
+.welcome-button {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px 18px;
+    background: linear-gradient(
+        120deg,
+        #2563eb,
+        #7c3aed
+    );
+
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 9px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: 0.2s ease;
+}
+
+.welcome-button:hover {
+    transform: translateY(-2px);
+    color: #ffffff;
+    box-shadow: 0 5px 12px rgba(37, 99, 235, 0.18);
+}
+
+/* =========================================
+   RESPONSIVE - DIEN THOAI
+   ========================================= */
+
+@media (max-width: 768px) {
+
+    .welcome-account {
+        margin: 12px 14px;
+        padding: 14px 16px;
+        border-radius: 12px;
+    }
+
+    .welcome-content {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto auto;
+        gap: 6px;
+    }
+
+    .welcome-label {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .welcome-account h2 {
+        font-size: 19px;
+    }
+
+    .welcome-button {
+        grid-column: 1;
+        grid-row: 3;
+        justify-self: start;
+
+        margin-top: 5px;
+        padding: 9px 14px;
+        font-size: 12px;
+    }
+}
+
+
+/* TOI UU BO CUC TRANG CHU SPORTSHOP */
+
+@media (min-width: 769px) {
+
+    /* Khung chao mung can deu banner */
+    .welcome-account {
+        width: 100%;
+        max-width: none;
+        margin: 0 0 16px;
+        padding: 14px 24px;
+    }
+
+    /* Giam chieu cao banner */
+    .hero {
+        min-height: 345px;
+        grid-template-columns: 1.35fr 0.85fr;
+    }
+
+    /* Thu gon khoang trang ben trai */
+    .hero-content {
+        padding: 34px 42px;
+    }
+
+    /* Tieu de gon hon */
+    .hero h1 {
+        font-size: clamp(30px, 3.3vw, 46px);
+        margin: 10px 0 12px;
+    }
+
+    /* Khoang cach nut bam */
+    .hero-actions {
+        margin: 18px 0;
+    }
+}
+
+
+
+
+/* =========================================
+   SPORTSHOP - BANNER HOA TRON VOI GIAO DIEN
+   ========================================= */
+
+/* Nen chung cho toan bo banner */
+.hero {
+    background: linear-gradient(
+        115deg,
+        #dfeaff 0%,
+        #eef0ff 55%,
+        #f4efff 100%
+    );
+    border-radius: 25px;
+    overflow: hidden;
+}
+
+/* Anh Nike ben phai - lam mo mep trai */
+.hero-art {
+    position: relative;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            90deg,
+            #eef0ff 0%,
+            rgba(238, 240, 255, 0.90) 5%,
+            rgba(238, 240, 255, 0.55) 12%,
+            rgba(238, 240, 255, 0.15) 20%,
+            rgba(238, 240, 255, 0) 28%
+        ),
+        url("../images/banner.jpg")
+        center center / cover no-repeat !important;
+}
+
+/* Lop phu mau nhe giup anh dong bo */
+.hero-art::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.04),
+        rgba(124, 58, 237, 0.04)
+    );
+
+    pointer-events: none;
+}
+
+/* An cac bieu tu trang tri cu */
+.hero-art > span,
+.hero-art > b {
+    display: none !important;
+}
+
+/* Hien thi tren dien thoai */
+@media (max-width: 760px) {
+    .hero-art {
+        height: 240px;
+
+        background:
+            linear-gradient(
+                180deg,
+                #eef0ff 0%,
+                rgba(238, 240, 255, 0.40) 10%,
+                rgba(238, 240, 255, 0) 25%
+            ),
+            url("../images/banner.jpg")
+            center center / cover no-repeat !important;
+    }
+}
+
+
+/* =========================================
+   SPORTSHOP - TINH CHINH BANNER LAN CUOI
+   ========================================= */
+
+@media (min-width: 761px) {
+
+    .hero-art {
+        background:
+            linear-gradient(
+                90deg,
+                rgba(238, 240, 255, 0.95) 0%,
+                rgba(238, 240, 255, 0.50) 7%,
+                rgba(238, 240, 255, 0.15) 14%,
+                rgba(238, 240, 255, 0) 22%
+            ),
+            url("../images/banner.jpg")
+            center center / cover no-repeat !important;
+    }
+
+}
