@@ -2,6 +2,7 @@
 {% load static %}
 <!doctype html>
 <html lang="vi">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,6 +10,67 @@
     <meta name="description"
           content="SportShop demo - đồ án website bán dụng cụ thể thao với gợi ý theo nhu cầu.">
 
+    <!-- =====================================
+         SPORTSHOP - SOCIAL LINK PREVIEW
+         ===================================== -->
+
+    {% if request.path == '/' %}
+
+    <!-- Open Graph: Facebook, Messenger, Zalo -->
+    <meta property="og:type"
+          content="website">
+
+    <meta property="og:site_name"
+          content="SportShop">
+
+    <meta property="og:title"
+          content="SportShop | Website bán dụng cụ thể thao">
+
+    <meta property="og:description"
+          content="Khám phá giày bóng đá, giày cầu lông, giày bóng chuyền và vợt cầu lông. SportShop tích hợp hệ thống gợi ý sản phẩm theo nhu cầu người dùng.">
+
+    <meta property="og:url"
+          content="https://sport-shop-dacn.vercel.app/">
+
+    <!-- Anh chia se SportShop moi -->
+    <meta property="og:image"
+          content="https://sport-shop-dacn.vercel.app/static/images/sportshop-social-preview.jpg">
+
+    <meta property="og:image:secure_url"
+          content="https://sport-shop-dacn.vercel.app/static/images/sportshop-social-preview.jpg">
+
+    <meta property="og:image:type"
+          content="image/jpeg">
+
+    <meta property="og:image:width"
+          content="1200">
+
+    <meta property="og:image:height"
+          content="630">
+
+    <meta property="og:image:alt"
+          content="SportShop - Chọn đúng dụng cụ, chơi đúng phong cách">
+
+    <meta property="og:locale"
+          content="vi_VN">
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card"
+          content="summary_large_image">
+
+    <meta name="twitter:title"
+          content="SportShop | Website bán dụng cụ thể thao">
+
+    <meta name="twitter:description"
+          content="Website bán dụng cụ thể thao tích hợp hệ thống gợi ý sản phẩm theo nhu cầu người dùng.">
+
+    <meta name="twitter:image"
+          content="https://sport-shop-dacn.vercel.app/static/images/sportshop-social-preview.jpg">
+
+    {% endif %}
+
+
+    <!-- Mau giao dien trinh duyet -->
     <meta name="theme-color" content="#3049BD">
 
     <!-- Tieu de tab trinh duyet -->
