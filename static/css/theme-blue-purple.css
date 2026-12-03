@@ -1,0 +1,812 @@
+
+/* ============================================
+   SPORTSHOP - BLUE PURPLE THEME
+   Giao dien xanh duong loang tim
+   ============================================ */
+
+/* 1. BIEN MAU CHUNG */
+
+:root {
+    --primary: #6366f1;
+    --primary-color: #6366f1;
+    --accent: #9333ea;
+
+    --sport-blue: #2563eb;
+    --sport-purple: #9333ea;
+
+    --sport-gradient: linear-gradient(
+        120deg,
+        #2563eb 0%,
+        #6366f1 50%,
+        #9333ea 100%
+    );
+
+    --sport-gradient-dark: linear-gradient(
+        120deg,
+        #1e3a8a 0%,
+        #4338ca 50%,
+        #6b21a8 100%
+    );
+}
+
+
+/* 2. NEN TOAN BO WEBSITE */
+
+html {
+    color-scheme: light;
+}
+
+body {
+    color: #262348;
+
+    background: linear-gradient(
+        125deg,
+        #eff6ff 0%,
+        #eeebff 50%,
+        #f8edff 100%
+    );
+
+    background-attachment: fixed;
+}
+
+
+/* 3. THANH THONG BAO */
+
+.topbar {
+    background: #1e1b4b;
+    color: #e0e7ff;
+}
+
+
+/* 4. THANH MENU */
+
+.header {
+    background: var(--sport-gradient-dark) !important;
+
+    border-color: rgba(255, 255, 255, 0.15);
+
+    box-shadow: 0 4px 20px
+        rgba(67, 56, 202, 0.16);
+}
+
+.header .logo,
+.header .nav-links a {
+    color: #ffffff !important;
+}
+
+.header .logo span:last-child {
+    color: #e9d5ff !important;
+}
+
+.header .logo-mark {
+    background: #ffffff;
+    color: #4338ca !important;
+}
+
+.header .nav-links a:hover {
+    color: #e9d5ff !important;
+}
+
+.header .nav-links a.btn {
+    background: linear-gradient(
+        110deg,
+        #3b82f6,
+        #a855f7
+    );
+
+    color: #ffffff !important;
+}
+
+.header .menu-toggle,
+.header .nav-logout {
+    color: #ffffff !important;
+
+    border-color: rgba(
+        255, 255, 255, 0.4
+    );
+}
+
+
+/* 5. BANNER TRANG CHU */
+
+.hero {
+    display: grid;
+
+    grid-template-columns: 1.1fr 0.9fr;
+
+    align-items: stretch;
+
+    background: linear-gradient(
+        115deg,
+        #dbeafe 0%,
+        #e0e7ff 50%,
+        #e9d5ff 100%
+    );
+
+    border-color: #c7d2fe;
+
+    overflow: hidden;
+}
+
+.hero-content {
+    min-width: 0;
+}
+
+.hero-art {
+    min-height: 340px;
+
+    background: var(--sport-gradient);
+
+    color: #ffffff;
+}
+
+.hero-art b {
+    color: #ffffff;
+}
+
+.hero h1 {
+    color: #1e1b4b;
+}
+
+.hero h1 em {
+    background: var(--sport-gradient);
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+}
+
+.hero .eyebrow,
+.eyebrow {
+    color: #6d28d9;
+}
+
+
+/* 6. NUT BAM */
+
+.btn:not(.btn-ghost):not(.btn-light),
+.btn-primary,
+button[type="submit"]:not(.nav-logout),
+input[type="submit"] {
+
+    background: var(--sport-gradient);
+
+    color: #ffffff;
+
+    border-color: transparent;
+
+    transition:
+        filter 0.2s ease,
+        transform 0.2s ease;
+}
+
+.btn:not(.btn-ghost):not(.btn-light):hover,
+.btn-primary:hover,
+button[type="submit"]:not(.nav-logout):hover {
+
+    color: #ffffff;
+
+    filter: brightness(0.94);
+
+    transform: translateY(-1px);
+}
+
+.btn-ghost {
+    background: rgba(
+        255, 255, 255, 0.85
+    );
+
+    color: #5b21b6;
+
+    border-color: #a78bfa;
+}
+
+.btn-ghost:hover {
+    background: #ede9fe;
+}
+
+.btn-light {
+    background: #ffffff;
+    color: #5b21b6;
+}
+
+
+/* 7. DANH MUC VA SAN PHAM */
+
+.category-card,
+.product-card,
+.cart-item,
+.filter-card,
+.filter-panel,
+.recommend-card,
+.recommendation-card,
+.form-card,
+.auth-card,
+.panel {
+
+    background: #ffffff;
+
+    border-color: #ddd6fe;
+
+    box-shadow: 0 5px 18px
+        rgba(99, 102, 241, 0.07);
+}
+
+.category-card:hover,
+.product-card:hover {
+    border-color: #a78bfa;
+
+    box-shadow: 0 10px 26px
+        rgba(99, 102, 241, 0.15);
+}
+
+
+/* 8. TIEU DE VA GIA SAN PHAM */
+
+h1, h2, h3, h4 {
+    color: #252052;
+}
+
+.price,
+.product-price,
+.price-current {
+    color: #6d28d9;
+}
+
+.text-link {
+    color: #6d28d9;
+}
+
+.text-link:hover {
+    color: #2563eb;
+}
+
+
+/* 9. FORM NHAP LIEU */
+
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="tel"],
+select,
+textarea {
+
+    background: #ffffff;
+
+    color: #252442;
+
+    border-color: #c7d2fe;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+
+    border-color: #8b5cf6;
+
+    outline-color: #a78bfa;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    accent-color: #6366f1;
+}
+
+
+/* 10. BANG VA DON HANG */
+
+table {
+    border-color: #ddd6fe;
+}
+
+thead {
+    background: #ede9fe;
+    color: #312e81;
+}
+
+th, td {
+    border-color: #e9e5ff;
+}
+
+
+/* 11. HE THONG GOI Y */
+
+.recommendation-result,
+.recommendation-item,
+.recommendation-box {
+
+    background: #ffffff;
+
+    border-color: #c7d2fe;
+}
+
+.progress-bar,
+.progress-fill {
+    background: var(--sport-gradient);
+}
+
+
+/* 12. THONG BAO */
+
+.notice {
+    border-color: #c7d2fe;
+}
+
+
+/* 13. PHAN TRANG */
+
+.pagination .active,
+.pagination .current {
+
+    background: var(--sport-gradient);
+
+    color: #ffffff;
+}
+
+
+/* 14. BANNER KEU GOI HANH DONG */
+
+.cta-strip {
+    background: var(--sport-gradient);
+
+    color: #ffffff;
+}
+
+.cta-strip h2,
+.cta-strip p {
+    color: #ffffff;
+}
+
+.cta-strip .btn-light {
+    background: #ffffff;
+    color: #5b21b6;
+}
+
+
+/* 15. FOOTER */
+
+.footer {
+    background: var(--sport-gradient-dark);
+
+    color: #e0e7ff;
+
+    border-color: rgba(
+        255, 255, 255, 0.15
+    );
+}
+
+.footer strong,
+.footer p {
+    color: #f5f3ff;
+}
+
+.footer a {
+    color: #ddd6fe;
+}
+
+
+/* ============================================
+   16. ANH DANH MUC THE THAO
+   ============================================ */
+
+.category-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 16px;
+}
+
+.category-card {
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    min-width: 0;
+
+    background: #ffffff;
+
+    border: 1px solid #ddd6fe;
+
+    border-radius: 18px;
+
+    padding: 20px;
+}
+
+.category-card > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.category-card h3 {
+    margin: 0 0 6px;
+}
+
+.category-image {
+    width: 96px;
+    height: 96px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    background: #f1edff;
+
+    border-radius: 16px;
+}
+
+.category-image img {
+    width: 88%;
+    height: 88%;
+
+    object-fit: contain;
+
+    display: block;
+}
+
+.category-fallback {
+    font-size: 38px;
+}
+
+.category-card .arrow {
+    margin-left: auto;
+
+    color: #6366f1;
+}
+
+
+/* ============================================
+   17. TRANG KET QUA GOI Y
+   ============================================ */
+
+/* Danh sach ket qua */
+
+.ss-results {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr);
+
+    gap: 20px;
+
+    width: 100%;
+
+    margin-top: 24px;
+}
+
+
+/* ============================================
+   18. THE SAN PHAM GOI Y
+   Bo cuc 3 cot:
+   ANH - THONG TIN - DIEM
+   ============================================ */
+
+.ss-result-card {
+    display: grid !important;
+
+    grid-template-columns:
+        185px minmax(0, 1fr) 80px !important;
+
+    align-items: start;
+
+    gap: 24px;
+
+    width: 100%;
+
+    min-width: 0;
+
+    box-sizing: border-box;
+
+    padding: 24px;
+
+    border-radius: 20px;
+
+    border: 1px solid #ddd6fe;
+
+    background: #ffffff;
+
+    box-shadow: 0 8px 24px
+        rgba(99, 102, 241, 0.07);
+}
+
+
+/* ============================================
+   19. KHUNG ANH SAN PHAM
+   Tang tu 150x170 len 185x210
+   ============================================ */
+
+.ss-result-photo {
+    width: 185px !important;
+
+    height: 210px !important;
+
+    min-width: 0;
+
+    max-width: 185px !important;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    border-radius: 16px;
+
+    background: linear-gradient(
+        135deg,
+        #eff6ff,
+        #ede9fe
+    );
+}
+
+
+/* Anh that nam gon trong khung */
+
+.ss-result-photo img {
+    display: block;
+
+    width: 100% !important;
+
+    height: 100% !important;
+
+    max-width: 100% !important;
+
+    max-height: 100% !important;
+
+    object-fit: contain !important;
+
+    object-position: center;
+
+    position: static !important;
+
+    transform: none !important;
+}
+
+
+/* Emoji du phong */
+
+.ss-photo-fallback {
+    font-size: 45px;
+
+    place-items: center;
+}
+
+
+/* ============================================
+   20. THONG TIN SAN PHAM GOI Y
+   ============================================ */
+
+.ss-result-info {
+    width: 100%;
+
+    min-width: 0;
+
+    overflow-wrap: break-word;
+}
+
+.ss-result-info .eyebrow {
+    color: #6d28d9;
+}
+
+.ss-result-info h2 {
+    margin: 10px 0;
+
+    font-size: 24px;
+
+    line-height: 1.3;
+}
+
+.ss-result-info h2 a {
+    color: #252052;
+
+    text-decoration: none;
+}
+
+.ss-result-info h2 a:hover {
+    color: #6d28d9;
+}
+
+.ss-result-info .muted {
+    margin: 8px 0 12px;
+
+    color: #64748b;
+}
+
+.ss-result-price {
+    color: #6d28d9;
+
+    font-size: 22px;
+
+    font-weight: 800;
+
+    margin: 12px 0;
+}
+
+.ss-result-info h3 {
+    font-size: 15px;
+
+    margin: 14px 0 8px;
+}
+
+.ss-result-info h4 {
+    margin: 14px 0 8px;
+}
+
+.ss-result-info ul {
+    margin: 0 0 16px;
+
+    padding-left: 20px;
+}
+
+
+/* ============================================
+   21. DIEM XEP HANG
+   ============================================ */
+
+.ss-result-score {
+    width: 76px;
+
+    height: 76px;
+
+    border: 5px solid #bfdfd2;
+
+    border-radius: 50%;
+
+    background: #f0fdf4;
+
+    color: #16634f;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    box-sizing: border-box;
+}
+
+.ss-result-score strong {
+    font-size: 23px;
+}
+
+.ss-result-score small {
+    font-size: 10px;
+}
+
+
+/* ============================================
+   22. GIAO DIEN TABLET
+   ============================================ */
+
+@media (max-width: 900px) {
+
+    .ss-result-card {
+        grid-template-columns:
+            135px minmax(0, 1fr) 70px !important;
+
+        gap: 16px;
+
+        padding: 18px;
+    }
+
+    .ss-result-photo {
+        width: 135px !important;
+
+        height: 160px !important;
+
+        max-width: 135px !important;
+    }
+
+    .ss-result-score {
+        width: 65px;
+
+        height: 65px;
+    }
+}
+
+
+/* ============================================
+   23. GIAO DIEN DIEN THOAI
+   ============================================ */
+
+@media (max-width: 600px) {
+
+    body {
+        background-attachment: scroll;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-art {
+        min-height: 180px;
+    }
+
+    .category-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .category-card {
+        padding: 16px;
+    }
+
+    .ss-result-card {
+        grid-template-columns:
+            100px minmax(0, 1fr) !important;
+
+        gap: 12px;
+
+        padding: 14px;
+    }
+
+    .ss-result-photo {
+        width: 100px !important;
+
+        height: 120px !important;
+
+        max-width: 100px !important;
+    }
+
+    .ss-result-info h2 {
+        font-size: 18px;
+    }
+
+    .ss-result-price {
+        font-size: 18px;
+    }
+
+    .ss-result-score {
+        grid-column: 2;
+
+        width: 60px;
+
+        height: 60px;
+
+        margin-top: 4px;
+    }
+}
+
+
+/* ============================================
+   24. RESPONSIVE TRANG CHU
+   ============================================ */
+
+@media (min-width: 601px) and (max-width: 768px) {
+
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-art {
+        min-height: 180px;
+    }
+
+    .category-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .category-card {
+        padding: 16px;
+    }
+
+}

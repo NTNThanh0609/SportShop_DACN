@@ -3,3 +3,23 @@
 @media(max-width:1020px){.nav-links{gap:9px;font-size:12px}.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.shop-layout .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-art span{font-size:95px}.hero-content{padding:44px 35px}}
 @media(max-width:760px){.container{width:calc(100% - 24px)}.main{padding-top:18px}.nav{min-height:64px;flex-wrap:wrap}.menu-toggle{display:block}.nav-links{display:none;order:3;width:100%;padding:12px 0 18px;flex-direction:column;align-items:stretch;gap:0}.nav-links.open{display:flex}.nav-links>a,.nav-logout{padding:10px 0}.hero{grid-template-columns:1fr}.hero-content{padding:36px 25px}.hero-art{height:200px}.hero-art span{font-size:95px}.hero-art span:nth-child(2){font-size:90px}.hero-art b{font-size:29px}.category-grid,.shop-layout,.detail-layout,.cart-layout,.recommend-layout{grid-template-columns:1fr}.filter-panel,.summary{position:static}.product-grid,.shop-layout .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.result-card{grid-template-columns:100px 1fr}.result-visual{height:110px;font-size:48px}.score-circle{grid-column:2;width:74px;height:74px}.footer-inner{grid-template-columns:1fr}.cta-strip{flex-direction:column;align-items:flex-start}.cart-line{flex-wrap:wrap}.cart-qty{margin-left:auto}.detail-visual{min-height:270px}.detail-visual span{font-size:100px}}
 @media(max-width:430px){.product-grid,.shop-layout .product-grid{grid-template-columns:1fr}.category-card{padding:14px}.category-emoji{height:72px;width:72px;font-size:42px}.page-heading h1{font-size:26px}.result-card{grid-template-columns:1fr}.result-visual{height:130px}.score-circle{grid-column:1}.cart-emoji{width:55px;height:55px;font-size:25px}.cart-qty{width:100%}}
+
+
+.category-image {
+    width: 118px;
+    height: 92px;
+    border-radius: 18px;
+    background: #eef6f3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.category-image img {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    display: block;
+}

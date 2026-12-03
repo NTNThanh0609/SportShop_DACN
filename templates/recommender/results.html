@@ -1,13 +1,192 @@
+
 {% extends 'base.html' %}
+
 {% block title %}Kết quả gợi ý{% endblock %}
+
 {% block content %}
-<div class="page-heading"><div class="eyebrow">KẾT QUẢ THEO NHU CẦU</div><h1>{% if has_preferences %}Các sản phẩm được xếp hạng{% else %}Các sản phẩm đáp ứng bộ lọc{% endif %}</h1>
-<p>Nhóm: {% if needs.kind == 'racket' %}Vợt cầu lông{% elif needs.kind == 'shoes' %}Giày đá bóng{% elif needs.kind == 'volleyball-shoes' %}Giày bóng chuyền{% elif needs.kind == 'badminton-shoes' %}Giày cầu lông{% endif %} • Ngân sách ≤ {{ needs.budget }} đ • Quy tắc {{ rules_version }}.</p><a class="text-link" href="{% url 'recommender:form' %}">← Điều chỉnh nhu cầu</a></div>
-{% if items %}<div class="recommend-results">
-  {% for item in items %}<article class="result-card"><div class="result-visual">{% if item.product.category.slug == 'volleyball-shoes' %}🏐{% elif item.product.category.slug == 'badminton-shoes' %}👟{% else %}{{ item.product.emoji }}{% endif %}</div><div><div class="eyebrow">#{{ forloop.counter }} • {{ item.product.category.name }}</div><h2><a href="{{ item.product.get_absolute_url }}">{{ item.product.name }}</a></h2><p class="muted">SKU {{ item.variant.sku }}{% if item.variant.size %} • Cỡ {{ item.variant.size }}{% endif %}{% if item.variant.surface %} • Sân {{ item.variant.surface }}{% endif %}</p><div class="price">{{ item.variant.price|floatformat:0 }} đ</div>
-    <h3>Vì sao được đề xuất?</h3><ul>{% for reason in item.reasons %}<li>{{ reason }}</li>{% endfor %}</ul>
-    {% if item.caveats %}<h4>Giới hạn cần lưu ý</h4><ul class="caveats">{% for note in item.caveats %}<li>{{ note }}</li>{% endfor %}</ul>{% endif %}
-    <a class="btn btn-small" href="{{ item.product.get_absolute_url }}">Xem sản phẩm →</a>
-  </div><div class="score-circle">{% if item.score is None %}<span>ĐÃ<br>LỌC</span>{% else %}<strong>{{ item.score }}</strong><small>/ 100</small>{% endif %}</div></article>{% endfor %}
-</div>{% else %}<div class="empty-state"><h2>Không có sản phẩm đáp ứng điều kiện</h2><p>Bạn có thể thay đổi ngân sách, loại sân hoặc kích cỡ rồi tìm lại. Hệ thống không tự nới yêu cầu bắt buộc.</p><a class="btn" href="{% url 'recommender:form' %}">Thử lại</a></div>{% endif %}
+
+<!-- TIEU DE TRANG -->
+<div class="page-heading">
+
+    <div class="eyebrow">KẾT QUẢ THEO NHU CẦU</div>
+
+    <h1>
+        {% if has_preferences %}
+            Các sản phẩm được xếp hạng
+        {% else %}
+            Các sản phẩm đáp ứng bộ lọc
+        {% endif %}
+    </h1>
+
+    <p>
+        Nhóm:
+        {% if needs.kind == 'racket' %}
+            Vợt cầu lông
+        {% elif needs.kind == 'shoes' %}
+            Giày đá bóng
+        {% elif needs.kind == 'volleyball-shoes' %}
+            Giày bóng chuyền
+        {% elif needs.kind == 'badminton-shoes' %}
+            Giày cầu lông
+        {% endif %}
+
+        • Ngân sách ≤ {{ needs.budget }} đ
+        • Quy tắc {{ rules_version }}.
+    </p>
+
+    <a class="text-link" href="{% url 'recommender:form' %}">
+        ← Điều chỉnh nhu cầu
+    </a>
+
+</div>
+
+<!-- DANH SACH SAN PHAM GOI Y -->
+{% if items %}
+
+<div class="ss-results">
+
+    {% for item in items %}
+
+    <article class="ss-result-card">
+
+        <!-- COT 1: ANH SAN PHAM -->
+        <div class="ss-result-photo">
+
+            {% if item.product.image_url %}
+
+                <img
+                    src="{{ item.product.image_url }}"
+                    alt="{{ item.product.name }}"
+                    loading="lazy"
+                    onerror="this.style.display='none';this.nextElementSibling.style.display='grid';"
+                >
+
+                <span class="ss-photo-fallback" style="display:none;">
+                    {% if item.product.category.slug == 'racket' %}
+                        🏸
+                    {% elif item.product.category.slug == 'volleyball-shoes' %}
+                        🏐
+                    {% elif item.product.category.slug == 'badminton-shoes' %}
+                        👟
+                    {% else %}
+                        ⚽
+                    {% endif %}
+                </span>
+
+            {% else %}
+
+                <span class="ss-photo-fallback">
+                    {% if item.product.category.slug == 'racket' %}
+                        🏸
+                    {% elif item.product.category.slug == 'volleyball-shoes' %}
+                        🏐
+                    {% elif item.product.category.slug == 'badminton-shoes' %}
+                        👟
+                    {% else %}
+                        ⚽
+                    {% endif %}
+                </span>
+
+            {% endif %}
+
+        </div>
+
+        <!-- COT 2: THONG TIN SAN PHAM -->
+        <div class="ss-result-info">
+
+            <div class="eyebrow">
+                #{{ forloop.counter }} • {{ item.product.category.name }}
+            </div>
+
+            <h2>
+                <a href="{{ item.product.get_absolute_url }}">
+                    {{ item.product.name }}
+                </a>
+            </h2>
+
+            <p class="muted">
+                SKU {{ item.variant.sku }}
+
+                {% if item.variant.size %}
+                    • Cỡ {{ item.variant.size }}
+                {% endif %}
+
+                {% if item.variant.surface %}
+                    • Sân {{ item.variant.surface }}
+                {% endif %}
+            </p>
+
+            <div class="ss-result-price">
+                {{ item.variant.price|floatformat:0 }} đ
+            </div>
+
+            <h3>Vì sao được đề xuất?</h3>
+
+            <ul>
+                {% for reason in item.reasons %}
+                    <li>{{ reason }}</li>
+                {% endfor %}
+            </ul>
+
+            {% if item.caveats %}
+
+                <h4>Giới hạn cần lưu ý</h4>
+
+                <ul class="caveats">
+                    {% for note in item.caveats %}
+                        <li>{{ note }}</li>
+                    {% endfor %}
+                </ul>
+
+            {% endif %}
+
+            <a class="btn btn-small"
+               href="{{ item.product.get_absolute_url }}">
+                Xem sản phẩm →
+            </a>
+
+        </div>
+
+        <!-- COT 3: DIEM GOI Y -->
+        <div class="ss-result-score">
+
+            {% if item.score is None %}
+
+                <span>ĐÃ<br>LỌC</span>
+
+            {% else %}
+
+                <strong>{{ item.score }}</strong>
+                <small>/ 100</small>
+
+            {% endif %}
+
+        </div>
+
+    </article>
+
+    {% endfor %}
+
+</div>
+
+{% else %}
+
+<div class="empty-state">
+
+    <h2>Không có sản phẩm đáp ứng điều kiện</h2>
+
+    <p>
+        Bạn có thể thay đổi ngân sách, loại sân
+        hoặc kích cỡ rồi tìm lại.
+        Hệ thống không tự nới yêu cầu bắt buộc.
+    </p>
+
+    <a class="btn" href="{% url 'recommender:form' %}">
+        Thử lại
+    </a>
+
+</div>
+
+{% endif %}
+
 {% endblock %}
