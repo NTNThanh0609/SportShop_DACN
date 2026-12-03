@@ -1,0 +1,35 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="64"
+     height="64"
+     viewBox="0 0 64 64">
+
+    <title>SportShop</title>
+
+    <!-- Nen trang bo goc -->
+    <rect
+        x="2"
+        y="2"
+        width="60"
+        height="60"
+        rx="14"
+        fill="#FFFFFF"
+        stroke="#E2E5F5"
+        stroke-width="2"
+    />
+
+    <!-- Chu S lon, dam va tim noi bat -->
+    <text
+        x="32"
+        y="47"
+        font-family="Arial, sans-serif"
+        font-size="49"
+        font-weight="900"
+        text-anchor="middle"
+        fill="#4338CA"
+        stroke="#4338CA"
+        stroke-width="0.6"
+        paint-order="stroke fill"
+    >S</text>
+
+</svg>

@@ -1,58 +1,195 @@
+
 {% load static %}
 <!doctype html>
 <html lang="vi">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="SportShop demo - đồ án website bán dụng cụ thể thao với gợi ý theo nhu cầu.">
-  <title>{% block title %}SportShop{% endblock %} | Đồ án chuyên ngành</title>
- 
-<!-- CSS giao dien goc -->
-<link rel="stylesheet" href="{% static 'css/main.css' %}">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<!-- CSS chon mau san pham -->
-<link rel="stylesheet" href="{% static 'css/product-colors.css' %}">
+    <meta name="description"
+          content="SportShop demo - đồ án website bán dụng cụ thể thao với gợi ý theo nhu cầu.">
 
-<!-- CSS xanh duong loang tim cho toan website -->
-<link rel="stylesheet" href="{% static 'css/theme-blue-purple.css' %}">
+    <meta name="theme-color" content="#3049BD">
 
+    <!-- Tieu de tab trinh duyet -->
+    <title>SportShop | {% block title %}Trang chủ{% endblock %}</title>
 
-  <script defer src="{% static 'js/main.js' %}"></script>
+    <!-- Favicon SportShop -->
+    <link
+        rel="icon"
+        type="image/svg+xml"
+        sizes="any"
+        href="{% static 'images/favicon.svg' %}?v=3"
+    >
+
+    <!-- CSS giao dien goc -->
+    <link
+        rel="stylesheet"
+        href="{% static 'css/main.css' %}"
+    >
+
+    <!-- CSS chon mau san pham -->
+    <link
+        rel="stylesheet"
+        href="{% static 'css/product-colors.css' %}"
+    >
+
+    <!-- CSS theme xanh duong - tim -->
+    <link
+        rel="stylesheet"
+        href="{% static 'css/theme-blue-purple.css' %}"
+    >
+
+    <!-- JavaScript -->
+    <script
+        defer
+        src="{% static 'js/main.js' %}">
+    </script>
 </head>
+
 <body>
-  <div class="topbar">DEMO HỌC THUẬT • Dữ liệu sản phẩm minh họa • Thanh toán COD mô phỏng</div>
-  <header class="header">
-    <div class="container nav">
-      <a href="{% url 'catalog:home' %}" class="logo" aria-label="SportShop - Trang chủ"><span class="logo-mark">S</span>Sport<span>Shop</span></a>
-      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="main-nav">☰ Menu</button>
-      <nav id="main-nav" class="nav-links" aria-label="Điều hướng">
-        <a href="{% url 'catalog:home' %}">Trang chủ</a>
-        <a href="{% url 'catalog:products' %}">Sản phẩm</a>
-        <a href="{% url 'recommender:form' %}">Gợi ý theo nhu cầu</a>
-        <a href="{% url 'cart:detail' %}">Giỏ hàng ({{ cart_count }})</a>
-        {% if request.user.is_authenticated %}
-          <a href="{% url 'orders:list' %}">Đơn hàng</a>
-          {% if request.user.is_staff %}<a href="{% url 'admin:index' %}">Quản trị</a>{% endif %}
-          <form action="{% url 'accounts:logout' %}" method="post" class="nav-form">{% csrf_token %}<button class="nav-logout">Đăng xuất</button></form>
-        {% else %}
-          <a href="{% url 'accounts:login' %}">Đăng nhập</a>
-          <a class="btn btn-small" href="{% url 'accounts:register' %}">Đăng ký</a>
-        {% endif %}
-      </nav>
+
+    <div class="topbar">
+        DEMO HỌC THUẬT • Dữ liệu sản phẩm minh họa • Thanh toán COD mô phỏng
     </div>
-  </header>
-  <main class="container main">
-    {% if messages %}
-      <div class="messages" aria-live="polite">
-      {% for message in messages %}<div class="notice {% if message.tags %}{{ message.tags }}{% endif %}">{{ message }}</div>{% endfor %}
-      </div>
-    {% endif %}
-    {% block content %}{% endblock %}
-  </main>
-  <footer class="footer"><div class="container footer-inner">
-    <div><strong>SportShop</strong><p>Website bán dụng cụ thể thao tích hợp gợi ý theo nhu cầu.</p></div>
-    <div><strong>Phạm vi đồ án</strong><p>Vợt cầu lông • Giày đá bóng • COD mô phỏng</p></div>
-    <div><strong>Lưu ý</strong><p>Dữ liệu mẫu không đại diện cho thông số nhà sản xuất.</p></div>
-  </div></footer>
+
+    <header class="header">
+        <div class="container nav">
+
+            <!-- Logo SportShop -->
+            <a
+                href="{% url 'catalog:home' %}"
+                class="logo"
+                aria-label="SportShop - Trang chủ"
+            >
+                <span class="logo-mark">S</span>Sport<span>Shop</span>
+            </a>
+
+            <!-- Menu mobile -->
+            <button
+                type="button"
+                class="menu-toggle"
+                aria-expanded="false"
+                aria-controls="main-nav"
+            >
+                ☰ Menu
+            </button>
+
+            <!-- Menu dieu huong -->
+            <nav
+                id="main-nav"
+                class="nav-links"
+                aria-label="Điều hướng"
+            >
+
+                <a href="{% url 'catalog:home' %}">
+                    Trang chủ
+                </a>
+
+                <a href="{% url 'catalog:products' %}">
+                    Sản phẩm
+                </a>
+
+                <a href="{% url 'recommender:form' %}">
+                    Gợi ý theo nhu cầu
+                </a>
+
+                <a href="{% url 'cart:detail' %}">
+                    Giỏ hàng ({{ cart_count }})
+                </a>
+
+                {% if request.user.is_authenticated %}
+
+                    <a href="{% url 'orders:list' %}">
+                        Đơn hàng
+                    </a>
+
+                    {% if request.user.is_staff %}
+                        <a href="{% url 'admin:index' %}">
+                            Quản trị
+                        </a>
+                    {% endif %}
+
+                    <form
+                        action="{% url 'accounts:logout' %}"
+                        method="post"
+                        class="nav-form"
+                    >
+                        {% csrf_token %}
+
+                        <button class="nav-logout">
+                            Đăng xuất
+                        </button>
+                    </form>
+
+                {% else %}
+
+                    <a href="{% url 'accounts:login' %}">
+                        Đăng nhập
+                    </a>
+
+                    <a
+                        class="btn btn-small"
+                        href="{% url 'accounts:register' %}"
+                    >
+                        Đăng ký
+                    </a>
+
+                {% endif %}
+
+            </nav>
+        </div>
+    </header>
+
+    <!-- Noi dung chinh -->
+    <main class="container main">
+
+        {% if messages %}
+            <div
+                class="messages"
+                aria-live="polite"
+            >
+                {% for message in messages %}
+                    <div class="notice {% if message.tags %}{{ message.tags }}{% endif %}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-inner">
+
+            <div>
+                <strong>SportShop</strong>
+                <p>
+                    Website bán dụng cụ thể thao tích hợp
+                    gợi ý theo nhu cầu.
+                </p>
+            </div>
+
+            <div>
+                <strong>Phạm vi đồ án</strong>
+                <p>
+                    Vợt cầu lông • Giày đá bóng • COD mô phỏng
+                </p>
+            </div>
+
+            <div>
+                <strong>Lưu ý</strong>
+                <p>
+                    Dữ liệu mẫu không đại diện cho
+                    thông số nhà sản xuất.
+                </p>
+            </div>
+
+        </div>
+    </footer>
+
 </body>
 </html>
