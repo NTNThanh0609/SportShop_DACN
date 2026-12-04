@@ -1,4 +1,4 @@
-
+import os
 from time import perf_counter
 
 from django.db import connection
@@ -54,6 +54,7 @@ class PerformanceProbeMiddleware(MiddlewareMixin):
 
             print(
                 "SPORTSHOP_PERF "
+                f"region={os.getenv('VERCEL_REGION', 'unknown')} "
                 f"path={request.path} "
                 f"status={response.status_code} "
                 f"connect_ms={perf['connect_ms']:.1f} "

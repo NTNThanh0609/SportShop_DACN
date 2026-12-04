@@ -202,6 +202,16 @@ if database_url:
     )
 
     DATABASES["default"]["DISABLE_SERVER_SIDE_CURSORS"] = True
+    
+    # Tai su dung ket noi PostgreSQL tren Vercel
+    # CONN_MAX_AGE van bang 0 cho ASGI
+    if IS_HOSTED:
+        DATABASES["default"].setdefault("OPTIONS", {})["pool"] = {
+            "min_size": 0,
+            "max_size": 4,
+            "timeout": 10,
+            "max_idle": 90,
+        }
 
 elif IS_HOSTED:
 
