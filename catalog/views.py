@@ -91,6 +91,18 @@ def product_detail(request, slug):
                 image_by_color[color] = static(path)
                 break
 
+
+    # Du phong cho san pham chi co mot mau.
+    # Neu Vercel khong tim thay anh qua staticfiles,
+    # su dung anh chinh cua san pham.
+    if (
+        len(image_by_color) == 1
+        and not any(image_by_color.values())
+        and product.image_url
+    ):
+        only_color = next(iter(image_by_color))
+        image_by_color[only_color] = product.image_url
+
     color_options = [
         {'name': color, 'image': image}
         for color, image in image_by_color.items()
