@@ -1,22 +1,71 @@
-{% load product_images %}
-<article class="product-card">
-  <a href="{{ product.get_absolute_url }}" class="product-visual">
-   
-{% if product.image_url %}
-    {% product_card_image product as card_image %}
-    <img
-        src="{{ card_image }}"
-        alt="{{ product.name }}"
-        loading="lazy"
-        decoding="async"
-    >
-{% else %}
-    <span aria-hidden="true">{{ product.emoji }}</span>
-{% endif %}
 
-  </a>
-  <div class="product-body"><small>{{ product.category.name }}{% if product.brand %} • {{ product.brand }}{% endif %}</small><h3><a href="{{ product.get_absolute_url }}">{{ product.name }}</a></h3>
-    {% if product.min_price is not None %}<strong class="price">Từ {{ product.min_price|floatformat:0 }} đ</strong>{% else %}<span class="out-of-stock">Tạm hết hàng</span>{% endif %}
-    <a href="{{ product.get_absolute_url }}" class="product-link">Xem chi tiết →</a>
-  </div>
+{% load product_images %}
+
+<article class="product-card">
+
+    <a
+        href="{{ product.get_absolute_url }}"
+        class="product-visual"
+    >
+        {% if product.image_url %}
+
+            {% product_card_image product as card_image %}
+
+            <img
+                src="{{ card_image }}"
+                alt="{{ product.name }}"
+                loading="lazy"
+                decoding="async"
+            >
+
+        {% else %}
+
+            <span aria-hidden="true">
+                {{ product.emoji }}
+            </span>
+
+        {% endif %}
+    </a>
+
+    <div class="product-body">
+
+        <small>
+            {{ product.category.name }}
+
+            {% if product.brand %}
+                • {{ product.brand }}
+            {% endif %}
+        </small>
+
+        <h3>
+            <a href="{{ product.get_absolute_url }}">
+                {{ product.name }}
+            </a>
+        </h3>
+
+        {% if product.min_price is not None %}
+
+            <strong class="price">
+                Từ {{ product.min_price|floatformat:0 }} đ
+            </strong>
+
+        {% else %}
+
+            <span class="out-of-stock">
+                Tạm hết hàng
+            </span>
+
+        {% endif %}
+
+        <a
+            href="{{ product.get_absolute_url }}"
+            class="product-link"
+        >
+            Xem chi tiết →
+        </a>
+
+        {% include 'wishlist/_button.html' with product=product %}
+
+    </div>
+
 </article>

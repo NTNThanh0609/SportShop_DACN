@@ -1,0 +1,55 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+Sản phẩm yêu thích
+{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+    <div class="eyebrow">
+        WISHLIST
+    </div>
+
+    <h1>❤️ Sản phẩm yêu thích</h1>
+
+    <p>
+        Danh sách những sản phẩm bạn đã lưu
+        để xem lại hoặc mua sau.
+    </p>
+</section>
+
+{% if products %}
+
+<div class="product-grid">
+
+    {% for product in products %}
+        {% include 'catalog/_card.html' %}
+    {% endfor %}
+
+</div>
+
+{% else %}
+
+<div class="empty-state">
+
+    <h2>Chưa có sản phẩm yêu thích</h2>
+
+    <p>
+        Hãy khám phá SportShop và lưu những
+        sản phẩm phù hợp với bạn.
+    </p>
+
+    <a
+        href="{% url 'catalog:products' %}"
+        class="btn"
+    >
+        Khám phá sản phẩm
+    </a>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

@@ -302,3 +302,35 @@
     }
 
 }
+
+/* SPORTSHOP - WISHLIST */
+
+.wishlist-form {
+    margin: 12px 0 0;
+}
+
+.wishlist-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 13px;
+    border: 1px solid #c7d2fe;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #5b21b6;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.wishlist-button:hover {
+    background: #f5f3ff;
+    border-color: #8b5cf6;
+}
+
+.wishlist-button.is-saved {
+    background: #fdf2f8;
+    border-color: #f9a8d4;
+    color: #be185d;
+}

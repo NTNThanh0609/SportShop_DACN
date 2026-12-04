@@ -84,23 +84,31 @@
         href="{% static 'images/favicon.svg' %}?v=3"
     >
 
-    <!-- CSS giao dien goc -->
-    <link
-        rel="stylesheet"
-        href="{% static 'css/main.css' %}"
-    >
+   
+<!-- =====================================
+     SPORTSHOP - STYLESHEETS
+     ===================================== -->
 
-    <!-- CSS chon mau san pham -->
-    <link
-        rel="stylesheet"
-        href="{% static 'css/product-colors.css' %}"
-    >
+<!-- 1. CSS giao dien chinh -->
+<link
+    rel="stylesheet"
+    href="{% static 'css/main.css' %}"
+>
 
-    <!-- CSS theme xanh duong - tim -->
-    <link
-        rel="stylesheet"
-        href="{% static 'css/theme-blue-purple.css' %}"
-    >
+<!-- 2. CSS chon mau: chi tai o trang chi tiet -->
+{% if request.resolver_match.view_name == 'catalog:detail' %}
+<link
+    rel="stylesheet"
+    href="{% static 'css/product-colors.css' %}"
+>
+{% endif %}
+
+<!-- 3. CSS theme xanh duong - tim -->
+<link
+    rel="stylesheet"
+    href="{% static 'css/theme-blue-purple.css' %}"
+>
+
 
     <!-- JavaScript -->
     <script
@@ -150,6 +158,9 @@
 
                 <a href="{% url 'catalog:products' %}">
                     Sản phẩm
+                </a>
+                <a href="{% url 'wishlist:list' %}">
+                    ♥ Yêu thích
                 </a>
 
                 <a href="{% url 'recommender:form' %}">

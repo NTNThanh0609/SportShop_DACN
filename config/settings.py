@@ -114,6 +114,7 @@ INSTALLED_APPS = [
     "cart",
     "orders",
     "recommender",
+    "wishlist.apps.WishlistConfig",
 ]
 
 

@@ -8,6 +8,7 @@ urlpatterns = [
     path('cart/', include('cart.urls')),
     path('orders/', include('orders.urls')),
     path('recommend/', include('recommender.urls')),
+    path("wishlist/", include("wishlist.urls")),
 ]
 admin.site.site_header = 'SportShop - Quan tri cua hang'
 admin.site.site_title = 'SportShop Admin'
