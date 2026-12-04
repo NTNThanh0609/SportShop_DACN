@@ -89,3 +89,18 @@ def product_photo(product, variant=None):
                     return static(relative)
 
     return ""
+
+@register.simple_tag
+def product_card_image(product):
+    image_url = str(product.image_url or "").strip()
+
+    if image_url.startswith(settings.STATIC_URL):
+        relative = image_url[len(settings.STATIC_URL):].split("?", 1)[0]
+
+        if relative.lower().endswith(".webp"):
+            thumbnail = relative[:-5] + "-card.webp"
+
+            if finders.find(thumbnail):
+                return static(thumbnail)
+
+    return image_url
