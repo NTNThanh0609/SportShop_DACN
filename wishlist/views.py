@@ -42,6 +42,9 @@ def wishlist_list(request):
 
 @login_required
 @require_POST
+
+@login_required
+@require_POST
 def add_to_wishlist(request, product_id):
     product = get_object_or_404(
         Product,
@@ -54,6 +57,14 @@ def add_to_wishlist(request, product_id):
         product=product,
     )
 
+    # AJAX: Tra JSON, khong tai lai trang
+    if request.headers.get("X-Requested-With") == "XMLHttpRequest":
+        return JsonResponse({
+            "saved": True,
+            "product_id": product.pk,
+        })
+
+    # Du phong khi JavaScript khong hoat dong
     if created:
         messages.success(
             request,
@@ -71,9 +82,20 @@ def remove_from_wishlist(request, product_id):
         product_id=product_id,
     ).delete()
 
+    # AJAX: Tra JSON, khong tai lai trang
+    if request.headers.get("X-Requested-With") == "XMLHttpRequest":
+        return JsonResponse({
+            "saved": False,
+            "product_id": product_id,
+        })
+
     messages.success(
         request,
         "Đã bỏ sản phẩm khỏi danh sách yêu thích.",
     )
 
     return redirect(return_url(request))
+
+
+    return redirect(return_url(request))
+from django.http import JsonResponse

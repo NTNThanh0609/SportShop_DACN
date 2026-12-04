@@ -9,6 +9,9 @@
     method="post"
     action="{% if is_saved %}{% url 'wishlist:remove' product.pk %}{% else %}{% url 'wishlist:add' product.pk %}{% endif %}"
     class="wishlist-form"
+    data-product-name="{{ product.name }}"
+    data-add-url="{% url 'wishlist:add' product.pk %}"
+    data-remove-url="{% url 'wishlist:remove' product.pk %}"
 >
     {% csrf_token %}
 

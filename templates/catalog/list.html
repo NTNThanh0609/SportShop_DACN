@@ -1,19 +1,141 @@
+
 {% extends 'base.html' %}
+
 {% block title %}Sản phẩm{% endblock %}
+
 {% block content %}
-<div class="page-heading"><div class="eyebrow">CỬA HÀNG</div><h1>Danh sách sản phẩm</h1><p>Tìm kiếm, lọc và chọn từ 2 đến 3 sản phẩm cùng nhóm để so sánh.</p></div>
-<div class="shop-layout">
-  <aside class="filter-panel"><form method="get" action="{% url 'catalog:products' %}">
-    <h3>Bộ lọc</h3><label for="q">Tìm theo tên hoặc hãng</label><input id="q" name="q" value="{{ q }}" placeholder="Tên sản phẩm...">
-    <label for="cat">Danh mục</label><select id="cat" name="category"><option value="">Tất cả</option>{% for cat in categories %}<option value="{{ cat.slug }}" {% if cat.slug == category_selected %}selected{% endif %}>{{ cat.name }}</option>{% endfor %}</select>
-    <label for="max_price">Giá tối đa (VNĐ)</label><input id="max_price" name="max_price" type="number" min="0" value="{{ max_price }}" placeholder="Ví dụ 800000">
-    <label for="sort">Sắp xếp</label><select id="sort" name="sort"><option value="">Tên sản phẩm</option><option value="price_asc" {% if sort == 'price_asc' %}selected{% endif %}>Giá tăng dần</option><option value="price_desc" {% if sort == 'price_desc' %}selected{% endif %}>Giá giảm dần</option></select>
-    <button class="btn btn-full">Áp dụng bộ lọc</button><a class="subtle-link" href="{% url 'catalog:products' %}">Xóa bộ lọc</a>
-  </form></aside>
-  <div><form method="get" action="{% url 'catalog:compare' %}" id="compare-form">
-    <div class="results-bar"><span>{{ products|length }} sản phẩm</span><button type="submit" class="btn btn-small">So sánh đã chọn</button></div>
-    <div class="product-grid">
-      {% for product in products %}<div class="select-card"><label class="compare-select"><input type="checkbox" name="product" value="{{ product.pk }}" data-category="{{ product.category_id }}"> Chọn so sánh</label>{% include 'catalog/_card.html' %}</div>{% empty %}<div class="empty-state">Chưa tìm thấy sản phẩm theo điều kiện đã chọn.</div>{% endfor %}
-    </div></form></div>
+
+<div class="page-heading">
+    <div class="eyebrow">CỬA HÀNG</div>
+    <h1>Danh sách sản phẩm</h1>
+    <p>
+        Tìm kiếm, lọc và chọn từ 2 đến 3 sản phẩm
+        cùng nhóm để so sánh.
+    </p>
 </div>
+
+<div class="shop-layout">
+
+    <!-- BO LOC SAN PHAM -->
+    <aside class="filter-panel">
+        <form method="get" action="{% url 'catalog:products' %}">
+
+            <h3>Bộ lọc</h3>
+
+            <label for="q">Tìm theo tên hoặc hãng</label>
+            <input
+                id="q"
+                name="q"
+                value="{{ q }}"
+                placeholder="Tên sản phẩm..."
+            >
+
+            <label for="cat">Danh mục</label>
+            <select id="cat" name="category">
+                <option value="">Tất cả</option>
+                {% for cat in categories %}
+                    <option
+                        value="{{ cat.slug }}"
+                        {% if cat.slug == category_selected %}selected{% endif %}
+                    >
+                        {{ cat.name }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <label for="max_price">Giá tối đa (VNĐ)</label>
+            <input
+                id="max_price"
+                name="max_price"
+                type="number"
+                min="0"
+                value="{{ max_price }}"
+                placeholder="Ví dụ 800000"
+            >
+
+            <label for="sort">Sắp xếp</label>
+            <select id="sort" name="sort">
+                <option value="">Tên sản phẩm</option>
+                <option value="price_asc"
+                    {% if sort == 'price_asc' %}selected{% endif %}
+                >
+                    Giá tăng dần
+                </option>
+                <option value="price_desc"
+                    {% if sort == 'price_desc' %}selected{% endif %}
+                >
+                    Giá giảm dần
+                </option>
+            </select>
+
+            <button type="submit" class="btn btn-full">
+                Áp dụng bộ lọc
+            </button>
+
+            <a
+                class="subtle-link"
+                href="{% url 'catalog:products' %}"
+            >
+                Xóa bộ lọc
+            </a>
+        </form>
+    </aside>
+
+    <!-- DANH SACH SAN PHAM -->
+    <div>
+
+        <!-- Form so sanh rieng biet -->
+        <form
+            id="compare-form"
+            method="get"
+            action="{% url 'catalog:compare' %}"
+        ></form>
+
+        <div class="results-bar">
+            <span>{{ products|length }} sản phẩm</span>
+
+            <button
+                type="submit"
+                form="compare-form"
+                class="btn btn-small"
+            >
+                So sánh đã chọn
+            </button>
+        </div>
+
+        <div class="product-grid">
+
+            {% for product in products %}
+
+                <div class="select-card">
+
+                    <label class="compare-select">
+                        <input
+                            type="checkbox"
+                            name="product"
+                            value="{{ product.pk }}"
+                            data-category="{{ product.category_id }}"
+                            form="compare-form"
+                        >
+                        Chọn so sánh
+                    </label>
+
+                    <!-- Card co nut Wishlist rieng -->
+                    {% include 'catalog/_card.html' %}
+
+                </div>
+
+            {% empty %}
+
+                <div class="empty-state">
+                    Chưa tìm thấy sản phẩm theo điều kiện đã chọn.
+                </div>
+
+            {% endfor %}
+
+        </div>
+    </div>
+
+</div>
+
 {% endblock %}
