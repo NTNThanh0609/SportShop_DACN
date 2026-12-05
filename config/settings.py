@@ -118,14 +118,14 @@ INSTALLED_APPS = [
 ]
 
 
+
+
 # ============================================
-# 5. MIDDLEWARE
+# MIDDLEWARE - SPORTSHOP
 # ============================================
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
-     "config.performance_probe.PerformanceProbeMiddleware",
-    "django.contrib.sessions.middleware.SessionMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -133,7 +133,6 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
-
 
 # ============================================
 # 6. URL VA TEMPLATE
