@@ -5,8 +5,17 @@ from .models import Order
 class CheckoutForm(forms.ModelForm):
     class Meta:
         model = Order
-        fields = ['recipient_name', 'phone', 'address', 'note']
-        widgets = {'note': forms.Textarea(attrs={'rows': 2})}
+        fields = ['recipient_name', 'phone', 'address', 'note', 'payment_method']
+        widgets = {'note': forms.Textarea(attrs={'rows': 2}), 'payment_method': forms.RadioSelect()}
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        # Backwards compatibility: existing checkout POSTs without a method use COD.
+        self.fields["payment_method"].required = False
+        self.fields["payment_method"].initial = Order.PaymentMethod.COD
+
+    def clean_payment_method(self):
+        return self.cleaned_data.get("payment_method") or Order.PaymentMethod.COD
 
     def clean_phone(self):
         phone = ''.join(c for c in self.cleaned_data['phone'] if c.isdigit() or c == '+')

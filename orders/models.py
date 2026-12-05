@@ -12,6 +12,38 @@ class Order(models.Model):
         COMPLETED = 'completed', 'Hoàn tất'
         CANCELLED = 'cancelled', 'Đã hủy'
 
+    # PAYMENT_METHODS_V1 - options are saved per order.
+    class PaymentMethod(models.TextChoices):
+        COD = "cod", "COD - Thanh to\u00e1n khi nh\u1eadn h\u00e0ng"
+        BANK = "bank", "Chuy\u1ec3n kho\u1ea3n ng\u00e2n h\u00e0ng"
+        MOMO = "momo", "V\u00ed MoMo"
+
+    class PaymentStatus(models.TextChoices):
+        UNPAID = "unpaid", "Ch\u01b0a thanh to\u00e1n"
+        PENDING = "pending", "Ch\u1edd thanh to\u00e1n / x\u00e1c nh\u1eadn"
+        PAID = "paid", "\u0110\u00e3 thanh to\u00e1n"
+        REFUND_DUE = "refund_due", "C\u1ea7n ho\u00e0n ti\u1ec1n"
+
+    payment_method = models.CharField(
+        "Ph\u01b0\u01a1ng th\u1ee9c thanh to\u00e1n",
+        max_length=10, choices=PaymentMethod.choices,
+        default="cod",
+    )
+    payment_status = models.CharField(
+        "Tr\u1ea1ng th\u00e1i thanh to\u00e1n",
+        max_length=16, choices=PaymentStatus.choices,
+        default="unpaid",
+    )
+    estimated_delivery_from = models.DateField(
+        "Giao d\u1ef1 ki\u1ebfn t\u1eeb ng\u00e0y", null=True, blank=True
+    )
+    estimated_delivery_to = models.DateField(
+        "Giao d\u1ef1 ki\u1ebfn \u0111\u1ebfn ng\u00e0y", null=True, blank=True
+    )
+    payment_confirmed_at = models.DateTimeField(
+        "X\u00e1c nh\u1eadn thanh to\u00e1n l\u00fac", null=True, blank=True
+    )
+
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name='orders')
     request_key = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
     recipient_name = models.CharField('Người nhận', max_length=150)

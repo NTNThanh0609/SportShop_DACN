@@ -1,7 +1,83 @@
 {% extends 'base.html' %}
-{% block title %}Đặt hàng{% endblock %}
+{% block title %}X&#225;c nh&#7853;n &#273;&#7863;t h&#224;ng{% endblock %}
 {% block content %}
-<div class="page-heading"><div class="eyebrow">THANH TOÁN</div><h1>Xác nhận đặt hàng</h1><p>COD mô phỏng: không thực hiện thanh toán hoặc giao nhận ngoài đời thực.</p></div>
-<div class="cart-layout"><div class="panel"><h2>Thông tin nhận hàng</h2><form method="post">{% csrf_token %}<input type="hidden" name="checkout_key" value="{{ checkout_key }}">{{ form.as_p }}<button class="btn">Xác nhận đặt hàng (COD)</button></form></div>
-<div class="panel summary"><h3>Đơn hàng</h3>{% for line in lines %}<div class="summary-row"><span>{{ line.variant.product.name }} × {{ line.qty }}</span><span>{{ line.subtotal|floatformat:0 }} đ</span></div>{% endfor %}<hr><div class="summary-row"><strong>Tổng</strong><strong class="price">{{ total|floatformat:0 }} đ</strong></div><p class="muted small">Giá và tồn kho sẽ được kiểm tra lại khi xác nhận. Đơn có thể thất bại nếu hàng đã hết.</p></div></div>
+<div class="page-heading">
+    <div class="eyebrow">THANH TO&#193;N</div>
+    <h1>X&#225;c nh&#7853;n &#273;&#7863;t h&#224;ng</h1>
+    <p>Ch&#7885;n ph&#432;&#417;ng th&#7913;c thanh to&#225;n v&#224; ki&#7875;m tra ng&#224;y giao h&#224;ng d&#7921; ki&#7871;n.</p>
+</div>
+<div class="cart-layout">
+    <section class="panel">
+        <h2>Th&#244;ng tin nh&#7853;n h&#224;ng</h2>
+        <form method="post" action="{% url 'orders:checkout' %}">
+            {% csrf_token %}
+            <input type="hidden" name="checkout_key" value="{{ checkout_key }}">
+            {% if form.non_field_errors %}
+                <div class="notice error">{{ form.non_field_errors }}</div>
+            {% endif %}
+            <div class="checkout-field">
+                {{ form.recipient_name.label_tag }}
+                {{ form.recipient_name }}
+                {{ form.recipient_name.errors }}
+            </div>
+            <div class="checkout-field">
+                {{ form.phone.label_tag }}
+                {{ form.phone }}
+                {{ form.phone.errors }}
+            </div>
+            <div class="checkout-field">
+                {{ form.address.label_tag }}
+                {{ form.address }}
+                {{ form.address.errors }}
+            </div>
+            <div class="checkout-field">
+                {{ form.note.label_tag }}
+                {{ form.note }}
+                {{ form.note.errors }}
+            </div>
+            <fieldset class="payment-fieldset">
+                <legend>Ph&#432;&#417;ng th&#7913;c thanh to&#225;n</legend>
+                <p class="muted small">Ch&#7885;n m&#7897;t ph&#432;&#417;ng th&#7913;c ph&#249; h&#7907;p.</p>
+                {% for option in form.payment_method %}
+                <label class="payment-choice">
+                    {{ option.tag }}
+                    <span>
+                        <strong>{{ option.choice_label }}</strong>
+                        {% if option.data.value == 'cod' %}
+                        <small>Tr&#7843; ti&#7873;n khi nh&#7853;n h&#224;ng (m&#244; ph&#7887;ng).</small>
+                        {% elif option.data.value == 'bank' %}
+                        <small>Chuy&#7875;n kho&#7843;n tr&#432;&#7899;c, x&#225;c nh&#7853;n th&#7911; c&#244;ng.</small>
+                        {% elif option.data.value == 'momo' %}
+                        <small>V&#237; MoMo: h&#432;&#7899;ng d&#7851;n chuy&#7875;n ti&#7873;n th&#7911; c&#244;ng; ch&#432;a t&#237;ch h&#7907;p API.</small>
+                        {% endif %}
+                    </span>
+                </label>
+                {% endfor %}
+                {{ form.payment_method.errors }}
+            </fieldset>
+            <div class="checkout-estimate" id="estimated-delivery-window">
+                <strong>Ng&#224;y giao d&#7921; ki&#7871;n</strong>
+                <p>{{ eta_from|date:'d/m/Y' }} &#8211; {{ eta_to|date:'d/m/Y' }}</p>
+                <small>D&#7921; ki&#7871;n 3&#8211;5 ng&#224;y l&#224;m vi&#7879;c; kh&#244;ng t&#237;nh cu&#7889;i tu&#7847;n, ch&#432;a t&#237;nh ng&#224;y l&#7877;. Kh&#244;ng ph&#7843;i cam k&#7871;t giao h&#224;ng.</small>
+            </div>
+            <div class="checkout-disclaimer" role="note">
+                <strong>Demo h&#7885;c thu&#7853;t:</strong> Website ch&#432;a k&#7871;t n&#7889;i c&#7893;ng thanh to&#225;n hay &#273;&#417;n v&#7883; v&#7853;n chuy&#7875;n th&#7921;c t&#7871;. Ch&#7885;n MoMo/ng&#226;n h&#224;ng kh&#244;ng t&#7921; &#273;&#7897;ng tr&#7915; ti&#7873;n.
+            </div>
+            <button type="submit" class="btn btn-full">X&#225;c nh&#7853;n &#273;&#7863;t h&#224;ng</button>
+        </form>
+    </section>
+    <aside class="panel summary">
+        <h3>&#272;&#417;n h&#224;ng</h3>
+        {% for line in lines %}
+        <div class="summary-row">
+            <span>{{ line.variant.product.name }} &#215; {{ line.qty }}</span>
+            <span>{{ line.subtotal|floatformat:0 }} &#273;</span>
+        </div>
+        {% endfor %}
+        <hr>
+        <div class="summary-row"><span>Ph&#237; v&#7853;n chuy&#7875;n (demo)</span><strong>0 &#273;</strong></div>
+        <div class="summary-row"><strong>T&#7893;ng thanh to&#225;n</strong><strong class="price">{{ total|floatformat:0 }} &#273;</strong></div>
+        <p class="muted small">Gi&#225; v&#224; t&#7891;n kho s&#7869; &#273;&#432;&#7907;c ki&#7875;m tra l&#7841;i khi &#273;&#7863;t h&#224;ng.</p>
+    </aside>
+</div>
 {% endblock %}

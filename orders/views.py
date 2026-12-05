@@ -9,6 +9,7 @@ from cart.services import CART_KEY, cart_lines, raw_cart
 from .forms import CheckoutForm
 from .models import Order
 from .services import change_status, create_order
+from .payment_delivery import estimated_delivery_window, get_payment_instructions
 
 
 @login_required
@@ -35,12 +36,13 @@ def checkout(request):
     if not lines:
         messages.error(request, 'Giỏ hàng đang trống.')
         return redirect('catalog:products')
+    eta_from, eta_to = estimated_delivery_window()
     if request.method == 'GET':
         request.session['checkout_key'] = str(uuid.uuid4())
         form = CheckoutForm(initial={'recipient_name': request.user.first_name})
         return render(request, 'orders/checkout.html', {
             'form': form, 'lines': lines, 'total': total,
-            'checkout_key': request.session['checkout_key'],
+            'checkout_key': request.session['checkout_key'], 'eta_from': eta_from, 'eta_to': eta_to,
         })
     form = CheckoutForm(request.POST)
     if form.is_valid():
@@ -59,7 +61,7 @@ def checkout(request):
             messages.success(request, f'Đã tạo đơn hàng #{order.pk} thành công.')
             return redirect('orders:detail', pk=order.pk)
     return render(request, 'orders/checkout.html', {
-        'form': form, 'lines': lines, 'total': total, 'checkout_key': key,
+        'form': form, 'lines': lines, 'total': total, 'checkout_key': key, 'eta_from': eta_from, 'eta_to': eta_to,
     })
 
 
@@ -71,7 +73,7 @@ def order_list(request):
 @login_required
 def order_detail(request, pk):
     order = get_object_or_404(Order.objects.prefetch_related('items'), pk=pk, user=request.user)
-    return render(request, 'orders/detail.html', {'order': order})
+    return render(request, 'orders/detail.html', {'order': order, 'transfer_info': get_payment_instructions(order)})
 
 
 @require_POST
@@ -79,7 +81,9 @@ def order_detail(request, pk):
 def cancel_order(request, pk):
     get_object_or_404(Order, pk=pk, user=request.user)
     try:
-        change_status(pk, Order.Status.CANCELLED, actor=request.user)
+        cancelled = change_status(pk, Order.Status.CANCELLED, actor=request.user)
+        if cancelled.payment_status == Order.PaymentStatus.REFUND_DUE:
+            messages.warning(request, "\u0110\u01a1n đã ghi nhận tiền, cần hoàn tiền thủ công.")
         messages.success(request, 'Đã hủy đơn, tồn kho được hoàn lại.')
     except (ValidationError, Order.DoesNotExist) as exc:
         messages.error(request, str(exc))

@@ -2,8 +2,10 @@
 from decimal import Decimal
 from django.core.exceptions import ValidationError
 from django.db import transaction
+from django.utils import timezone
 from catalog.models import ProductVariant
 from .models import Order, OrderItem
+from .payment_delivery import estimated_delivery_window
 
 
 @transaction.atomic
@@ -11,6 +13,14 @@ def create_order(user, request_key, data, cart):
     if not cart:
         raise ValidationError('Giỏ hàng đang trống.')
     # Khóa các SKU theo thứ tự tăng dần nhằm hạn chế deadlock.
+    payment_method = data.get("payment_method") or Order.PaymentMethod.COD
+    if payment_method not in Order.PaymentMethod.values:
+        raise ValidationError("Ph\u01b0\u01a1ng th\u1ee9c thanh to\u00e1n kh\u00f4ng h\u1ee3p l\u1ec7.")
+    payment_status = (
+        Order.PaymentStatus.UNPAID if payment_method == Order.PaymentMethod.COD
+        else Order.PaymentStatus.PENDING
+    )
+    eta_from, eta_to = estimated_delivery_window()
     ids = sorted(int(k) for k in cart.keys())
     variants = list(ProductVariant.objects.select_for_update().select_related('product').filter(pk__in=ids).order_by('pk'))
     if len(variants) != len(ids):
@@ -28,6 +38,8 @@ def create_order(user, request_key, data, cart):
         checked.append((variant, qty))
     order = Order.objects.create(
         user=user, request_key=request_key, status=Order.Status.PENDING,
+        payment_method=payment_method, payment_status=payment_status,
+        estimated_delivery_from=eta_from, estimated_delivery_to=eta_to,
         recipient_name=data['recipient_name'], phone=data['phone'],
         address=data['address'], note=data.get('note', ''), total=total,
     )
@@ -70,6 +82,37 @@ def change_status(order_id, new_status, *, actor, as_staff=False):
             variants[item.variant_id].stock += item.quantity
         for variant in variants.values():
             variant.save(update_fields=['stock'])
+    if (new_status == Order.Status.SHIPPING
+            and order.payment_method != Order.PaymentMethod.COD
+            and order.payment_status != Order.PaymentStatus.PAID):
+        raise ValidationError(
+            "Ch\u01b0a x\u00e1c nh\u1eadn thanh to\u00e1n tr\u01b0\u1edbc; kh\u00f4ng th\u1ec3 giao h\u00e0ng."
+        )
+    changed = ['status', 'updated_at']
+    if new_status == Order.Status.CANCELLED and order.payment_status == Order.PaymentStatus.PAID:
+        # A refund is NOT automatically executed; it requires manual action.
+        order.payment_status = Order.PaymentStatus.REFUND_DUE
+        changed.append('payment_status')
     order.status = new_status
-    order.save(update_fields=['status', 'updated_at'])
+    order.save(update_fields=changed)
+    return order
+
+
+@transaction.atomic
+def mark_payment_received(order_id, *, actor):
+    """Manual reconciliation action restricted to active staff users."""
+    if not actor.is_active or not actor.is_staff:
+        raise ValidationError("Ch\u1ec9 nh\u00e2n vi\u00ean qu\u1ea3n tr\u1ecb m\u1edbi c\u00f3 quy\u1ec1n n\u00e0y.")
+    order = Order.objects.select_for_update().get(pk=order_id)
+    if order.status == Order.Status.CANCELLED:
+        raise ValidationError("Kh\u00f4ng th\u1ec3 ghi nh\u1eadn ti\u1ec1n cho \u0111\u01a1n \u0111\u00e3 h\u1ee7y.")
+    if order.payment_status == Order.PaymentStatus.PAID:
+        return order
+    if order.payment_status == Order.PaymentStatus.REFUND_DUE:
+        raise ValidationError("\u0110\u01a1n n\u00e0y c\u1ea7n x\u1eed l\u00fd ho\u00e0n ti\u1ec1n.")
+    if order.payment_method == Order.PaymentMethod.COD and order.status != Order.Status.COMPLETED:
+        raise ValidationError("COD ch\u1ec9 ghi nh\u1eadn \u0111\u00e3 thu ti\u1ec1n khi \u0111\u01a1n ho\u00e0n t\u1ea5t.")
+    order.payment_status = Order.PaymentStatus.PAID
+    order.payment_confirmed_at = timezone.now()
+    order.save(update_fields=['payment_status', 'payment_confirmed_at', 'updated_at'])
     return order
