@@ -317,11 +317,15 @@
 
 </div>
 
+{% include 'reviews/_section.html' %}
+
 {% if use_color_picker %}
 <script
     defer
     src="{% static 'js/product-colors.js' %}"
 ></script>
 {% endif %}
+
+<script defer src="{% static 'js/reviews.js' %}"></script>
 
 {% endblock %}

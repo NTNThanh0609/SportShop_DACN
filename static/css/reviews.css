@@ -1,0 +1,32 @@
+/* REVIEWS V1 - only loaded on SportShop product details */
+.review-section { margin: 38px 0 52px; scroll-margin-top: 24px; }
+.review-heading { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 22px; }
+.review-heading h2 { margin: 5px 0 6px; }
+.review-summary { min-width: 164px; padding: 14px 18px; border: 1px solid #d8ddf3; border-radius: 15px; background: #f9faff; display: grid; gap: 3px; text-align: center; }
+.review-score { font-size: 31px; font-weight: 800; line-height: 1.2; color: #253eb7; }
+.review-summary small { color: #5e657a; }
+.review-stars { color: #c98a08; font-size: 19px; letter-spacing: 2px; }
+.review-columns { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 20px; align-items: start; }
+.review-form-panel h3, .review-list h3 { margin-top: 0; }
+.review-form { display: flex; flex-direction: column; gap: 10px; }
+.review-form label { font-weight: 600; }
+.review-input { width: 100%; max-width: 100%; border: 1px solid #c9d0e9; border-radius: 10px; background: #fff; color: #26314a; padding: 11px 12px; font: inherit; }
+.review-input:focus { border-color: #4c5cde; outline: 2px solid #4c5cde33; }
+.review-form .btn { margin-top: 5px; align-self: flex-start; }
+.review-delete-form { margin-top: 15px; }
+.review-delete-button { background: transparent; border: 0; color: #b2303e; padding: 0; font: inherit; text-decoration: underline; cursor: pointer; }
+.review-item { padding: 16px; margin-bottom: 12px; border: 1px solid #e0e4f1; border-radius: 14px; background: #fff; }
+.review-item-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.review-text { margin: 8px 0 0; line-height: 1.65; overflow-wrap: anywhere; }
+.review-empty { padding: 22px; border-radius: 14px; background: #f8f9fc; color: #60697c; }
+@media (max-width: 800px) {
+    .review-heading { align-items: stretch; flex-direction: column; }
+    .review-summary { text-align: left; min-width: 0; }
+    .review-columns { grid-template-columns: 1fr; }
+}
+
+/* AJAX review feedback */
+.review-feedback { margin: 0 0 18px; padding: 12px 15px; border-radius: 11px; font-weight: 600; }
+.review-feedback--success { background: #ecfdf5; color: #116149; border: 1px solid #a8e4c9; }
+.review-feedback--error { background: #fff2f2; color: #a12638; border: 1px solid #f5b4bf; }
+.review-field-error { color: #b42336; display: block; margin-top: -5px; }

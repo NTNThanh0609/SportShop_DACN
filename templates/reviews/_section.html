@@ -1,0 +1,85 @@
+<section class="review-section" id="reviews" aria-labelledby="reviews-heading">
+    <div class="review-heading">
+        <div>
+            <div class="eyebrow">CẢM NHẬN CỦA KHÁCH HÀNG</div>
+            <h2 id="reviews-heading">Đánh giá sản phẩm</h2>
+            <p class="muted">Chia sẻ trải nghiệm thực tế để mọi người chọn sản phẩm phù hợp hơn.</p>
+        </div>
+        <div class="review-summary" aria-label="Điểm đánh giá trung bình">
+            {% if review_summary.count %}
+                <strong class="review-score">{{ review_summary.average|floatformat:1 }}/5</strong>
+                <span class="review-stars" aria-hidden="true">★★★★★</span>
+                <small>{{ review_summary.count }} đánh giá</small>
+            {% else %}
+                <strong class="review-score">—</strong>
+                <small>Chưa có đánh giá</small>
+            {% endif %}
+        </div>
+    </div>
+
+    {% if review_feedback %}
+        <div class="review-feedback {% if review_feedback_error %}review-feedback--error{% else %}review-feedback--success{% endif %}"
+             role="{% if review_feedback_error %}alert{% else %}status{% endif %}">
+            {{ review_feedback }}
+        </div>
+    {% endif %}
+
+    <div class="review-columns">
+        <div class="panel review-form-panel">
+            <h3>{% if my_review %}Cập nhật đánh giá của bạn{% else %}Viết đánh giá{% endif %}</h3>
+            {% if request.user.is_authenticated %}
+                {% if my_review and not my_review.is_visible %}
+                    <p class="muted small">Đánh giá của bạn hiện đang được ẩn bởi quản trị viên.</p>
+                {% endif %}
+                <form action="{% url 'reviews:save' product.slug %}" method="post" class="review-form">
+                    {% csrf_token %}
+                    <label for="{{ review_form.rating.id_for_label }}">Số sao (1–5)</label>
+                    {{ review_form.rating }}
+                    {% for error in review_form.rating.errors %}
+                        <small class="review-field-error" role="alert">{{ error }}</small>
+                    {% endfor %}
+                    <label for="{{ review_form.comment.id_for_label }}">Nhận xét (10–1000 ký tự)</label>
+                    {{ review_form.comment }}
+                    {% for error in review_form.comment.errors %}
+                        <small class="review-field-error" role="alert">{{ error }}</small>
+                    {% endfor %}
+                    <button class="btn" type="submit">
+                        {% if my_review %}Lưu chỉnh sửa{% else %}Gửi đánh giá{% endif %}
+                    </button>
+                </form>
+                {% if my_review %}
+                    <form action="{% url 'reviews:delete' product.slug %}" method="post" class="review-delete-form">
+                        {% csrf_token %}
+                        <button type="submit" class="review-delete-button">Xóa đánh giá của tôi</button>
+                    </form>
+                {% endif %}
+            {% else %}
+                <p class="muted">Vui lòng đăng nhập để chấm sao và nhận xét sản phẩm.</p>
+                <a class="btn" href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}%23reviews">Đăng nhập để đánh giá</a>
+            {% endif %}
+        </div>
+
+        <div class="review-list" aria-live="polite">
+            <h3>Nhận xét từ khách hàng</h3>
+            {% for item in review_items %}
+                <article class="review-item">
+                    <div class="review-item-head">
+                        <strong>{{ item.user.get_username }}</strong>
+                        <time datetime="{{ item.updated_at|date:'c' }}" class="muted small">
+                            {{ item.updated_at|date:'d/m/Y' }}
+                        </time>
+                    </div>
+                    <div class="review-stars" aria-label="{{ item.rating }} trên 5 sao">
+                        {% for star in "12345" %}{% if forloop.counter <= item.rating %}★{% else %}☆{% endif %}{% endfor %}
+                    </div>
+                    <p class="review-text">{{ item.comment|linebreaksbr }}</p>
+                </article>
+            {% empty %}
+                <div class="review-empty">Chưa có đánh giá nào. Hãy là người đầu tiên chia sẻ cảm nhận!</div>
+            {% endfor %}
+            {% if review_summary.count > 8 %}
+                <p class="muted small">Đang hiển thị 8 đánh giá mới nhất.</p>
+            {% endif %}
+        </div>
+    </div>
+</section>

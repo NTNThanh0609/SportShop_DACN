@@ -3,6 +3,7 @@ from django.db.models import Min, Q
 from django.shortcuts import get_object_or_404, redirect, render
 from django.db.models import Prefetch
 from .models import Category, Product, ProductVariant
+from reviews.services import product_reviews_context
 
 
 from django.contrib.staticfiles import finders
@@ -138,13 +139,15 @@ def product_detail(request, slug):
         product.image_url,
     )
 
-    return render(request, 'catalog/detail.html', {
+    context = {
         'product': product,
         'color_options': color_options,
         'use_color_picker': use_color_picker,
         'variants_data': variants_data,
         'main_image': main_image,
-    })
+    }
+    context.update(product_reviews_context(request, product))
+    return render(request, 'catalog/detail.html', context)
 
 
 

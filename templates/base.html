@@ -103,6 +103,11 @@
 >
 {% endif %}
 
+<!-- Reviews styles: only on product details -->
+{% if request.resolver_match.view_name == 'catalog:detail' %}
+<link rel="stylesheet" href="{% static 'css/reviews.css' %}">
+{% endif %}
+
 <!-- 3. CSS theme xanh duong - tim -->
 <link
     rel="stylesheet"
