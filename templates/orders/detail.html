@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load static %}
 {% block title %}&#272;&#417;n #{{ order.id }}{% endblock %}
 {% block content %}
 <p><a class="text-link" href="{% url 'orders:list' %}">&#8592; Danh s&#225;ch &#273;&#417;n h&#224;ng</a></p>
@@ -53,23 +54,71 @@
         {% if order.payment_status == 'refund_due' %}
             <div class="notice warning">&#272;&#417;n &#273;&#227; h&#7911;y sau khi ghi nh&#7853;n thanh to&#225;n. C&#7847;n li&#234;n h&#7879; c&#7917;a h&#224;ng &#273;&#7875; x&#7917; l&#253; ho&#224;n ti&#7873;n th&#7911; c&#244;ng; h&#7879; th&#7889;ng kh&#244;ng t&#7921; &#273;&#7897;ng ho&#224;n ti&#7873;n.</div>
         {% elif order.status != 'cancelled' and order.payment_status != 'paid' and order.payment_method != 'cod' %}
-            <div class="transfer-box">
-                <h4>H&#432;&#7899;ng d&#7851;n thanh to&#225;n tr&#432;&#7899;c</h4>
+            <!-- SPORTSHOP_QR_PAYMENTS_V1 -->
+            <div class="transfer-box qr-payment-box">
+                <h4>
+                    {% if order.payment_method == 'bank' %}
+                        Quét mã QR chuyển khoản ngân hàng
+                    {% elif order.payment_method == 'momo' %}
+                        Quét mã QR MoMo
+                    {% endif %}
+                </h4>
+
+                <p class="muted small">
+                    Sau khi đặt hàng, vui lòng mở ứng dụng ngân hàng hoặc MoMo tương thích
+                    để quét mã. Không cần liên kết tài khoản với website SportShop.
+                </p>
+
+                {% if order.payment_method == 'bank' %}
+                    <a class="qr-payment-media" href="{% static 'images/payments/bank-qr.png' %}"
+                       target="_blank" rel="noopener noreferrer"
+                       aria-label="Mở mã QR ngân hàng kích thước lớn">
+                        <img src="{% static 'images/payments/bank-qr.png' %}"
+                             alt="Mã QR ngân hàng nhận tiền SportShop" loading="lazy">
+                    </a>
+                {% elif order.payment_method == 'momo' %}
+                    <a class="qr-payment-media" href="{% static 'images/payments/momo-qr.png' %}"
+                       target="_blank" rel="noopener noreferrer"
+                       aria-label="Mở mã QR MoMo kích thước lớn">
+                        <img src="{% static 'images/payments/momo-qr.png' %}"
+                             alt="Mã QR MoMo nhận tiền SportShop" loading="lazy">
+                    </a>
+                {% endif %}
+
+                <p class="qr-payment-payee"><strong>Người nhận:</strong> NGUYEN TUAN NHAT THANH</p>
+
                 {% if transfer_info.configured %}
                     {% if order.payment_method == 'bank' %}
-                        <p><strong>Ng&#226;n h&#224;ng:</strong> {{ transfer_info.bank_name }}</p>
-                        <p><strong>S&#7889; t&#224;i kho&#7843;n:</strong> {{ transfer_info.account }}</p>
-                        <p><strong>Ch&#7911; t&#224;i kho&#7843;n:</strong> {{ transfer_info.owner }}</p>
+                        <p><strong>Ngân hàng:</strong> {{ transfer_info.bank_name }}</p>
+                        <p><strong>Số tài khoản:</strong> {{ transfer_info.account }}</p>
                     {% elif order.payment_method == 'momo' %}
-                        <p><strong>V&#237; MoMo:</strong> {{ transfer_info.wallet }}</p>
-                        <p><strong>Ng&#432;&#7901;i nh&#7853;n:</strong> {{ transfer_info.owner }}</p>
+                        <p><strong>Ví MoMo:</strong> {{ transfer_info.wallet }}</p>
                     {% endif %}
-                    <p><strong>S&#7889; ti&#7873;n:</strong> {{ order.total|floatformat:0 }} &#273;</p>
-                    <p><strong>N&#7897;i dung:</strong> <code>{{ transfer_info.content }}</code></p>
-                    <p class="muted small">Ch&#7881; admin &#273;&#432;&#7907;c x&#225;c nh&#7853;n sau khi &#273;&#7889;i so&#225;t th&#7921;c t&#7871;.</p>
-                {% else %}
-                    <p class="muted">Ch&#432;a c&#7845;u h&#236;nh th&#244;ng tin nh&#7853;n ti&#7873;n. <strong>&#272;&#7915;ng chuy&#7875;n ti&#7873;n th&#7853;t</strong> cho &#273;&#417;n demo n&#224;y.</p>
                 {% endif %}
+
+                <div class="qr-payment-facts">
+                    <div>
+                        <span>Số tiền cần chuyển</span>
+                        <strong class="price">{{ order.total|floatformat:0 }} đ</strong>
+                    </div>
+                    <div>
+                        <span>Nội dung chuyển khoản</span>
+                        <code>SPORTSHOP{{ order.pk }}</code>
+                    </div>
+                </div>
+
+                <p class="qr-payment-tip">
+                    Mã QR tĩnh không tự điền số tiền và mã đơn. Hãy nhập chính xác
+                    <strong>số tiền</strong> và <strong>nội dung</strong> ở trên trong ứng dụng
+                    thanh toán, đồng thời kiểm tra tên người nhận trước khi xác nhận.
+                    Nếu xem bằng điện thoại, có thể mở ảnh QR lớn rồi chọn quét từ thư viện ảnh
+                    trong ứng dụng hỗ trợ.
+                </p>
+                <p class="qr-payment-warning">
+                    Đây có thể là giao dịch tiền thật. SportShop chưa có API đối soát tự động:
+                    đơn hàng giữ trạng thái <strong>Chờ xác nhận thanh toán</strong> cho đến khi
+                    quản trị viên kiểm tra tiền nhận và xác nhận trên trang quản trị.
+                </p>
             </div>
         {% endif %}
         <hr>

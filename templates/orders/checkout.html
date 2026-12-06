@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load static %}
 {% block title %}X&#225;c nh&#7853;n &#273;&#7863;t h&#224;ng{% endblock %}
 {% block content %}
 <div class="page-heading">
@@ -47,9 +48,29 @@
                         <small>Tr&#7843; ti&#7873;n khi nh&#7853;n h&#224;ng (m&#244; ph&#7887;ng).</small>
                         {% elif option.data.value == 'bank' %}
                         <small>Chuy&#7875;n kho&#7843;n tr&#432;&#7899;c, x&#225;c nh&#7853;n th&#7911; c&#244;ng.</small>
-                        {% elif option.data.value == 'momo' %}
+                        
+                        <!-- SPORTSHOP_CHECKOUT_QR_PREVIEW_V1 bank -->
+                        <span class="payment-qr-preview" aria-label="Xem truoc QR ngan hang">
+                            <strong>QR ngân hàng - xem trước</strong>
+                            <img src="{% static 'images/payments/bank-qr.png' %}"
+                                 alt="QR ngân hàng nhận chuyển khoản SportShop"
+                                 loading="lazy">
+                            <small>Số tiền tạm tính: <strong>{{ total|floatformat:0 }} đ</strong></small>
+                            <small class="payment-qr-preview-warning">Chưa chuyển tiền ở bước này. Hãy xác nhận đặt hàng trước để có mã đơn và số tiền chính xác.</small>
+                        </span>
+{% elif option.data.value == 'momo' %}
                         <small>V&#237; MoMo: h&#432;&#7899;ng d&#7851;n chuy&#7875;n ti&#7873;n th&#7911; c&#244;ng; ch&#432;a t&#237;ch h&#7907;p API.</small>
-                        {% endif %}
+                        
+                        <!-- SPORTSHOP_CHECKOUT_QR_PREVIEW_V1 momo -->
+                        <span class="payment-qr-preview" aria-label="Xem truoc QR MoMo">
+                            <strong>QR MoMo - xem trước</strong>
+                            <img src="{% static 'images/payments/momo-qr.png' %}"
+                                 alt="QR MoMo nhận chuyển tiền SportShop"
+                                 loading="lazy">
+                            <small>Số tiền tạm tính: <strong>{{ total|floatformat:0 }} đ</strong></small>
+                            <small class="payment-qr-preview-warning">Chưa chuyển tiền ở bước này. Hãy xác nhận đặt hàng trước để có mã đơn và số tiền chính xác.</small>
+                        </span>
+{% endif %}
                     </span>
                 </label>
                 {% endfor %}
@@ -61,7 +82,9 @@
                 <small>D&#7921; ki&#7871;n 3&#8211;5 ng&#224;y l&#224;m vi&#7879;c; kh&#244;ng t&#237;nh cu&#7889;i tu&#7847;n, ch&#432;a t&#237;nh ng&#224;y l&#7877;. Kh&#244;ng ph&#7843;i cam k&#7871;t giao h&#224;ng.</small>
             </div>
             <div class="checkout-disclaimer" role="note">
-                <strong>Demo h&#7885;c thu&#7853;t:</strong> Website ch&#432;a k&#7871;t n&#7889;i c&#7893;ng thanh to&#225;n hay &#273;&#417;n v&#7883; v&#7853;n chuy&#7875;n th&#7921;c t&#7871;. Ch&#7885;n MoMo/ng&#226;n h&#224;ng kh&#244;ng t&#7921; &#273;&#7897;ng tr&#7915; ti&#7873;n.
+                <strong>Lưu ý về thanh toán QR:</strong> QR ngân hàng và MoMo có thể nhận tiền thật
+                khi khách hàng chủ động chuyển khoản. Website chưa kết nối API đối soát tự động;
+                chỉ xác nhận đã thanh toán sau khi cửa hàng kiểm tra tiền thực nhận.
             </div>
             <button type="submit" class="btn btn-full">X&#225;c nh&#7853;n &#273;&#7863;t h&#224;ng</button>
         </form>
