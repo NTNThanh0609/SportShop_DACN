@@ -116,3 +116,18 @@
 /* Override generic theme button[type=submit] only for the cancel action. */
 .ssod button.ssod__cancel-btn[type="submit"] { background:#fff6f6 !important; border-color:#f0cfd0 !important; color:#b23b4d !important; }
 .ssod button.ssod__cancel-btn[type="submit"]:hover { background:#ffe9ea !important; }
+
+/* SPORTSHOP V3 - COPY SUCCESS MESSAGE */
+
+.ssod__copy-message {
+    display: block;
+    margin: 9px 0 0;
+    padding: 0;
+
+    color: #15803d;
+    font-size: 12px;
+    font-weight: 750;
+    line-height: 1.5;
+
+    text-align: right;
+}

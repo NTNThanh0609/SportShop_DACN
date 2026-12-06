@@ -234,7 +234,27 @@
             try {
                 if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('Clipboard unavailable');
                 await navigator.clipboard.writeText(value);
-                if (feedback) feedback.textContent = 'Đã sao chép thông tin vào bộ nhớ tạm.';
+                // Xoa thong bao sao chep truoc do
+root.querySelectorAll('.ssod__copy-message').forEach(function (msg) {
+    msg.remove();
+});
+
+// Tim dung muc vua bam nut Sao chep
+var card = button.closest(
+    '.ssod__amount-card, .ssod__code-card'
+);
+
+if (card) {
+    var message = document.createElement('p');
+
+    message.className = 'ssod__copy-message';
+    message.setAttribute('role', 'status');
+    message.setAttribute('aria-live', 'polite');
+
+    message.textContent = '✓ Đã sao chép';
+
+    card.appendChild(message);
+}
             } catch (error) {
                 window.prompt('Hãy sao chép nội dung sau:', value);
             }
