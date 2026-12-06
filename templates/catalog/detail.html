@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 {% load static %}
-
+{% load vn_money %}
 {% block title %}{{ product.name }}{% endblock %}
 
 {% block content %}
@@ -180,7 +180,8 @@
         </form>
 
 
-        <!-- GIAO DIEN CU CHO SAN PHAM CHUA CO MAU -->
+      
+        <!-- GIAO DIEN CHON BIEN THE SKU -->
         {% else %}
 
         <h3>Chọn biến thể (SKU)</h3>
@@ -202,6 +203,7 @@
                 {% for v in product.variants.all %}
                 <option
                     value="{{ v.pk }}"
+                    data-price="{{ v.price|floatformat:0 }}"
                     {% if v.stock < 1 %}disabled{% endif %}
                 >
                     {{ v.sku }}
@@ -218,11 +220,20 @@
                     • {{ v.option }}
                     {% endif %}
 
-                    — {{ v.price|floatformat:0 }}đ
+                    — {{ v.price|vnd }}
                     — Còn {{ v.stock }}
                 </option>
                 {% endfor %}
             </select>
+
+            <!-- GIA TIEN CAP NHAT THEO BIEN THE -->
+            <p
+                class="selected-price"
+                id="legacy-selected-price"
+                aria-live="polite"
+            >
+                Chọn biến thể để xem giá
+            </p>
 
             <label for="qty">Số lượng</label>
 
@@ -241,6 +252,53 @@
             </button>
 
         </form>
+
+        <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const variantSelect = document.getElementById("variant");
+            const priceDisplay = document.getElementById(
+                "legacy-selected-price"
+            );
+
+            if (!variantSelect || !priceDisplay) {
+                return;
+            }
+
+            const moneyFormatter = new Intl.NumberFormat("vi-VN", {
+                maximumFractionDigits: 0
+            });
+
+            function updateVariantPrice() {
+                const selectedOption =
+                    variantSelect.options[variantSelect.selectedIndex];
+
+                if (!selectedOption || !selectedOption.value) {
+                    priceDisplay.textContent =
+                        "Chọn biến thể để xem giá";
+                    return;
+                }
+
+                const rawPrice = selectedOption.dataset.price;
+                const amount = Number(rawPrice);
+
+                if (!rawPrice || !Number.isFinite(amount)) {
+                    priceDisplay.textContent =
+                        "Giá sản phẩm chưa được cập nhật";
+                    return;
+                }
+
+                priceDisplay.textContent =
+                    "Giá bán: " + moneyFormatter.format(amount) + " đ";
+            }
+
+            variantSelect.addEventListener(
+                "change",
+                updateVariantPrice
+            );
+
+            updateVariantPrice();
+        });
+        </script>
 
         {% endif %}
 
