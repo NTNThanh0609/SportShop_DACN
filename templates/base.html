@@ -120,12 +120,15 @@
         defer
         src="{% static 'js/main.js' %}">
     </script>
+{% if request.resolver_match.view_name == 'orders:checkout' or request.resolver_match.view_name == 'orders:detail' %}
+<link rel="stylesheet" href="{% static 'css/checkout-payment.css' %}">
+{% endif %}
 </head>
 
 <body>
 
     <div class="topbar">
-        DEMO HỌC THUẬT • Dữ liệu sản phẩm minh họa • Thanh toán COD mô phỏng
+        DEMO HỌC THUẬT • Dữ liệu sản phẩm minh họa • Thanh toán mô phỏng
     </div>
 
     <header class="header">
@@ -254,7 +257,7 @@
             <div>
                 <strong>Phạm vi đồ án</strong>
                 <p>
-                    Vợt cầu lông • Giày đá bóng • COD mô phỏng
+                    Vợt cầu lông • Giày đá bóng • Thanh toán mô phỏng
                 </p>
             </div>
 

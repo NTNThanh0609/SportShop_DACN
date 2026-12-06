@@ -334,3 +334,112 @@
     border-color: #f9a8d4;
     color: #be185d;
 }
+/* SPORTSHOP - CHECKOUT PAYMENT UI */
+
+.payment-fieldset {
+    border: 0;
+    margin: 24px 0;
+    padding: 0;
+    min-width: 0;
+}
+
+.payment-fieldset legend {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #242044;
+}
+
+.payment-fieldset > p {
+    margin-bottom: 16px;
+}
+
+.payment-choice {
+    display: flex !important;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px;
+    margin-bottom: 12px;
+    width: 100%;
+    border: 1px solid #dfe3ef;
+    border-radius: 14px;
+    background: #fff;
+    cursor: pointer;
+    transition: border-color .2s, background .2s;
+    box-sizing: border-box;
+}
+
+.payment-choice:hover {
+    border-color: #7456ed;
+    background: #f8f6ff;
+}
+
+.payment-choice:has(input:checked) {
+    border: 2px solid #7456ed;
+    background: #f5f2ff;
+}
+
+.payment-choice input[type="radio"] {
+    width: 18px !important;
+    height: 18px !important;
+    flex: 0 0 18px;
+    margin: 3px 0 0;
+    accent-color: #7456ed;
+}
+
+.payment-choice span {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
+}
+
+.payment-choice strong {
+    font-size: 15px;
+    line-height: 1.5;
+    color: #242044;
+}
+
+.payment-choice small {
+    display: block;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #62647b;
+}
+
+.checkout-estimate {
+    padding: 18px;
+    margin: 20px 0;
+    background: #f0f5ff;
+    border: 1px solid #dce6ff;
+    border-radius: 14px;
+}
+
+.checkout-estimate p {
+    font-size: 19px;
+    font-weight: 700;
+    margin: 10px 0;
+    color: #4338ca;
+}
+
+.checkout-disclaimer {
+    margin-bottom: 18px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #62647b;
+}
+
+@media (max-width: 768px) {
+    .payment-choice {
+        padding: 14px;
+    }
+
+    .payment-choice strong {
+        font-size: 14px;
+    }
+
+    .checkout-estimate p {
+        font-size: 17px;
+    }
+}

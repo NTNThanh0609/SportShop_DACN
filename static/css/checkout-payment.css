@@ -1,0 +1,22 @@
+/* SportShop checkout v1: scoped to payment and delivery widgets */
+.checkout-field {margin: 14px 0;}
+.checkout-field label {display:block;margin:0 0 6px;font-weight:700;font-size:13px;}
+.checkout-field input,.checkout-field textarea {width:100%;}
+.payment-fieldset {border:0;padding:0;margin:28px 0 20px;min-width:0;}
+.payment-fieldset legend {font-size:18px;font-weight:800;margin-bottom:3px;}
+.payment-choice {display:flex;align-items:flex-start;gap:12px;padding:15px 16px;border:1px solid #d9dff3;border-radius:13px;margin:10px 0;background:#fff;cursor:pointer;transition:border-color .15s,background .15s;}
+.payment-choice input[type=radio] {width:18px;height:18px;flex:0 0 18px;margin:3px 0 0;accent-color:#4f46e5;}
+.payment-choice span {display:grid;gap:3px;min-width:0;}
+.payment-choice strong {font-weight:750;color:#1e293b;}
+.payment-choice small {color:#64748b;font-size:12px;line-height:1.5;}
+.payment-choice:has(input:checked) {border-color:#6366f1;background:#f5f3ff;box-shadow:0 0 0 2px rgba(99,102,241,.09);}
+.payment-choice:focus-within {outline:2px solid #a5b4fc;outline-offset:2px;}
+.checkout-estimate {background:#f1f8ff;border:1px solid #c5d9ff;border-radius:12px;padding:16px;margin:22px 0 14px;}
+.checkout-estimate strong {font-size:14px;color:#1d4ed8;}
+.checkout-estimate p {margin:7px 0;font-size:21px;font-weight:800;color:#1e293b;}
+.checkout-estimate small {font-size:12px;color:#52617a;line-height:1.5;display:block;}
+.checkout-disclaimer {padding:13px 15px;border-radius:12px;background:#fff8e9;border:1px solid #f1d9a9;color:#835b1d;font-size:12px;margin-top:16px;}
+.transfer-box {margin:20px 0;background:#f8faff;border:1px solid #d8dfff;border-radius:12px;padding:16px;overflow-wrap:anywhere;}
+.transfer-box h4 {margin:0 0 12px;color:#3730a3;}
+.transfer-box p {margin:8px 0;font-size:13px;}
+@media(max-width:760px) {.checkout-estimate p {font-size:19px}.payment-choice{padding:13px}.cart-layout .summary {position:static;}}
