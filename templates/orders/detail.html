@@ -27,6 +27,67 @@
         </div>
     </header>
 
+    <!-- SPORTSHOP_ORDER_TRACKING_V1: status-based progress without extra DB fields -->
+    {% if order.status == 'cancelled' %}
+    <section class="ssod__track ssod__track--cancelled" data-order-tracking data-order-status="cancelled" aria-labelledby="ssod-tracking-title">
+        <div class="ssod__track-header">
+            <div>
+                <span class="ssod__track-eyebrow">THEO DÕI ĐƠN HÀNG</span>
+                <h2 id="ssod-tracking-title">Đơn hàng đã hủy</h2>
+            </div>
+            <span class="ssod__track-badge ssod__track-badge--cancelled">Đã hủy</span>
+        </div>
+        <p class="ssod__track-cancel-message">Đơn hàng này đã hủy. Tiến trình xử lý đã dừng.</p>
+        {% if order.payment_status == 'refund_due' %}
+        <p class="ssod__track-refund">Khách đã thanh toán: cần liên hệ cửa hàng để đối soát và xử lý hoàn tiền.</p>
+        {% endif %}
+    </section>
+    {% else %}
+    <section class="ssod__track" data-order-tracking data-order-status="{{ order.status }}" aria-labelledby="ssod-tracking-title">
+        <div class="ssod__track-header">
+            <div>
+                <span class="ssod__track-eyebrow">THEO DÕI ĐƠN HÀNG</span>
+                <h2 id="ssod-tracking-title">Tiến trình đơn hàng</h2>
+            </div>
+            <span class="ssod__track-badge">{{ order.get_status_display }}</span>
+        </div>
+        <ol class="ssod__track-steps" aria-label="Các bước xử lý đơn hàng">
+            <li class="ssod__track-step {% if order.status == 'pending' %}is-current{% else %}is-done{% endif %}"
+                data-stage="pending" {% if order.status == 'pending' %}aria-current="step"{% endif %}>
+                <span class="ssod__track-dot" aria-hidden="true">{% if order.status == 'pending' %}1{% else %}✓{% endif %}</span>
+                <span class="ssod__track-text"><strong>Chờ xác nhận</strong><small>Đơn hàng được tạo</small></span>
+            </li>
+            <li class="ssod__track-step {% if order.status == 'confirmed' %}is-current{% elif order.status == 'shipping' or order.status == 'completed' %}is-done{% endif %}"
+                data-stage="confirmed" {% if order.status == 'confirmed' %}aria-current="step"{% endif %}>
+                <span class="ssod__track-dot" aria-hidden="true">{% if order.status == 'shipping' or order.status == 'completed' %}✓{% else %}2{% endif %}</span>
+                <span class="ssod__track-text"><strong>Đã xác nhận</strong><small>Cửa hàng duyệt đơn</small></span>
+            </li>
+            <li class="ssod__track-step {% if order.status == 'shipping' %}is-current{% elif order.status == 'completed' %}is-done{% endif %}"
+                data-stage="shipping" {% if order.status == 'shipping' %}aria-current="step"{% endif %}>
+                <span class="ssod__track-dot" aria-hidden="true">{% if order.status == 'completed' %}✓{% else %}3{% endif %}</span>
+                <span class="ssod__track-text"><strong>Đang giao</strong><small>Đơn đang vận chuyển</small></span>
+            </li>
+            <li class="ssod__track-step {% if order.status == 'completed' %}is-current is-done{% endif %}"
+                data-stage="completed" {% if order.status == 'completed' %}aria-current="step"{% endif %}>
+                <span class="ssod__track-dot" aria-hidden="true">{% if order.status == 'completed' %}✓{% else %}4{% endif %}</span>
+                <span class="ssod__track-text"><strong>Hoàn tất</strong><small>Giao nhận hoàn tất</small></span>
+            </li>
+        </ol>
+        <div class="ssod__track-summary" role="status">
+            {% if order.status == 'pending' %}
+                Cửa hàng đang chờ xác nhận đơn hàng.
+            {% elif order.status == 'confirmed' %}
+                Đơn hàng đã được duyệt. Cửa hàng đang chuẩn bị giao.
+            {% elif order.status == 'shipping' %}
+                Đơn hàng đang được vận chuyển.
+            {% elif order.status == 'completed' %}
+                Đơn hàng đã được đánh dấu hoàn tất.
+            {% endif %}
+        </div>
+        <p class="ssod__track-disclaimer">Các bước thể hiện trạng thái hiện tại; chưa lưu thời gian chuyển từng bước.</p>
+    </section>
+    {% endif %}
+
     <div class="ssod__overview">
         <section class="ssod__card ssod__items" aria-labelledby="ssod-products-title">
             <div class="ssod__card-heading">

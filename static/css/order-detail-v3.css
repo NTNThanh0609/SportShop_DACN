@@ -172,3 +172,174 @@
     font-size: 12px;
     line-height: 1.6;
 }
+
+/* SPORTSHOP_ORDER_TRACKING_V1: isolated timeline for order detail only. */
+.ssod__track {
+  background: #fff;
+  border: 1px solid #e7e4f8;
+  border-radius: 18px;
+  box-shadow: 0 9px 22px rgba(46, 36, 115, .045);
+  padding: 23px 25px 20px;
+  margin-bottom: 18px;
+  min-width: 0;
+}
+.ssod__track-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.ssod__track-eyebrow {
+  display: block;
+  font-size: 11px;
+  color: #7154c5;
+  font-weight: 850;
+  letter-spacing: .1em;
+}
+.ssod__track-header h2 {
+  margin: 5px 0 0;
+  font-size: 21px;
+  line-height: 1.3;
+  color: #242448;
+}
+.ssod__track-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  background: #f2edff;
+  color: #6345b7;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 750;
+}
+.ssod__track-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ssod__track-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  text-align: center;
+  padding: 0 8px;
+  color: #9397a9;
+}
+.ssod__track-step:not(:first-child)::before {
+  content: '';
+  position: absolute;
+  top: 17px;
+  right: 50%;
+  width: 100%;
+  height: 3px;
+  background: #e6e8f2;
+  z-index: 0;
+}
+.ssod__track-step.is-done:not(:first-child)::before,
+.ssod__track-step.is-current:not(:first-child)::before {
+  background: #b7e7d2;
+}
+.ssod__track-dot {
+  position: relative;
+  z-index: 1;
+  width: 36px;
+  height: 36px;
+  border: 2px solid #e1e3ef;
+  border-radius: 50%;
+  background: #f5f6fb;
+  color: #9ba1b5;
+  font-weight: 800;
+  font-size: 14px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+}
+.ssod__track-step.is-done .ssod__track-dot {
+  background: #e3f7ed;
+  border-color: #9ddfbe;
+  color: #198257;
+  font-size: 19px;
+}
+.ssod__track-step.is-current .ssod__track-dot {
+  background: #6137c2;
+  border-color: #6137c2;
+  color: #fff;
+  box-shadow: 0 0 0 5px #f0ebff;
+}
+.ssod__track-step.is-current.is-done .ssod__track-dot {
+  background: #198257;
+  border-color: #198257;
+  box-shadow: 0 0 0 5px #e9f8f0;
+}
+.ssod__track-text { display: grid; gap: 4px; margin-top: 11px; min-width: 0; }
+.ssod__track-text strong {
+  font-size: 13px;
+  line-height: 1.35;
+  color: #85899e;
+  font-weight: 780;
+}
+.ssod__track-text small {
+  color: #9398aa;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.ssod__track-step.is-current .ssod__track-text strong { color: #5430aa; }
+.ssod__track-step.is-done .ssod__track-text strong { color: #227559; }
+.ssod__track-summary {
+  margin-top: 22px;
+  border: 1px solid #e1e0f4;
+  border-radius: 10px;
+  background: #f8f7ff;
+  padding: 12px 14px;
+  color: #554c82;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.ssod__track-disclaimer {
+  margin: 9px 0 0;
+  color: #85899f;
+  font-size: 11px;
+  line-height: 1.6;
+}
+.ssod__track--cancelled { border-color: #f1dada; background: #fffafa; }
+.ssod__track--cancelled .ssod__track-header { margin-bottom: 12px; }
+.ssod__track-badge--cancelled { background: #fff0ef; color: #a5353f; }
+.ssod__track-cancel-message { margin: 0; font-size: 13px; color: #805259; line-height: 1.6; }
+.ssod__track-refund {
+  background: #fff8e9;
+  border: 1px solid #efdbad;
+  padding: 10px 12px;
+  border-radius: 9px;
+  color: #8d652c;
+  font-size: 12px;
+  line-height: 1.6;
+}
+@media (max-width: 700px) {
+  .ssod__track { padding: 18px; }
+  .ssod__track-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .ssod__track-step {
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+    gap: 12px;
+    padding: 12px;
+    background: #f9faff;
+    border: 1px solid #eceefa;
+    border-radius: 12px;
+  }
+  .ssod__track-step:not(:first-child)::before { display: none; }
+  .ssod__track-text { margin-top: 0; }
+}
+@media (max-width: 480px) {
+  .ssod__track-steps { grid-template-columns: 1fr; gap: 10px; }
+  .ssod__track-header h2 { font-size: 19px; }
+  .ssod__track-header { margin-bottom: 15px; }
+}
+
