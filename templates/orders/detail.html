@@ -118,7 +118,10 @@
     <section class="ssod__payment" aria-labelledby="ssod-payment-title">
         <div class="ssod__payment-heading">
             <div>
-                <span class="ssod__card-kicker">THANH TOÁN</span>
+              <span id="payment-status-value"
+      class="ssod__pill {% if order.payment_status == 'paid' %}ssod__pill--success{% elif order.payment_status == 'refund_due' %}ssod__pill--danger{% else %}ssod__pill--subtle{% endif %}">
+    {{ order.get_payment_status_display }}
+</span>
                 <h2 id="ssod-payment-title">
                     {% if order.payment_method == 'bank' %}
                         Chuyển khoản ngân hàng
