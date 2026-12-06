@@ -4,7 +4,7 @@ from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.utils import timezone
 from catalog.models import ProductVariant
-from .models import Order, OrderItem
+from .models import Order, OrderItem, OrderStatusHistory
 from .payment_delivery import estimated_delivery_window
 
 
@@ -66,6 +66,8 @@ ALLOWED = {
 @transaction.atomic
 def change_status(order_id, new_status, *, actor, as_staff=False):
     order = Order.objects.select_for_update().get(pk=order_id)
+    previous_status = order.status
+    
     if as_staff:
         if not actor.is_active or not actor.is_staff:
             raise ValidationError('Chỉ nhân viên quản trị mới có quyền này.')
@@ -97,8 +99,23 @@ def change_status(order_id, new_status, *, actor, as_staff=False):
         # A refund is NOT automatically executed; it requires manual action.
         order.payment_status = Order.PaymentStatus.REFUND_DUE
         changed.append('payment_status')
+   
     order.status = new_status
     order.save(update_fields=changed)
+
+    # Ghi lich su sau khi chuyen trang thai thanh cong
+    OrderStatusHistory.objects.create(
+        order=order,
+        from_status=previous_status,
+        to_status=new_status,
+        source=(
+            OrderStatusHistory.Source.STAFF
+            if as_staff
+            else OrderStatusHistory.Source.CUSTOMER
+        ),
+        changed_by=actor,
+    )
+
     return order
 
 

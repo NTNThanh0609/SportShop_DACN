@@ -1,6 +1,6 @@
 from django.contrib import admin, messages
 from django.core.exceptions import ValidationError
-from .models import Order, OrderItem
+from .models import Order, OrderItem, OrderStatusHistory
 from .services import change_status, mark_payment_received, clear_customer_payment_report
 
 
@@ -9,6 +9,25 @@ class OrderItemInline(admin.TabularInline):
     extra = 0
     can_delete = False
     readonly_fields = ('variant', 'product_name', 'sku_snapshot', 'size_snapshot', 'unit_price', 'quantity')
+
+    def has_add_permission(self, request, obj=None):
+        return False
+
+class OrderStatusHistoryInline(admin.TabularInline):
+    model = OrderStatusHistory
+
+    extra = 0
+    can_delete = False
+
+    fields = (
+        "from_status",
+        "to_status",
+        "source",
+        "changed_by",
+        "changed_at",
+    )
+
+    readonly_fields = fields
 
     def has_add_permission(self, request, obj=None):
         return False
@@ -83,7 +102,10 @@ class OrderAdmin(admin.ModelAdmin):
     list_display = ('id', 'user', 'status', 'payment_method', 'payment_status', 'payment_report_flag', 'estimated_delivery_to', 'total', 'created_at')
     list_filter = ('status', 'payment_method', 'payment_status', PaymentReportedFilter, 'created_at')
     search_fields = ('id', 'user__username', 'recipient_name', 'phone')
-    inlines = [OrderItemInline]
+    inlines = [
+    OrderItemInline,
+    OrderStatusHistoryInline,
+]
     readonly_fields = ('user', 'request_key', 'recipient_name', 'phone', 'address', 'note',
                        'status', 'payment_method', 'payment_status', 'payment_reported_at', 'payment_confirmed_at', 'estimated_delivery_from', 'estimated_delivery_to', 'shipping_fee', 'total', 'created_at', 'updated_at')
     actions = [

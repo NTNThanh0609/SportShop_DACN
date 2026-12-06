@@ -211,6 +211,89 @@
 
     {% endif %}
 
+<!-- SPORTSHOP - LICH SU XU LY DON HANG -->
+<section
+    class="ssod__history"
+    data-order-history
+    aria-labelledby="ssod-history-title"
+>
+    <div class="ssod__history-heading">
+        <span class="ssod__track-eyebrow">
+            LỊCH SỬ ĐƠN HÀNG
+        </span>
+
+        <h2 id="ssod-history-title">
+            Lịch sử xử lý đơn hàng
+        </h2>
+
+        <p>
+            Theo dõi thời gian cửa hàng cập nhật
+            trạng thái đơn hàng của bạn.
+        </p>
+    </div>
+
+    <ol class="ssod__history-list">
+
+        <!-- THOI DIEM TAO DON -->
+        <li class="ssod__history-entry">
+
+            <strong>Đơn hàng được tạo</strong>
+
+            <time datetime="{{ order.created_at|date:'c' }}">
+                {{ order.created_at|date:'d/m/Y H:i' }}
+            </time>
+
+            <small>
+                Khách hàng đã gửi yêu cầu đặt hàng.
+            </small>
+        </li>
+
+        <!-- CAC LAN CHUYEN TRANG THAI -->
+        {% for event in order.status_history.all %}
+
+        <li
+            class="ssod__history-entry{% if event.to_status == 'cancelled' %} ssod__history-entry--cancelled{% endif %}"
+            data-history-state="{{ event.to_status }}"
+        >
+
+            <strong>
+                {{ event.get_to_status_display }}
+            </strong>
+
+            <time datetime="{{ event.changed_at|date:'c' }}">
+                {{ event.changed_at|date:'d/m/Y H:i' }}
+            </time>
+
+            <small>
+                Cập nhật bởi:
+                {{ event.get_source_display }}
+            </small>
+        </li>
+
+        {% empty %}
+
+        <li class="ssod__history-empty">
+
+            {% if order.status == 'pending' %}
+
+                Đơn hàng đang chờ cửa hàng xác nhận.
+                Chưa có lần cập nhật trạng thái nào.
+
+            {% else %}
+
+                Chưa có dữ liệu thời gian chuyển trạng thái
+                của đơn hàng này. Các thay đổi trước khi
+                bật chức năng lịch sử không được ghi nhận.
+
+            {% endif %}
+
+        </li>
+
+        {% endfor %}
+
+    </ol>
+</section>
+
     <!-- THONG TIN DON HANG -->
     <div class="ssod__overview">
 

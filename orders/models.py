@@ -84,3 +84,62 @@ class OrderItem(models.Model):
 
     def __str__(self):
         return f'{self.product_name} x {self.quantity}'
+
+# SPORTSHOP - ORDER STATUS HISTORY
+class OrderStatusHistory(models.Model):
+
+    class Source(models.TextChoices):
+        STAFF = "staff", "Cửa hàng"
+        CUSTOMER = "customer", "Khách hàng"
+
+    order = models.ForeignKey(
+        Order,
+        on_delete=models.CASCADE,
+        related_name="status_history",
+        verbose_name="Đơn hàng",
+    )
+
+    from_status = models.CharField(
+        "Trạng thái trước",
+        max_length=12,
+        choices=Order.Status.choices,
+    )
+
+    to_status = models.CharField(
+        "Trạng thái sau",
+        max_length=12,
+        choices=Order.Status.choices,
+    )
+
+    source = models.CharField(
+        "Người thực hiện",
+        max_length=10,
+        choices=Source.choices,
+    )
+
+    changed_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="order_status_history_entries",
+        verbose_name="Tài khoản thực hiện",
+    )
+
+    changed_at = models.DateTimeField(
+        "Thời điểm thay đổi",
+        auto_now_add=True,
+        db_index=True,
+    )
+
+    class Meta:
+        ordering = ["changed_at", "id"]
+        verbose_name = "Lịch sử trạng thái đơn hàng"
+        verbose_name_plural = "Lịch sử trạng thái đơn hàng"
+
+    def __str__(self):
+        return (
+            f"Đơn #{self.order_id}: "
+            f"{self.get_from_status_display()} → "
+            f"{self.get_to_status_display()}"
+        )

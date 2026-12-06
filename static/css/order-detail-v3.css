@@ -369,3 +369,121 @@
 .ssod .ssod__copy-message.ssod__copy-error {
     color: #dc2626;
 }
+
+/* SPORTSHOP - ORDER STATUS HISTORY */
+
+.ssod__history {
+    margin: 18px 0 22px;
+    padding: 24px;
+
+    background: #ffffff;
+    border: 1px solid #e8e7f5;
+    border-radius: 16px;
+
+    box-shadow: 0 5px 18px rgba(39, 32, 91, 0.04);
+}
+
+.ssod__history-heading {
+    margin-bottom: 24px;
+}
+
+.ssod__history-heading h2 {
+    margin: 7px 0 5px;
+    font-size: 21px;
+    font-weight: 800;
+    color: #272445;
+}
+
+.ssod__history-heading p {
+    margin: 0;
+    color: #797e93;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.ssod__history-list {
+    margin: 0 0 0 9px;
+    padding: 0;
+    list-style: none;
+}
+
+.ssod__history-entry {
+    position: relative;
+
+    padding: 0 0 24px 30px;
+    border-left: 2px solid #dcd7f5;
+
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.ssod__history-entry:last-child {
+    padding-bottom: 0;
+    border-left-color: transparent;
+}
+
+.ssod__history-entry::before {
+    content: "";
+
+    position: absolute;
+    top: 2px;
+    left: -8px;
+
+    width: 14px;
+    height: 14px;
+
+    border-radius: 50%;
+    background: #6a40d4;
+    border: 3px solid #eee8ff;
+}
+
+.ssod__history-entry--cancelled::before {
+    background: #dc525e;
+    border-color: #ffe6e8;
+}
+
+.ssod__history-entry strong {
+    color: #2c2852;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.ssod__history-entry time {
+    color: #633dc1;
+    font-size: 12px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.ssod__history-entry small {
+    color: #7c8297;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.ssod__history-empty {
+    margin: 0 0 0 30px;
+    padding: 12px 14px;
+
+    background: #f7f6fd;
+    border-radius: 10px;
+
+    color: #767b91;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+@media (max-width: 700px) {
+    .ssod__history {
+        padding: 18px;
+    }
+
+    .ssod__history-heading h2 {
+        font-size: 19px;
+    }
+
+    .ssod__history-entry {
+        padding-left: 23px;
+    }
+}

@@ -72,7 +72,11 @@ def order_list(request):
 
 @login_required
 def order_detail(request, pk):
-    order = get_object_or_404(Order.objects.prefetch_related('items'), pk=pk, user=request.user)
+    order = get_object_or_404(Order.objects.prefetch_related(
+    'items',
+    'status_history',
+), 
+                              pk=pk, user=request.user)
     return render(request, 'orders/detail.html', {'order': order, 'transfer_info': get_payment_instructions(order)})
 
 
