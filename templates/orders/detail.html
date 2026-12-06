@@ -69,14 +69,18 @@
 
             {% if order.status == 'pending' %}
             <div class="ssod__cancel-block">
-                {% if order.payment_method != 'cod' %}
-                <p>Đã chuyển tiền? Hãy liên hệ cửa hàng trước khi hủy đơn để được hỗ trợ đối soát.</p>
+                {% if order.payment_reported_at and order.payment_method != 'cod' %}
+                    <p>Đơn đã được báo chuyển khoản. Hãy liên hệ cửa hàng để yêu cầu hủy đơn / đối soát tiền; không thể tự hủy lúc này.</p>
+                {% else %}
+                    {% if order.payment_method != 'cod' %}
+                    <p>Đã chuyển tiền? Hãy liên hệ cửa hàng trước khi hủy đơn để được hỗ trợ đối soát.</p>
+                    {% endif %}
+                    <form method="post" action="{% url 'orders:cancel' order.pk %}"
+                          onsubmit="return confirm('Bạn chắc chắn muốn hủy đơn này?')">
+                        {% csrf_token %}
+                        <button type="submit" class="ssod__cancel-btn">Hủy đơn hàng</button>
+                    </form>
                 {% endif %}
-                <form method="post" action="{% url 'orders:cancel' order.pk %}"
-                      onsubmit="return confirm('Bạn chắc chắn muốn hủy đơn này?')">
-                    {% csrf_token %}
-                    <button type="submit" class="ssod__cancel-btn">Hủy đơn hàng</button>
-                </form>
             </div>
             {% endif %}
         </section>
@@ -212,6 +216,23 @@
                             <li>Hoàn tất giao dịch trong ứng dụng và chờ cửa hàng đối soát.</li>
                         </ol>
                     </div>
+                    <!-- SS_PAYMENT_REPORT_V1 -->
+                    {% if order.payment_reported_at %}
+                        <div class="ssod__payment-reported" role="status">
+                            <strong>✓ Đã gửi thông báo thanh toán</strong>
+                            <p>Gửi lúc {{ order.payment_reported_at|date:'d/m/Y H:i' }}.
+                               Cửa hàng sẽ đối soát tiền thực nhận. Đơn hàng chưa được xác nhận đã thanh toán.</p>
+                        </div>
+                    {% else %}
+                        <form class="ssod__payment-report-form" method="post"
+                              action="{% url 'orders:report_payment' order.pk %}"
+                              onsubmit="return confirm('Bạn đã hoàn tất chuyển khoản trong ứng dụng ngân hàng hoặc MoMo? SportShop sẽ ghi nhận thông báo và chờ cửa hàng kiểm tra tiền thực nhận.')">
+                            {% csrf_token %}
+                            <button class="ssod__payment-report-btn" type="submit">✓ Tôi đã thanh toán</button>
+                            <p>Chỉ bấm sau khi giao dịch đã hoàn tất trong ứng dụng ngân hàng hoặc MoMo.
+                               Nút này không tự chuyển trạng thái đơn thành Đã thanh toán.</p>
+                        </form>
+                    {% endif %}
                     <p class="ssod__copy-feedback" role="status" aria-live="polite"></p>
                 </div>
             </div>

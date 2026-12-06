@@ -1,7 +1,7 @@
 from django.contrib import admin, messages
 from django.core.exceptions import ValidationError
 from .models import Order, OrderItem
-from .services import change_status, mark_payment_received
+from .services import change_status, mark_payment_received, clear_customer_payment_report
 
 
 class OrderItemInline(admin.TabularInline):
@@ -30,6 +30,22 @@ def confirm_payment_action(modeladmin, request, queryset):
     )
 
 
+@admin.action(description="Gỡ báo chuyển tiền nhầm (đã kiểm tra chưa nhận tiền)")
+def clear_payment_report_action(modeladmin, request, queryset):
+    ok, failed = 0, 0
+    for order in queryset:
+        try:
+            if clear_customer_payment_report(order.pk, actor=request.user):
+                ok += 1
+        except ValidationError:
+            failed += 1
+    modeladmin.message_user(
+        request,
+        f"Gỡ báo chuyển tiền: {ok} đơn cập nhật, {failed} không hợp lệ.",
+        level=messages.WARNING if failed else messages.SUCCESS,
+    )
+
+
 def make_transition(new_status, title):
     def action(modeladmin, request, queryset):
         ok, failed = 0, 0
@@ -46,21 +62,46 @@ def make_transition(new_status, title):
     return action
 
 
+# SS_PAYMENT_REPORT_V1 - staff can find orders where customer reported payment.
+class PaymentReportedFilter(admin.SimpleListFilter):
+    title = 'Khách thông báo chuyển khoản'
+    parameter_name = 'customer_payment_notice'
+
+    def lookups(self, request, model_admin):
+        return [('yes', 'Đã báo'), ('no', 'Chưa báo')]
+
+    def queryset(self, request, queryset):
+        if self.value() == 'yes':
+            return queryset.filter(payment_reported_at__isnull=False)
+        if self.value() == 'no':
+            return queryset.filter(payment_reported_at__isnull=True)
+        return queryset
+
+
 @admin.register(Order)
 class OrderAdmin(admin.ModelAdmin):
-    list_display = ('id', 'user', 'status', 'payment_method', 'payment_status', 'estimated_delivery_to', 'total', 'created_at')
-    list_filter = ('status', 'payment_method', 'payment_status', 'created_at')
+    list_display = ('id', 'user', 'status', 'payment_method', 'payment_status', 'payment_report_flag', 'estimated_delivery_to', 'total', 'created_at')
+    list_filter = ('status', 'payment_method', 'payment_status', PaymentReportedFilter, 'created_at')
     search_fields = ('id', 'user__username', 'recipient_name', 'phone')
     inlines = [OrderItemInline]
     readonly_fields = ('user', 'request_key', 'recipient_name', 'phone', 'address', 'note',
-                       'status', 'payment_method', 'payment_status', 'payment_confirmed_at', 'estimated_delivery_from', 'estimated_delivery_to', 'shipping_fee', 'total', 'created_at', 'updated_at')
+                       'status', 'payment_method', 'payment_status', 'payment_reported_at', 'payment_confirmed_at', 'estimated_delivery_from', 'estimated_delivery_to', 'shipping_fee', 'total', 'created_at', 'updated_at')
     actions = [
         confirm_payment_action,
+        clear_payment_report_action,
         make_transition(Order.Status.CONFIRMED, 'Xác nhận đơn đã chọn'),
         make_transition(Order.Status.SHIPPING, 'Chuyển sang đang giao'),
         make_transition(Order.Status.COMPLETED, 'Đánh dấu hoàn tất'),
         make_transition(Order.Status.CANCELLED, 'Hủy và hoàn kho'),
     ]
+
+    @admin.display(description='Khách báo chuyển khoản', ordering='payment_reported_at')
+    def payment_report_flag(self, obj):
+        if obj.payment_reported_at is None:
+            return 'Chưa báo'
+        if obj.payment_status == Order.PaymentStatus.PAID:
+            return 'Đã báo / đã xác nhận'
+        return 'Đã báo / chờ đối soát'
 
     def has_add_permission(self, request):
         return False

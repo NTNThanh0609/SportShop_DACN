@@ -44,6 +44,11 @@ class Order(models.Model):
         "X\u00e1c nh\u1eadn thanh to\u00e1n l\u00fac", null=True, blank=True
     )
 
+    # SS_PAYMENT_REPORT_V1 - A customer report is NOT proof of payment.
+    payment_reported_at = models.DateTimeField(
+        "Khách báo đã chuyển tiền lúc", null=True, blank=True,
+    )
+
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name='orders')
     request_key = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
     recipient_name = models.CharField('Người nhận', max_length=150)

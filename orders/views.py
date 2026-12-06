@@ -8,7 +8,7 @@ from django.views.decorators.http import require_POST
 from cart.services import CART_KEY, cart_lines, raw_cart
 from .forms import CheckoutForm
 from .models import Order
-from .services import change_status, create_order
+from .services import change_status, create_order, report_payment_sent
 from .payment_delivery import estimated_delivery_window, get_payment_instructions
 
 
@@ -87,4 +87,24 @@ def cancel_order(request, pk):
         messages.success(request, 'Đã hủy đơn, tồn kho được hoàn lại.')
     except (ValidationError, Order.DoesNotExist) as exc:
         messages.error(request, str(exc))
+    return redirect('orders:detail', pk=pk)
+
+
+# SS_PAYMENT_REPORT_V1 - only the owner can report a transfer.
+@login_required
+@require_POST
+def report_payment(request, pk):
+    get_object_or_404(Order, pk=pk, user=request.user)
+    try:
+        created = report_payment_sent(pk, actor=request.user)
+    except ValidationError as exc:
+        messages.error(request, '; '.join(exc.messages))
+    else:
+        if created:
+            messages.success(
+                request,
+                'Đã gửi thông báo thanh toán. Cửa hàng sẽ kiểm tra tiền thực nhận trước khi xác nhận.'
+            )
+        else:
+            messages.info(request, 'Bạn đã gửi thông báo cho đơn này trước đó. Vui lòng chờ đối soát.')
     return redirect('orders:detail', pk=pk)

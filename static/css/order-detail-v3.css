@@ -131,3 +131,44 @@
 
     text-align: right;
 }
+
+/* SS_PAYMENT_REPORT_V1 - report payment; not a paid confirmation. */
+.ssod__payment-report-form, .ssod__payment-reported {
+    border: 1px solid #d9d9f4;
+    background: #f8f7ff;
+    border-radius: 14px;
+    padding: 16px;
+}
+.ssod .ssod__payment-report-btn[type="submit"] {
+    width: 100%;
+    min-height: 46px;
+    border: 0;
+    border-radius: 11px;
+    background: linear-gradient(110deg, #315feb, #8d30e7) !important;
+    color: #fff !important;
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+}
+.ssod .ssod__payment-report-btn[type="submit"]:hover { filter: brightness(.96); }
+.ssod .ssod__payment-report-btn[type="submit"]:focus-visible {
+    outline: 3px solid #b8a3ff;
+    outline-offset: 3px;
+}
+.ssod__payment-report-form p {
+    color: #72778f;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 11px 0 0;
+}
+.ssod__payment-reported {
+    background: #f1fbf6;
+    border-color: #bce8cd;
+}
+.ssod__payment-reported strong { color: #176f4a; font-size: 14px; }
+.ssod__payment-reported p {
+    margin: 7px 0 0;
+    color: #4e7160;
+    font-size: 12px;
+    line-height: 1.6;
+}

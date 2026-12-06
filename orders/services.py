@@ -72,6 +72,10 @@ def change_status(order_id, new_status, *, actor, as_staff=False):
     else:
         if order.user_id != actor.pk or new_status != Order.Status.CANCELLED or order.status != Order.Status.PENDING:
             raise ValidationError('Bạn chỉ được hủy đơn của mình khi còn chờ xác nhận.')
+    # SS_PAYMENT_REPORT_V1 - avoid cancelling an order while transfer is being checked.
+    if (not as_staff and new_status == Order.Status.CANCELLED
+            and order.payment_reported_at is not None):
+        raise ValidationError('Đã báo chuyển khoản. Hãy liên hệ cửa hàng để được hỗ trợ hủy hoặc hoàn tiền.')
     if new_status not in ALLOWED.get(order.status, set()):
         raise ValidationError('Chuyển trạng thái không hợp lệ.')
     if new_status == Order.Status.CANCELLED:
@@ -116,3 +120,44 @@ def mark_payment_received(order_id, *, actor):
     order.payment_confirmed_at = timezone.now()
     order.save(update_fields=['payment_status', 'payment_confirmed_at', 'updated_at'])
     return order
+
+
+# SS_PAYMENT_REPORT_V1 - Customer notification; payment status is unchanged.
+@transaction.atomic
+def report_payment_sent(order_id, *, actor):
+    """Return True for a new report, False for an already submitted report.
+
+    This MUST NOT set payment_status=paid; only staff can reconcile funds.
+    A row lock makes repeated POST requests idempotent.
+    """
+    order = Order.objects.select_for_update().get(pk=order_id)
+    if not actor.is_authenticated or not actor.is_active or order.user_id != actor.pk:
+        raise ValidationError('Bạn không có quyền thông báo thanh toán cho đơn này.')
+    if order.status == Order.Status.CANCELLED:
+        raise ValidationError('Đơn đã hủy. Không thể thông báo chuyển khoản.')
+    if order.payment_method not in (Order.PaymentMethod.BANK, Order.PaymentMethod.MOMO):
+        raise ValidationError('Tính năng chỉ áp dụng cho đơn chuyển khoản ngân hàng hoặc MoMo.')
+    if order.payment_status == Order.PaymentStatus.PAID:
+        raise ValidationError('Cửa hàng đã xác nhận thanh toán cho đơn này.')
+    if order.payment_status == Order.PaymentStatus.REFUND_DUE:
+        raise ValidationError('Đơn đang chờ xử lý hoàn tiền.')
+    if order.payment_reported_at is not None:
+        return False
+    order.payment_reported_at = timezone.now()
+    order.save(update_fields=['payment_reported_at', 'updated_at'])
+    return True
+
+
+# SS_PAYMENT_REPORT_V1 - staff can clear a mistaken report after reconciliation.
+@transaction.atomic
+def clear_customer_payment_report(order_id, *, actor):
+    if not actor.is_active or not actor.is_staff:
+        raise ValidationError('Chỉ nhân viên quản trị được gỡ thông báo thanh toán.')
+    order = Order.objects.select_for_update().get(pk=order_id)
+    if order.payment_status in (Order.PaymentStatus.PAID, Order.PaymentStatus.REFUND_DUE):
+        raise ValidationError('Không thể gỡ thông báo của đơn đã ghi nhận tiền.')
+    if order.payment_reported_at is None:
+        return False
+    order.payment_reported_at = None
+    order.save(update_fields=['payment_reported_at', 'updated_at'])
+    return True
