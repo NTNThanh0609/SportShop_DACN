@@ -121,7 +121,11 @@
         src="{% static 'js/main.js' %}">
     </script>
 {% if request.resolver_match.view_name == 'orders:checkout' or request.resolver_match.view_name == 'orders:detail' %}
-<link rel="stylesheet" href="{% static 'css/checkout-payment.css' %}">
+<link rel="stylesheet" href="{% static 'css/checkout-payment.css' %}?v=3">
+{% endif %}
+
+{% if request.resolver_match.view_name == 'orders:detail' %}
+<link rel="stylesheet" href="{% static 'css/order-detail-v3.css' %}?v=3">
 {% endif %}
 </head>
 
