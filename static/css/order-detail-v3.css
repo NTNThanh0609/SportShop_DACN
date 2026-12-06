@@ -350,3 +350,22 @@
 .ssod__delivery-window--cancelled { background:#fff5f5; border-color:#f0d2d6; }
 .ssod__delivery-window--cancelled .ssod__delivery-label,
 .ssod__delivery-window--cancelled strong { color:#a33c4a; }
+
+/* THONG BAO SAO CHEP - SPORTSHOP */
+
+.ssod .ssod__copy-message {
+    display: block;
+    margin: 10px 0 0;
+    padding: 0;
+
+    color: #15803d;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.5;
+
+    text-align: right;
+}
+
+.ssod .ssod__copy-message.ssod__copy-error {
+    color: #dc2626;
+}

@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 {% load static %}
-
+{% load vn_money %}
 {% block title %}Xác nhận đặt hàng{% endblock %}
 {% block content %}
 <div class="page-heading">
@@ -56,7 +56,7 @@
                             <img src="{% static 'images/payments/bank-qr.png' %}"
                                  alt="QR ngân hàng nhận chuyển khoản SportShop"
                                  loading="lazy">
-                            <small>Số tiền tạm tính: <strong>{{ total|floatformat:0 }} đ</strong></small>
+                            <small>Số tiền tạm tính: <strong>{{ total|vnd }}</strong></small>
                             <small class="payment-qr-preview-warning">Chưa chuyển tiền ở bước này. Hãy xác nhận đặt hàng trước để có mã đơn và số tiền chính xác.</small>
                         </span>
 {% elif option.data.value == 'momo' %}
@@ -68,7 +68,7 @@
                             <img src="{% static 'images/payments/momo-qr.png' %}"
                                  alt="QR MoMo nhận chuyển tiền SportShop"
                                  loading="lazy">
-                            <small>Số tiền tạm tính: <strong>{{ total|floatformat:0 }} đ</strong></small>
+                            <small>Số tiền tạm tính: <strong>{{ total|vnd }}</strong></small>
                             <small class="payment-qr-preview-warning">Chưa chuyển tiền ở bước này. Hãy xác nhận đặt hàng trước để có mã đơn và số tiền chính xác.</small>
                         </span>
 {% endif %}
@@ -95,12 +95,12 @@
         {% for line in lines %}
         <div class="summary-row">
             <span>{{ line.variant.product.name }} &#215; {{ line.qty }}</span>
-            <span>{{ line.subtotal|floatformat:0 }} &#273;</span>
+            <span>{{ line.subtotal|vnd }}</span>
         </div>
         {% endfor %}
         <hr>
         <div class="summary-row"><span>Ph&#237; v&#7853;n chuy&#7875;n (demo)</span><strong>0 &#273;</strong></div>
-        <div class="summary-row"><strong>T&#7893;ng thanh to&#225;n</strong><strong class="price">{{ total|floatformat:0 }} &#273;</strong></div>
+        <div class="summary-row"><strong>T&#7893;ng thanh to&#225;n</strong><strong class="price">{{ total|vnd }}</strong></div>
         <p class="muted small">Gi&#225; v&#224; t&#7891;n kho s&#7869; &#273;&#432;&#7907;c ki&#7875;m tra l&#7841;i khi &#273;&#7863;t h&#224;ng.</p>
     </aside>
 </div>

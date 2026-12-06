@@ -1,101 +1,237 @@
+
 {% extends 'base.html' %}
 {% load static %}
+{% load vn_money %}
+
 {% block title %}Chi tiết đơn #{{ order.id }}{% endblock %}
 
 {% block content %}
-<!-- SPORTSHOP_ORDER_DETAIL_V3: layout rieng, khong phu thuoc cart-layout/sticky summary -->
+
+<!-- SPORTSHOP ORDER DETAIL V3.1 -->
 <div class="ssod" data-ssod>
+
+    <!-- DIEU HUONG -->
     <nav class="ssod__breadcrumb" aria-label="Điều hướng đơn hàng">
         <a href="{% url 'orders:list' %}">← Danh sách đơn hàng</a>
         <span aria-hidden="true">/</span>
         <span>Đơn #{{ order.id }}</span>
     </nav>
 
+    <!-- TIEU DE DON HANG -->
     <header class="ssod__heading">
         <div>
             <span class="ssod__eyebrow">CHI TIẾT ĐƠN HÀNG</span>
             <h1>Đơn hàng <span>#{{ order.id }}</span></h1>
             <p>Đặt lúc {{ order.created_at|date:'d/m/Y H:i' }}</p>
         </div>
+
         <div class="ssod__status-list">
             <span class="ssod__pill {% if order.status == 'cancelled' %}ssod__pill--danger{% elif order.status == 'completed' %}ssod__pill--success{% endif %}">
                 {{ order.get_status_display }}
             </span>
+
             <span class="ssod__pill {% if order.payment_status == 'paid' %}ssod__pill--success{% elif order.payment_status == 'refund_due' %}ssod__pill--danger{% else %}ssod__pill--subtle{% endif %}">
                 {{ order.get_payment_status_display }}
             </span>
         </div>
     </header>
 
-    <!-- SPORTSHOP_ORDER_TRACKING_V1: status-based progress without extra DB fields -->
+    <!-- THEO DOI TIEN TRINH DON HANG -->
     {% if order.status == 'cancelled' %}
-    <section class="ssod__track ssod__track--cancelled" data-order-tracking data-order-status="cancelled" aria-labelledby="ssod-tracking-title">
+
+    <section
+        class="ssod__track ssod__track--cancelled"
+        data-order-tracking
+        data-order-status="cancelled"
+        aria-labelledby="ssod-tracking-title"
+    >
         <div class="ssod__track-header">
             <div>
-                <span class="ssod__track-eyebrow">THEO DÕI ĐƠN HÀNG</span>
+                <span class="ssod__track-eyebrow">
+                    THEO DÕI ĐƠN HÀNG
+                </span>
                 <h2 id="ssod-tracking-title">Đơn hàng đã hủy</h2>
             </div>
-            <span class="ssod__track-badge ssod__track-badge--cancelled">Đã hủy</span>
+
+            <span class="ssod__track-badge ssod__track-badge--cancelled">
+                Đã hủy
+            </span>
         </div>
-        <p class="ssod__track-cancel-message">Đơn hàng này đã hủy. Tiến trình xử lý đã dừng.</p>
+
+        <p class="ssod__track-cancel-message">
+            Đơn hàng này đã hủy. Tiến trình xử lý đã dừng.
+        </p>
+
         {% if order.payment_status == 'refund_due' %}
-        <p class="ssod__track-refund">Khách đã thanh toán: cần liên hệ cửa hàng để đối soát và xử lý hoàn tiền.</p>
+        <p class="ssod__track-refund">
+            Khách đã thanh toán: cần liên hệ cửa hàng để đối soát
+            và xử lý hoàn tiền.
+        </p>
         {% endif %}
     </section>
+
     {% else %}
-    <section class="ssod__track" data-order-tracking data-order-status="{{ order.status }}" aria-labelledby="ssod-tracking-title">
+
+    <section
+        class="ssod__track"
+        data-order-tracking
+        data-order-status="{{ order.status }}"
+        aria-labelledby="ssod-tracking-title"
+    >
         <div class="ssod__track-header">
             <div>
-                <span class="ssod__track-eyebrow">THEO DÕI ĐƠN HÀNG</span>
-                <h2 id="ssod-tracking-title">Tiến trình đơn hàng</h2>
+                <span class="ssod__track-eyebrow">
+                    THEO DÕI ĐƠN HÀNG
+                </span>
+                <h2 id="ssod-tracking-title">
+                    Tiến trình đơn hàng
+                </h2>
             </div>
-            <span class="ssod__track-badge">{{ order.get_status_display }}</span>
+
+            <span class="ssod__track-badge">
+                {{ order.get_status_display }}
+            </span>
         </div>
-        <ol class="ssod__track-steps" aria-label="Các bước xử lý đơn hàng">
-            <li class="ssod__track-step {% if order.status == 'pending' %}is-current{% else %}is-done{% endif %}"
-                data-stage="pending" {% if order.status == 'pending' %}aria-current="step"{% endif %}>
-                <span class="ssod__track-dot" aria-hidden="true">{% if order.status == 'pending' %}1{% else %}✓{% endif %}</span>
-                <span class="ssod__track-text"><strong>Chờ xác nhận</strong><small>Đơn hàng được tạo</small></span>
+
+        <ol
+            class="ssod__track-steps"
+            aria-label="Các bước xử lý đơn hàng"
+        >
+
+            <!-- BUOC 1 -->
+            <li
+                class="ssod__track-step {% if order.status == 'pending' %}is-current{% else %}is-done{% endif %}"
+                data-stage="pending"
+                {% if order.status == 'pending' %}
+                aria-current="step"
+                {% endif %}
+            >
+                <span class="ssod__track-dot" aria-hidden="true">
+                    {% if order.status == 'pending' %}
+                        1
+                    {% else %}
+                        ✓
+                    {% endif %}
+                </span>
+
+                <span class="ssod__track-text">
+                    <strong>Chờ xác nhận</strong>
+                    <small>Đơn hàng được tạo</small>
+                </span>
             </li>
-            <li class="ssod__track-step {% if order.status == 'confirmed' %}is-current{% elif order.status == 'shipping' or order.status == 'completed' %}is-done{% endif %}"
-                data-stage="confirmed" {% if order.status == 'confirmed' %}aria-current="step"{% endif %}>
-                <span class="ssod__track-dot" aria-hidden="true">{% if order.status == 'shipping' or order.status == 'completed' %}✓{% else %}2{% endif %}</span>
-                <span class="ssod__track-text"><strong>Đã xác nhận</strong><small>Cửa hàng duyệt đơn</small></span>
+
+            <!-- BUOC 2 -->
+            <li
+                class="ssod__track-step {% if order.status == 'confirmed' %}is-current{% elif order.status == 'shipping' or order.status == 'completed' %}is-done{% endif %}"
+                data-stage="confirmed"
+                {% if order.status == 'confirmed' %}
+                aria-current="step"
+                {% endif %}
+            >
+                <span class="ssod__track-dot" aria-hidden="true">
+                    {% if order.status == 'shipping' or order.status == 'completed' %}
+                        ✓
+                    {% else %}
+                        2
+                    {% endif %}
+                </span>
+
+                <span class="ssod__track-text">
+                    <strong>Đã xác nhận</strong>
+                    <small>Cửa hàng duyệt đơn</small>
+                </span>
             </li>
-            <li class="ssod__track-step {% if order.status == 'shipping' %}is-current{% elif order.status == 'completed' %}is-done{% endif %}"
-                data-stage="shipping" {% if order.status == 'shipping' %}aria-current="step"{% endif %}>
-                <span class="ssod__track-dot" aria-hidden="true">{% if order.status == 'completed' %}✓{% else %}3{% endif %}</span>
-                <span class="ssod__track-text"><strong>Đang giao</strong><small>Đơn đang vận chuyển</small></span>
+
+            <!-- BUOC 3 -->
+            <li
+                class="ssod__track-step {% if order.status == 'shipping' %}is-current{% elif order.status == 'completed' %}is-done{% endif %}"
+                data-stage="shipping"
+                {% if order.status == 'shipping' %}
+                aria-current="step"
+                {% endif %}
+            >
+                <span class="ssod__track-dot" aria-hidden="true">
+                    {% if order.status == 'completed' %}
+                        ✓
+                    {% else %}
+                        3
+                    {% endif %}
+                </span>
+
+                <span class="ssod__track-text">
+                    <strong>Đang giao</strong>
+                    <small>Đơn đang vận chuyển</small>
+                </span>
             </li>
-            <li class="ssod__track-step {% if order.status == 'completed' %}is-current is-done{% endif %}"
-                data-stage="completed" {% if order.status == 'completed' %}aria-current="step"{% endif %}>
-                <span class="ssod__track-dot" aria-hidden="true">{% if order.status == 'completed' %}✓{% else %}4{% endif %}</span>
-                <span class="ssod__track-text"><strong>Hoàn tất</strong><small>Giao nhận hoàn tất</small></span>
+
+            <!-- BUOC 4 -->
+            <li
+                class="ssod__track-step {% if order.status == 'completed' %}is-current is-done{% endif %}"
+                data-stage="completed"
+                {% if order.status == 'completed' %}
+                aria-current="step"
+                {% endif %}
+            >
+                <span class="ssod__track-dot" aria-hidden="true">
+                    {% if order.status == 'completed' %}
+                        ✓
+                    {% else %}
+                        4
+                    {% endif %}
+                </span>
+
+                <span class="ssod__track-text">
+                    <strong>Hoàn tất</strong>
+                    <small>Giao nhận hoàn tất</small>
+                </span>
             </li>
         </ol>
+
         <div class="ssod__track-summary" role="status">
             {% if order.status == 'pending' %}
                 Cửa hàng đang chờ xác nhận đơn hàng.
+
             {% elif order.status == 'confirmed' %}
-                Đơn hàng đã được duyệt. Cửa hàng đang chuẩn bị giao.
+                Đơn hàng đã được duyệt.
+                Cửa hàng đang chuẩn bị giao.
+
             {% elif order.status == 'shipping' %}
                 Đơn hàng đang được vận chuyển.
+
             {% elif order.status == 'completed' %}
                 Đơn hàng đã được đánh dấu hoàn tất.
             {% endif %}
         </div>
-        <p class="ssod__track-disclaimer">Các bước thể hiện trạng thái hiện tại; chưa lưu thời gian chuyển từng bước.</p>
+
+        <p class="ssod__track-disclaimer">
+            Các bước thể hiện trạng thái hiện tại;
+            chưa lưu thời gian chuyển từng bước.
+        </p>
     </section>
+
     {% endif %}
 
+    <!-- THONG TIN DON HANG -->
     <div class="ssod__overview">
-        <section class="ssod__card ssod__items" aria-labelledby="ssod-products-title">
+
+        <!-- DANH SACH SAN PHAM -->
+        <section
+            class="ssod__card ssod__items"
+            aria-labelledby="ssod-products-title"
+        >
             <div class="ssod__card-heading">
                 <div>
-                    <span class="ssod__card-kicker">THÔNG TIN MUA HÀNG</span>
-                    <h2 id="ssod-products-title">Sản phẩm đã đặt</h2>
+                    <span class="ssod__card-kicker">
+                        THÔNG TIN MUA HÀNG
+                    </span>
+                    <h2 id="ssod-products-title">
+                        Sản phẩm đã đặt
+                    </h2>
                 </div>
-                <span class="ssod__count">{{ order.items.count }} sản phẩm</span>
+
+                <span class="ssod__count">
+                    {{ order.items.count }} sản phẩm
+                </span>
             </div>
 
             <div class="ssod__table-scroll">
@@ -104,251 +240,655 @@
                         <tr>
                             <th scope="col">Sản phẩm</th>
                             <th scope="col">SKU / Size</th>
-                            <th scope="col" class="ssod__number">SL</th>
-                            <th scope="col" class="ssod__number">Đơn giá</th>
-                            <th scope="col" class="ssod__number">Thành tiền</th>
+                            <th scope="col" class="ssod__number">
+                                SL
+                            </th>
+                            <th scope="col" class="ssod__number">
+                                Đơn giá
+                            </th>
+                            <th scope="col" class="ssod__number">
+                                Thành tiền
+                            </th>
                         </tr>
                     </thead>
+
                     <tbody>
                         {% for item in order.items.all %}
                         <tr>
-                            <td><strong class="ssod__product-name">{{ item.product_name }}</strong></td>
-                            <td class="ssod__sku">{{ item.sku_snapshot }}{% if item.size_snapshot %} / {{ item.size_snapshot }}{% endif %}</td>
-                            <td class="ssod__number">{{ item.quantity }}</td>
-                            <td class="ssod__number">{{ item.unit_price|floatformat:'0g' }} đ</td>
-                            <td class="ssod__number ssod__item-total">{{ item.subtotal|floatformat:'0g' }} đ</td>
+                            <td>
+                                <strong class="ssod__product-name">
+                                    {{ item.product_name }}
+                                </strong>
+                            </td>
+
+                            <td class="ssod__sku">
+                                {{ item.sku_snapshot }}
+
+                                {% if item.size_snapshot %}
+                                    / {{ item.size_snapshot }}
+                                {% endif %}
+                            </td>
+
+                            <td class="ssod__number">
+                                {{ item.quantity }}
+                            </td>
+
+                            <!-- DINH DANG TIEN VIET NAM -->
+                            <td class="ssod__number">
+                                {{ item.unit_price|vnd }}
+                            </td>
+
+                            <td class="ssod__number ssod__item-total">
+                                {{ item.subtotal|vnd }}
+                            </td>
                         </tr>
                         {% endfor %}
                     </tbody>
                 </table>
             </div>
 
+            <!-- TONG GIA TRI DON HANG -->
             <div class="ssod__order-total">
                 <span>Tổng giá trị đơn hàng</span>
-                <strong>{{ order.total|floatformat:'0g' }} đ</strong>
+                <strong>{{ order.total|vnd }}</strong>
             </div>
 
+            <!-- HUY DON HANG -->
             {% if order.status == 'pending' %}
             <div class="ssod__cancel-block">
+
                 {% if order.payment_reported_at and order.payment_method != 'cod' %}
-                    <p>Đơn đã được báo chuyển khoản. Hãy liên hệ cửa hàng để yêu cầu hủy đơn / đối soát tiền; không thể tự hủy lúc này.</p>
+
+                    <p>
+                        Đơn đã được báo chuyển khoản.
+                        Hãy liên hệ cửa hàng để yêu cầu hủy đơn
+                        hoặc đối soát tiền.
+                        Không thể tự hủy lúc này.
+                    </p>
+
                 {% else %}
+
                     {% if order.payment_method != 'cod' %}
-                    <p>Đã chuyển tiền? Hãy liên hệ cửa hàng trước khi hủy đơn để được hỗ trợ đối soát.</p>
+                    <p>
+                        Đã chuyển tiền? Hãy liên hệ cửa hàng
+                        trước khi hủy đơn để được hỗ trợ đối soát.
+                    </p>
                     {% endif %}
-                    <form method="post" action="{% url 'orders:cancel' order.pk %}"
-                          onsubmit="return confirm('Bạn chắc chắn muốn hủy đơn này?')">
+
+                    <form
+                        method="post"
+                        action="{% url 'orders:cancel' order.pk %}"
+                        onsubmit="return confirm('Bạn chắc chắn muốn hủy đơn này?')"
+                    >
                         {% csrf_token %}
-                        <button type="submit" class="ssod__cancel-btn">Hủy đơn hàng</button>
+
+                        <button
+                            type="submit"
+                            class="ssod__cancel-btn"
+                        >
+                            Hủy đơn hàng
+                        </button>
                     </form>
+
                 {% endif %}
             </div>
             {% endif %}
         </section>
 
-        <aside class="ssod__card ssod__delivery" aria-labelledby="ssod-delivery-title">
+        <!-- THONG TIN NHAN HANG -->
+        <aside
+            class="ssod__card ssod__delivery"
+            aria-labelledby="ssod-delivery-title"
+        >
             <div class="ssod__card-heading">
                 <div>
-                    <span class="ssod__card-kicker">GIAO NHẬN</span>
-                    <h2 id="ssod-delivery-title">Thông tin nhận hàng</h2>
+                    <span class="ssod__card-kicker">
+                        GIAO NHẬN
+                    </span>
+
+                    <h2 id="ssod-delivery-title">
+                        Thông tin nhận hàng
+                    </h2>
                 </div>
             </div>
+
             <dl class="ssod__facts">
-                <div><dt>Người nhận</dt><dd>{{ order.recipient_name }}</dd></div>
-                <div><dt>Số điện thoại</dt><dd>{{ order.phone }}</dd></div>
-                <div><dt>Địa chỉ</dt><dd>{{ order.address }}</dd></div>
-                {% if order.note %}<div><dt>Ghi chú</dt><dd>{{ order.note }}</dd></div>{% endif %}
-                <div><dt>Phương thức</dt><dd>{{ order.get_payment_method_display }}</dd></div>
+                <div>
+                    <dt>Người nhận</dt>
+                    <dd>{{ order.recipient_name }}</dd>
+                </div>
+
+                <div>
+                    <dt>Số điện thoại</dt>
+                    <dd>{{ order.phone }}</dd>
+                </div>
+
+                <div>
+                    <dt>Địa chỉ</dt>
+                    <dd>{{ order.address }}</dd>
+                </div>
+
+                {% if order.note %}
+                <div>
+                    <dt>Ghi chú</dt>
+                    <dd>{{ order.note }}</dd>
+                </div>
+                {% endif %}
+
+                <div>
+                    <dt>Phương thức</dt>
+                    <dd>{{ order.get_payment_method_display }}</dd>
+                </div>
             </dl>
-            <!-- SSOD_UI_POLISH_V1: accurate delivery state -->
+
+            <!-- TRANG THAI GIAO NHAN -->
             <div class="ssod__delivery-window{% if order.status == 'completed' %} ssod__delivery-window--complete{% elif order.status == 'cancelled' %} ssod__delivery-window--cancelled{% endif %}">
+
                 {% if order.status == 'completed' %}
-                    <span class="ssod__delivery-label">Trạng thái giao nhận</span>
+
+                    <span class="ssod__delivery-label">
+                        Trạng thái giao nhận
+                    </span>
+
                     <strong>Đơn hàng đã hoàn tất</strong>
-                    <small>Đơn đã được đánh dấu hoàn tất. Hệ thống chưa lưu ngày giao thực tế.</small>
+
+                    <small>
+                        Đơn đã được đánh dấu hoàn tất.
+                        Hệ thống chưa lưu ngày giao thực tế.
+                    </small>
+
                 {% elif order.status == 'cancelled' %}
-                    <span class="ssod__delivery-label">Trạng thái giao nhận</span>
+
+                    <span class="ssod__delivery-label">
+                        Trạng thái giao nhận
+                    </span>
+
                     <strong>Đơn hàng đã hủy</strong>
-                    <small>Không có lịch giao hàng cho đơn đã hủy.</small>
+
+                    <small>
+                        Không có lịch giao hàng cho đơn đã hủy.
+                    </small>
+
                 {% elif order.estimated_delivery_from and order.estimated_delivery_to %}
-                    <span class="ssod__delivery-label">Giao hàng dự kiến</span>
-                    <strong>{{ order.estimated_delivery_from|date:'d/m/Y' }} – {{ order.estimated_delivery_to|date:'d/m/Y' }}</strong>
-                    <small>Ước tính 3–5 ngày làm việc; chưa tính ngày lễ.</small>
+
+                    <span class="ssod__delivery-label">
+                        Giao hàng dự kiến
+                    </span>
+
+                    <strong>
+                        {{ order.estimated_delivery_from|date:'d/m/Y' }}
+                        –
+                        {{ order.estimated_delivery_to|date:'d/m/Y' }}
+                    </strong>
+
+                    <small>
+                        Ước tính 3–5 ngày làm việc;
+                        chưa tính ngày lễ.
+                    </small>
+
                 {% else %}
-                    <span class="ssod__delivery-label">Giao hàng dự kiến</span>
+
+                    <span class="ssod__delivery-label">
+                        Giao hàng dự kiến
+                    </span>
+
                     <strong>Chưa có thời gian dự kiến</strong>
-                    <small>Đơn hàng được tạo trước khi bật tính năng dự kiến giao hàng.</small>
+
+                    <small>
+                        Đơn hàng được tạo trước khi bật tính năng
+                        dự kiến giao hàng.
+                    </small>
+
                 {% endif %}
             </div>
         </aside>
     </div>
 
-    <section class="ssod__payment" aria-labelledby="ssod-payment-title">
+    <!-- THANH TOAN -->
+    <section
+        class="ssod__payment"
+        aria-labelledby="ssod-payment-title"
+    >
         <div class="ssod__payment-heading">
-            <div>
-              <span class="ssod__card-kicker">THANH TOÁN</span>
+           <span class="ssod__card-kicker">THANH TOÁN</span>
+
                 <h2 id="ssod-payment-title">
                     {% if order.payment_method == 'bank' %}
                         Chuyển khoản ngân hàng
+
                     {% elif order.payment_method == 'momo' %}
                         Thanh toán qua ví MoMo
+
                     {% else %}
                         Thanh toán khi nhận hàng (COD)
                     {% endif %}
                 </h2>
+
                 <p>
                     {% if order.payment_method == 'cod' %}
-                        Thanh toán cho đơn vị giao hàng khi nhận sản phẩm.
+                        Thanh toán cho đơn vị giao hàng
+                        khi nhận sản phẩm.
                     {% else %}
-                        Thông tin thanh toán của đơn #{{ order.id }}. Vui lòng kiểm tra kỹ trước khi chuyển tiền.
+                        Thông tin thanh toán của đơn #{{ order.id }}.
+                        Vui lòng kiểm tra kỹ trước khi chuyển tiền.
                     {% endif %}
                 </p>
             </div>
-            <span id="payment-status-value" class="ssod__pill {% if order.payment_status == 'paid' %}ssod__pill--success{% elif order.payment_status == 'refund_due' %}ssod__pill--danger{% else %}ssod__pill--subtle{% endif %}">
+
+            <!-- TRANG THAI THANH TOAN -->
+            <span
+                id="payment-status-value"
+                class="ssod__pill {% if order.payment_status == 'paid' %}ssod__pill--success{% elif order.payment_status == 'refund_due' %}ssod__pill--danger{% else %}ssod__pill--subtle{% endif %}"
+            >
                 {{ order.get_payment_status_display }}
             </span>
         </div>
 
+        <!-- DON CAN HOAN TIEN -->
         {% if order.payment_status == 'refund_due' %}
-            <div class="ssod__notice ssod__notice--warning" role="status">
-                Đơn hàng cần xử lý hoàn tiền. Việc hoàn tiền không được thực hiện tự động; hãy liên hệ cửa hàng để được hỗ trợ.
+
+            <div
+                class="ssod__notice ssod__notice--warning"
+                role="status"
+            >
+                Đơn hàng cần xử lý hoàn tiền.
+                Việc hoàn tiền không được thực hiện tự động.
+                Hãy liên hệ cửa hàng để được hỗ trợ.
             </div>
+
+        <!-- DON DA HUY -->
         {% elif order.status == 'cancelled' %}
-            <div class="ssod__notice" role="status">Đơn hàng đã hủy. Không chuyển tiền cho đơn hàng này.</div>
+
+            <div class="ssod__notice" role="status">
+                Đơn hàng đã hủy.
+                Không chuyển tiền cho đơn hàng này.
+            </div>
+
+        <!-- DON DA THANH TOAN -->
         {% elif order.payment_status == 'paid' %}
+
             <div class="ssod__paid-summary">
-                <span class="ssod__paid-icon" aria-hidden="true">✓</span>
+                <span
+                    class="ssod__paid-icon"
+                    aria-hidden="true"
+                >
+                    ✓
+                </span>
+
                 <div>
                     <strong>Đã ghi nhận thanh toán</strong>
-                    <p>Số tiền: <b>{{ order.total|floatformat:'0g' }} đ</b>
-                        {% if order.payment_confirmed_at %} · Xác nhận lúc {{ order.payment_confirmed_at|date:'d/m/Y H:i' }}{% endif %}
+
+                    <p>
+                        Số tiền:
+                        <b>{{ order.total|vnd }}</b>
+
+                        {% if order.payment_confirmed_at %}
+                            · Xác nhận lúc
+                            {{ order.payment_confirmed_at|date:'d/m/Y H:i' }}
+                        {% endif %}
                     </p>
                 </div>
             </div>
+
+        <!-- THANH TOAN COD -->
         {% elif order.payment_method == 'cod' %}
+
             <div class="ssod__cod-summary">
-                <div><span>Số tiền thanh toán khi nhận hàng</span><strong>{{ order.total|floatformat:'0g' }} đ</strong></div>
-                <p>Không cần quét QR hoặc chuyển tiền trước. Chỉ thanh toán khi đã nhận và kiểm tra hàng.</p>
+                <div>
+                    <span>
+                        Số tiền thanh toán khi nhận hàng
+                    </span>
+
+                    <strong>{{ order.total|vnd }}</strong>
+                </div>
+
+                <p>
+                    Không cần quét QR hoặc chuyển tiền trước.
+                    Chỉ thanh toán khi đã nhận và kiểm tra hàng.
+                </p>
             </div>
+
+        <!-- CHUYEN KHOAN NGAN HANG / MOMO -->
         {% else %}
+
             <div class="ssod__pay-grid">
+
+                <!-- COT MA QR -->
                 <div class="ssod__qr-col">
                     <div class="ssod__qr-frame">
+
                         {% if order.payment_method == 'bank' %}
-                            <a href="{% static 'images/payments/bank-qr.png' %}" target="_blank" rel="noopener noreferrer"
-                               aria-label="Mở ảnh QR ngân hàng kích thước lớn">
-                                <img src="{% static 'images/payments/bank-qr.png' %}" alt="Mã QR nhận chuyển khoản ngân hàng của SportShop" loading="lazy">
+
+                            <a
+                                href="{% static 'images/payments/bank-qr.png' %}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="Mở ảnh QR ngân hàng kích thước lớn"
+                            >
+                                <img
+                                    src="{% static 'images/payments/bank-qr.png' %}"
+                                    alt="Mã QR nhận chuyển khoản ngân hàng của SportShop"
+                                    loading="lazy"
+                                >
                             </a>
+
                         {% elif order.payment_method == 'momo' %}
-                            <a href="{% static 'images/payments/momo-qr.png' %}" target="_blank" rel="noopener noreferrer"
-                               aria-label="Mở ảnh QR MoMo kích thước lớn">
-                                <img src="{% static 'images/payments/momo-qr.png' %}" alt="Mã QR nhận chuyển tiền MoMo của SportShop" loading="lazy">
+
+                            <a
+                                href="{% static 'images/payments/momo-qr.png' %}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="Mở ảnh QR MoMo kích thước lớn"
+                            >
+                                <img
+                                    src="{% static 'images/payments/momo-qr.png' %}"
+                                    alt="Mã QR nhận chuyển tiền MoMo của SportShop"
+                                    loading="lazy"
+                                >
                             </a>
+
                         {% endif %}
                     </div>
-                    <p>Nhấn vào ảnh để mở QR kích thước lớn.</p>
+
+                    <p>
+                        Nhấn vào ảnh để mở QR kích thước lớn.
+                    </p>
                 </div>
 
+                <!-- COT THONG TIN THANH TOAN -->
                 <div class="ssod__pay-info">
+
+                    <!-- SO TIEN CAN CHUYEN -->
                     <div class="ssod__amount-card">
                         <span>Số tiền cần chuyển</span>
+
                         <div class="ssod__highlight-row">
-                            <strong>{{ order.total|floatformat:'0g' }} đ</strong>
-                            <button type="button" class="ssod__copy" data-copy="{{ order.total|floatformat:0 }}" aria-label="Sao chép số tiền">Sao chép</button>
+                            <strong>
+                                {{ order.total|vnd }}
+                            </strong>
+
+                            <button
+                                type="button"
+                                class="ssod__copy"
+                                data-copy="{{ order.total|floatformat:0 }}"
+                                aria-label="Sao chép số tiền"
+                            >
+                                Sao chép
+                            </button>
                         </div>
                     </div>
 
+                    <!-- NOI DUNG CHUYEN KHOAN -->
                     <div class="ssod__code-card">
                         <span>Nội dung chuyển khoản</span>
+
                         <div class="ssod__highlight-row">
                             <code>SPORTSHOP{{ order.pk }}</code>
-                            <button type="button" class="ssod__copy" data-copy="SPORTSHOP{{ order.pk }}" aria-label="Sao chép nội dung chuyển khoản">Sao chép</button>
+
+                            <button
+                                type="button"
+                                class="ssod__copy"
+                                data-copy="SPORTSHOP{{ order.pk }}"
+                                aria-label="Sao chép nội dung chuyển khoản"
+                            >
+                                Sao chép
+                            </button>
                         </div>
                     </div>
+
+                    <!-- THONG TIN NGUOI NHAN -->
                     <div class="ssod__account">
                         <span>Người nhận</span>
-                        <strong>{% if transfer_info.owner %}{{ transfer_info.owner }}{% else %}NGUYEN TUAN NHAT THANH{% endif %}</strong>
-                        {% if transfer_info.configured %}
-                            {% if order.payment_method == 'bank' %}
-                                <p>{{ transfer_info.bank_name }} · {{ transfer_info.account }}</p>
-                            {% elif order.payment_method == 'momo' %}
-                                <p>Ví MoMo: {{ transfer_info.wallet }}</p>
+
+                        <strong>
+                            {% if transfer_info.owner %}
+                                {{ transfer_info.owner }}
+                            {% else %}
+                                NGUYEN TUAN NHAT THANH
                             {% endif %}
+                        </strong>
+
+                        {% if transfer_info.configured %}
+
+                            {% if order.payment_method == 'bank' %}
+                                <p>
+                                    {{ transfer_info.bank_name }}
+                                    ·
+                                    {{ transfer_info.account }}
+                                </p>
+
+                            {% elif order.payment_method == 'momo' %}
+                                <p>
+                                    Ví MoMo:
+                                    {{ transfer_info.wallet }}
+                                </p>
+                            {% endif %}
+
                         {% endif %}
                     </div>
+
+                    <!-- HUONG DAN THANH TOAN -->
                     <div class="ssod__steps">
                         <h3>Cách thanh toán</h3>
+
                         <ol>
-                            <li>Mở ứng dụng ngân hàng hoặc MoMo hỗ trợ quét mã.</li>
-                            <li>Quét QR, kiểm tra <strong>người nhận</strong> và nhập đúng <strong>số tiền</strong>, <strong>nội dung chuyển khoản</strong>.</li>
-                            <li>Hoàn tất giao dịch trong ứng dụng và chờ cửa hàng đối soát.</li>
+                            <li>
+                                Mở ứng dụng ngân hàng hoặc MoMo
+                                hỗ trợ quét mã.
+                            </li>
+
+                            <li>
+                                Quét QR, kiểm tra
+                                <strong>người nhận</strong>
+                                và nhập đúng
+                                <strong>số tiền</strong>,
+                                <strong>nội dung chuyển khoản</strong>.
+                            </li>
+
+                            <li>
+                                Hoàn tất giao dịch trong ứng dụng
+                                và chờ cửa hàng đối soát.
+                            </li>
                         </ol>
                     </div>
-                    <!-- SS_PAYMENT_REPORT_V1 -->
+
+                    <!-- THONG BAO KHACH DA THANH TOAN -->
                     {% if order.payment_reported_at %}
-                        <div class="ssod__payment-reported" role="status">
-                            <strong>✓ Đã gửi thông báo thanh toán</strong>
-                            <p>Gửi lúc {{ order.payment_reported_at|date:'d/m/Y H:i' }}.
-                               Cửa hàng sẽ đối soát tiền thực nhận. Đơn hàng chưa được xác nhận đã thanh toán.</p>
+
+                        <div
+                            class="ssod__payment-reported"
+                            role="status"
+                        >
+                            <strong>
+                                ✓ Đã gửi thông báo thanh toán
+                            </strong>
+
+                            <p>
+                                Gửi lúc
+                                {{ order.payment_reported_at|date:'d/m/Y H:i' }}.
+                                Cửa hàng sẽ đối soát tiền thực nhận.
+                                Đơn hàng chưa được xác nhận đã thanh toán.
+                            </p>
                         </div>
+
                     {% else %}
-                        <form class="ssod__payment-report-form" method="post"
-                              action="{% url 'orders:report_payment' order.pk %}"
-                              onsubmit="return confirm('Bạn đã hoàn tất chuyển khoản trong ứng dụng ngân hàng hoặc MoMo? SportShop sẽ ghi nhận thông báo và chờ cửa hàng kiểm tra tiền thực nhận.')">
+
+                        <form
+                            class="ssod__payment-report-form"
+                            method="post"
+                            action="{% url 'orders:report_payment' order.pk %}"
+                            onsubmit="return confirm('Bạn đã hoàn tất chuyển khoản trong ứng dụng ngân hàng hoặc MoMo? SportShop sẽ ghi nhận thông báo và chờ cửa hàng kiểm tra tiền thực nhận.')"
+                        >
                             {% csrf_token %}
-                            <button class="ssod__payment-report-btn" type="submit">✓ Tôi đã thanh toán</button>
-                            <p>Chỉ bấm sau khi giao dịch đã hoàn tất trong ứng dụng ngân hàng hoặc MoMo.
-                               Nút này không tự chuyển trạng thái đơn thành Đã thanh toán.</p>
+
+                            <button
+                                class="ssod__payment-report-btn"
+                                type="submit"
+                            >
+                                ✓ Tôi đã thanh toán
+                            </button>
+
+                            <p>
+                                Chỉ bấm sau khi giao dịch đã hoàn tất
+                                trong ứng dụng ngân hàng hoặc MoMo.
+                                Nút này không tự chuyển trạng thái
+                                đơn thành Đã thanh toán.
+                            </p>
                         </form>
+
                     {% endif %}
-                    <p class="ssod__copy-feedback" role="status" aria-live="polite"></p>
+
+                    <p
+                        class="ssod__copy-feedback"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
                 </div>
             </div>
+
+            <!-- LUU Y THANH TOAN -->
             <div class="ssod__notice ssod__notice--warning">
-                <strong>Lưu ý:</strong> Đây là mã QR tĩnh, không tự điền số tiền/mã đơn và không xác nhận giao dịch tự động.
-                Đơn hàng chỉ chuyển sang <strong>Đã thanh toán</strong> sau khi quản trị viên kiểm tra tiền thực nhận.
+                <strong>Lưu ý:</strong>
+
+                Đây là mã QR tĩnh, không tự điền số tiền/mã đơn
+                và không xác nhận giao dịch tự động.
+
+                Đơn hàng chỉ chuyển sang
+                <strong>Đã thanh toán</strong>
+                sau khi quản trị viên kiểm tra tiền thực nhận.
             </div>
+
         {% endif %}
     </section>
 </div>
+
+<!-- JAVASCRIPT SAO CHEP THONG TIN THANH TOAN -->
+
+
+<!-- SPORTSHOP COPY PAYMENT FIX -->
 <script>
 (function () {
     "use strict";
-    var root = document.querySelector('[data-ssod]');
-    if (!root) return;
-    var feedback = root.querySelector('.ssod__copy-feedback');
-    root.querySelectorAll('button[data-copy]').forEach(function (button) {
-        button.addEventListener('click', async function () {
-            var value = button.getAttribute('data-copy') || '';
-            try {
-                if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('Clipboard unavailable');
-                await navigator.clipboard.writeText(value);
-                // Xoa thong bao sao chep truoc do
-root.querySelectorAll('.ssod__copy-message').forEach(function (msg) {
-    msg.remove();
-});
 
-// Tim dung muc vua bam nut Sao chep
-var card = button.closest(
-    '.ssod__amount-card, .ssod__code-card'
+    // Danh dau JavaScript da duoc tai
+    window.sportshopCopyReady = true;
+    console.log("SPORTSHOP COPY READY");
+
+    // Hien thong bao ngay duoi o vua sao chep
+    function showCopyMessage(card, message, success) {
+        let status = card.querySelector(".ssod__copy-message");
+
+        if (!status) {
+            status = document.createElement("p");
+            status.className = "ssod__copy-message";
+            status.setAttribute("role", "status");
+            status.setAttribute("aria-live", "polite");
+            card.appendChild(status);
+        }
+
+        status.textContent = message;
+
+        status.style.display = "block";
+        status.style.visibility = "visible";
+        status.style.margin = "10px 0 0";
+        status.style.padding = "0";
+        status.style.fontSize = "13px";
+        status.style.fontWeight = "700";
+        status.style.textAlign = "right";
+        status.style.color = success ? "#15803d" : "#dc2626";
+    }
+
+    // Phuong an sao chep du phong
+    function fallbackCopy(value) {
+        const textarea = document.createElement("textarea");
+
+        textarea.value = value;
+        textarea.setAttribute("readonly", "");
+
+        textarea.style.position = "fixed";
+        textarea.style.left = "0";
+        textarea.style.top = "0";
+        textarea.style.opacity = "0";
+
+        document.body.appendChild(textarea);
+
+        textarea.focus();
+        textarea.select();
+
+        let success = false;
+
+        try {
+            success = document.execCommand("copy");
+        } catch (error) {
+            console.error("Fallback copy error:", error);
+        }
+
+        textarea.remove();
+
+        return success;
+    }
+
+    // Xu ly su kien nhan nut Sao chep
+    document.addEventListener("click", async function (event) {
+
+       const button = event.target.closest(
+    "button.ssod__copy[data-copy]"
 );
 
-if (card) {
-    var message = document.createElement('p');
+        if (!button) {
+            return;
+        }
 
-    message.className = 'ssod__copy-message';
-    message.setAttribute('role', 'status');
-    message.setAttribute('aria-live', 'polite');
+        event.preventDefault();
 
-    message.textContent = '✓ Đã sao chép';
+        const value = button.getAttribute("data-copy") || "";
 
-    card.appendChild(message);
-}
+        const card = button.closest(
+            ".ssod__amount-card, .ssod__code-card"
+        );
+
+        if (!card || !value) {
+            console.warn("Khong tim thay gia tri can sao chep");
+            return;
+        }
+
+        let copied = false;
+
+        // Cach 1: Clipboard API
+        if (navigator.clipboard && window.isSecureContext) {
+            try {
+                await navigator.clipboard.writeText(value);
+                copied = true;
             } catch (error) {
-                window.prompt('Hãy sao chép nội dung sau:', value);
+                console.warn("Clipboard API failed:", error);
             }
-        });
-    });
+        }
+
+        // Cach 2: Sao chep du phong
+        if (!copied) {
+            copied = fallbackCopy(value);
+        }
+
+        if (copied) {
+            showCopyMessage(
+                card,
+                "✓ Đã sao chép",
+                true
+            );
+
+            console.log("Da sao chep:", value);
+
+        } else {
+            showCopyMessage(
+                card,
+                "Không thể sao chép tự động",
+                false
+            );
+        }
+
+    }, true);
+
 })();
 </script>
+
 {% endblock %}

@@ -1,5 +1,6 @@
 {% extends 'base.html' %}
 {% load static %}
+{% load vn_money %}
 
 {% block title %}Giỏ hàng{% endblock %}
 
@@ -65,8 +66,8 @@
                 </p>
 
                 <p class="price">
-                    {{ line.variant.price|floatformat:0 }} đ
-                </p>
+    {{ line.variant.price|vnd }}
+</p>
 
                 {% if not line.available %}
                     <p class="error-text">
@@ -119,7 +120,7 @@
 
         <div class="summary-row">
             <span>Sản phẩm</span>
-            <strong>{{ total|floatformat:0 }} đ</strong>
+            <strong>{{ total|vnd }}</strong>
         </div>
 
         <div class="summary-row">
@@ -132,7 +133,7 @@
         <div class="summary-row">
             <strong>Tổng</strong>
             <strong class="price">
-                {{ total|floatformat:0 }} đ
+                {{ total|vnd }}
             </strong>
         </div>
 

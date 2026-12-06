@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load vn_money %}
 {% block title %}&#272;&#417;n h&#224;ng{% endblock %}
 {% block content %}
 <div class="page-heading"><div class="eyebrow">&#272;&#416;N H&#192;NG</div><h1>L&#7883;ch s&#7917; &#273;&#7863;t h&#224;ng</h1></div>
@@ -13,7 +14,7 @@
             <td><span class="status">{{ order.get_status_display }}</span></td>
             <td><strong>{{ order.get_payment_method_display }}</strong><br><span class="muted small">{{ order.get_payment_status_display }}</span></td>
             <td>{% if order.estimated_delivery_from %}{{ order.estimated_delivery_from|date:'d/m' }} - {{ order.estimated_delivery_to|date:'d/m/Y' }}{% else %}--{% endif %}</td>
-            <td>{{ order.total|floatformat:0 }} &#273;</td>
+            <td>{{ order.total|vnd }}</td>
             <td><a class="text-link" href="{% url 'orders:detail' order.id %}">Xem &#8594;</a></td>
         </tr>
         {% empty %}
