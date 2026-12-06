@@ -160,15 +160,22 @@
                 {% if order.note %}<div><dt>Ghi chú</dt><dd>{{ order.note }}</dd></div>{% endif %}
                 <div><dt>Phương thức</dt><dd>{{ order.get_payment_method_display }}</dd></div>
             </dl>
-            <div class="ssod__delivery-window">
-                <span class="ssod__delivery-label">Giao hàng dự kiến</span>
-                {% if order.status == 'cancelled' %}
+            <!-- SSOD_UI_POLISH_V1: accurate delivery state -->
+            <div class="ssod__delivery-window{% if order.status == 'completed' %} ssod__delivery-window--complete{% elif order.status == 'cancelled' %} ssod__delivery-window--cancelled{% endif %}">
+                {% if order.status == 'completed' %}
+                    <span class="ssod__delivery-label">Trạng thái giao nhận</span>
+                    <strong>Đơn hàng đã hoàn tất</strong>
+                    <small>Đơn đã được đánh dấu hoàn tất. Hệ thống chưa lưu ngày giao thực tế.</small>
+                {% elif order.status == 'cancelled' %}
+                    <span class="ssod__delivery-label">Trạng thái giao nhận</span>
                     <strong>Đơn hàng đã hủy</strong>
                     <small>Không có lịch giao hàng cho đơn đã hủy.</small>
                 {% elif order.estimated_delivery_from and order.estimated_delivery_to %}
+                    <span class="ssod__delivery-label">Giao hàng dự kiến</span>
                     <strong>{{ order.estimated_delivery_from|date:'d/m/Y' }} – {{ order.estimated_delivery_to|date:'d/m/Y' }}</strong>
                     <small>Ước tính 3–5 ngày làm việc; chưa tính ngày lễ.</small>
                 {% else %}
+                    <span class="ssod__delivery-label">Giao hàng dự kiến</span>
                     <strong>Chưa có thời gian dự kiến</strong>
                     <small>Đơn hàng được tạo trước khi bật tính năng dự kiến giao hàng.</small>
                 {% endif %}
@@ -179,10 +186,7 @@
     <section class="ssod__payment" aria-labelledby="ssod-payment-title">
         <div class="ssod__payment-heading">
             <div>
-              <span id="payment-status-value"
-      class="ssod__pill {% if order.payment_status == 'paid' %}ssod__pill--success{% elif order.payment_status == 'refund_due' %}ssod__pill--danger{% else %}ssod__pill--subtle{% endif %}">
-    {{ order.get_payment_status_display }}
-</span>
+              <span class="ssod__card-kicker">THANH TOÁN</span>
                 <h2 id="ssod-payment-title">
                     {% if order.payment_method == 'bank' %}
                         Chuyển khoản ngân hàng
@@ -200,7 +204,7 @@
                     {% endif %}
                 </p>
             </div>
-            <span class="ssod__pill {% if order.payment_status == 'paid' %}ssod__pill--success{% elif order.payment_status == 'refund_due' %}ssod__pill--danger{% else %}ssod__pill--subtle{% endif %}">
+            <span id="payment-status-value" class="ssod__pill {% if order.payment_status == 'paid' %}ssod__pill--success{% elif order.payment_status == 'refund_due' %}ssod__pill--danger{% else %}ssod__pill--subtle{% endif %}">
                 {{ order.get_payment_status_display }}
             </span>
         </div>

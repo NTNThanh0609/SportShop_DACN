@@ -14,7 +14,7 @@
 .ssod__pill--subtle { background:#f3efff; color:#6949bc; }
 .ssod__pill--success { background:#e6f6ed; color:#18724e; }
 .ssod__pill--danger { background:#fff0ef; color:#a5353f; }
-.ssod__overview { display:grid; grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr); align-items:stretch; gap:18px; }
+.ssod__overview { display:grid; grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr); align-items:start; gap:18px; }
 .ssod__card, .ssod__payment { background:#fff; border:1px solid #e7e4f8; border-radius:18px; box-shadow:0 9px 22px rgba(46,36,115,.045); }
 .ssod__card { padding:24px; min-width:0; }
 .ssod__items { display:flex; flex-direction:column; }
@@ -31,7 +31,7 @@
 .ssod__sku { color:#727993; font-size:12px; overflow-wrap:anywhere; }
 .ssod__table .ssod__number { text-align:right; white-space:nowrap; }
 .ssod__table .ssod__item-total { color:#4f37b2; font-weight:750; }
-.ssod__order-total { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:auto; padding:19px 0 0; font-size:13px; color:#6d7287; }
+.ssod__order-total { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:16px; padding:16px 0 0; border-top:1px solid #eceef5; font-size:13px; color:#6d7287; }
 .ssod__order-total strong { white-space:nowrap; font-size:23px; font-weight:850; color:#652ad2; }
 .ssod__cancel-block { display:flex; align-items:flex-end; justify-content:space-between; gap:14px; flex-wrap:wrap; border-top:1px solid #efedf8; padding-top:15px; margin-top:16px; }
 .ssod__cancel-block p { color:#8e7372; font-size:11px; line-height:1.6; max-width:350px; margin:0; }
@@ -343,3 +343,10 @@
   .ssod__track-header { margin-bottom: 15px; }
 }
 
+/* SSOD_UI_POLISH_V1: completed and cancelled delivery panels */
+.ssod__delivery-window--complete { background:#edf9f3; border-color:#cdeada; }
+.ssod__delivery-window--complete .ssod__delivery-label,
+.ssod__delivery-window--complete strong { color:#176c4a; }
+.ssod__delivery-window--cancelled { background:#fff5f5; border-color:#f0d2d6; }
+.ssod__delivery-window--cancelled .ssod__delivery-label,
+.ssod__delivery-window--cancelled strong { color:#a33c4a; }
