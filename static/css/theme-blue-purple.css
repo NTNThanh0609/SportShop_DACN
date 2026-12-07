@@ -1643,3 +1643,222 @@ th, td {
 .ssc-table .ssc-price {
     white-space: nowrap;
 }
+
+/* SPORTSHOP SIMILAR PRODUCTS - LAYOUT FIX */
+
+.ss-similar {
+    margin: 40px 0;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #e5def8;
+    border-radius: 18px;
+}
+
+.ss-similar-heading {
+    margin-bottom: 22px;
+}
+
+.ss-similar-heading h2 {
+    margin: 7px 0;
+    color: #292449;
+    font-size: 24px;
+}
+
+.ss-similar-heading p {
+    color: #77758d;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.ss-alt-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: stretch;
+}
+
+.ss-alt-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    min-width: 0;
+    padding: 16px;
+    background: #faf9ff;
+    border: 1px solid #e7e1f6;
+    border-radius: 14px;
+}
+
+.ss-alt-image {
+    display: grid;
+    place-items: center;
+    flex: 0 0 124px;
+    width: 124px;
+    height: 150px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #ffffff;
+    text-decoration: none;
+}
+
+.ss-alt-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.ss-alt-image span {
+    font-size: 46px;
+}
+
+.ss-alt-info {
+    flex: 1 1 0%;
+    min-width: 0;
+}
+
+.ss-alt-info small {
+    color: #77758d;
+    font-size: 11px;
+}
+
+.ss-alt-info h3 {
+    margin: 6px 0 8px;
+    font-size: 16px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.ss-alt-info h3 a {
+    color: #292449;
+    text-decoration: none;
+}
+
+.ss-alt-info h3 a:hover {
+    color: #6737bd;
+}
+
+.ss-alt-price {
+    display: block;
+    color: #6737bd;
+    font-size: 19px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.ss-alt-stock,
+.ss-alt-score {
+    margin: 7px 0;
+    color: #168051;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.ss-alt-variant {
+    color: #68647b;
+    font-size: 12px;
+}
+
+.ss-alt-reasons {
+    margin: 10px 0;
+    padding-left: 18px;
+    color: #68647b;
+    font-size: 12px;
+    line-height: 1.65;
+}
+
+.ss-alt-reasons li {
+    margin-bottom: 4px;
+}
+
+.ss-alt-link {
+    display: inline-block;
+    margin-top: 5px;
+    color: #6737bd;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.ss-alt-link:hover {
+    text-decoration: underline;
+}
+
+.ss-alt-empty {
+    grid-column: 1 / -1;
+    color: #77758d;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.ss-alt-on-demand {
+    margin: 22px 0;
+    padding: 18px;
+    border: 1px solid #f3d2aa;
+    border-radius: 14px;
+    background: #fff7ed;
+}
+
+.ss-alt-on-demand[hidden] {
+    display: none !important;
+}
+
+.ss-alt-on-demand h3 {
+    margin: 0 0 8px;
+    color: #925326;
+    font-size: 18px;
+}
+
+.ss-alt-on-demand > p {
+    color: #92683b;
+    font-size: 12px;
+}
+
+.ss-alt-on-demand .ss-alt-grid {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.size-choice.is-sold-out {
+    border-color: #eac8c8;
+    background: #fff2f2;
+    color: #a33d49;
+}
+
+.size-choice.is-sold-out.active {
+    border-color: #cc5964;
+    background: #fff0f0;
+    color: #a33d49;
+}
+
+@media (max-width: 850px) {
+    .ss-alt-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 560px) {
+    .ss-similar {
+        margin: 26px 0;
+        padding: 16px;
+    }
+
+    .ss-similar-heading h2 {
+        font-size: 21px;
+    }
+
+    .ss-alt-card {
+        gap: 11px;
+        padding: 12px;
+    }
+
+    .ss-alt-image {
+        flex-basis: 95px;
+        width: 95px;
+        height: 118px;
+    }
+
+    .ss-alt-price {
+        font-size: 17px;
+    }
+}
