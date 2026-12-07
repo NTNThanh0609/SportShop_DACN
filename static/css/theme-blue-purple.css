@@ -1862,3 +1862,184 @@ th, td {
         font-size: 17px;
     }
 }
+
+/* SPORTSHOP - BALANCED PRODUCT DETAIL LAYOUT */
+
+.detail-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: 28px;
+    align-items: start;
+}
+
+/* Cot trai: anh, thumbnail va thong so */
+.detail-media-column {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+}
+
+/* Anh san pham khong bi keo dan */
+.detail-media-column .detail-visual:not(.product-gallery) {
+    min-height: 430px;
+    height: 430px;
+    background: #ffffff;
+    border: 1px solid #e5def8;
+    overflow: hidden;
+}
+
+.detail-media-column .detail-visual img {
+    max-height: 410px;
+    object-fit: contain;
+}
+
+/* Giu nguyen co che doi anh theo mau */
+.detail-media-column .gallery-stage {
+    height: 430px;
+    background: #ffffff;
+    border: 1px solid #e5def8;
+}
+
+/* Bang thong so ben duoi anh */
+.detail-specs-panel {
+    margin-top: 0;
+    padding: 23px;
+    background: #ffffff;
+    border: 1px solid #e5def8;
+    border-radius: 16px;
+}
+
+.detail-specs-panel h3 {
+    margin: 0 0 18px;
+    color: #292449;
+    font-size: 19px;
+}
+
+.detail-specs-panel p {
+    margin: 0;
+    padding: 11px 0;
+    border-bottom: 1px solid #f0ecf8;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.detail-specs-panel p:last-child {
+    border-bottom: none;
+}
+
+/* Cot phai giu khoang cach tu nhien */
+.detail-copy {
+    min-width: 0;
+}
+
+/* Tablet va dien thoai */
+@media (max-width: 900px) {
+    .detail-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    .detail-media-column .detail-visual:not(.product-gallery) {
+        min-height: 330px;
+        height: 330px;
+    }
+
+    .detail-media-column .gallery-stage {
+        height: 330px;
+    }
+
+    .detail-media-column .detail-visual img {
+        max-height: 310px;
+    }
+}
+
+/* SPORTSHOP - SIMILAR PRODUCTS GRID */
+
+.ss-similar .ss-alt-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    align-items: stretch;
+}
+
+.ss-similar .ss-alt-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    height: 100%;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e5def8;
+    border-radius: 15px;
+}
+
+.ss-similar .ss-alt-image {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 100%;
+    height: 205px;
+    padding: 12px;
+    background: #faf9ff;
+    overflow: hidden;
+}
+
+.ss-similar .ss-alt-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.ss-similar .ss-alt-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    padding: 15px;
+}
+
+.ss-similar .ss-alt-info h3 {
+    min-height: 44px;
+    margin: 8px 0;
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+.ss-similar .ss-alt-price {
+    font-size: 19px;
+    color: #6737bd;
+    font-weight: 800;
+}
+
+.ss-similar .ss-alt-link {
+    display: block;
+    width: 100%;
+    margin-top: auto;
+    padding: 10px;
+    text-align: center;
+    background: #f1ebff;
+    color: #6737bd;
+    border-radius: 9px;
+    font-weight: 700;
+}
+
+@media (max-width: 1020px) {
+    .ss-similar .ss-alt-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .ss-similar .ss-alt-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ss-similar .ss-alt-image {
+        height: 180px;
+    }
+}

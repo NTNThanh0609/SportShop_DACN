@@ -11,10 +11,15 @@
     </a>
 </p>
 
+
 <div class="detail-layout">
 
-    <!-- KHU VUC ANH SAN PHAM -->
-    {% if use_color_picker %}
+    <!-- COT TRAI: ANH SAN PHAM VA THONG SO -->
+    <div class="detail-media-column">
+
+        <!-- KHU VUC ANH SAN PHAM -->
+        {% if use_color_picker %}
+
 
     <div class="detail-visual product-gallery">
 
@@ -64,7 +69,75 @@
     </div>
 
     {% endif %}
+<!-- THONG SO SAN PHAM -->
+        {% if product.features %}
 
+        <div class="panel detail-specs-panel">
+            <h3>Thông số & thuộc tính</h3>
+
+            {% if product.category.slug == 'racket' %}
+
+            <p>
+                Trọng lượng:
+                {{ product.features.racket_weight_grams|default:"Chưa có" }} g
+            </p>
+
+            <p>
+                Độ cứng:
+                {{ product.features.racket_flex|default:"Chưa có" }}
+            </p>
+
+            <p>
+                Điểm cân bằng:
+                {{ product.features.racket_balance|default:"Chưa có" }}
+            </p>
+
+            <p>
+                Trình độ phù hợp:
+                {{ product.features.racket_levels|join:", "|default:"Chưa rõ" }}
+            </p>
+
+            <p>
+                Mục đích:
+                {{ product.features.racket_purposes|join:", "|default:"Chưa rõ" }}
+            </p>
+
+            {% else %}
+
+            <p>
+                Kiểu cổ:
+                {{ product.features.shoe_collar|default:"Chưa rõ" }}
+            </p>
+
+            <p>
+                Chất liệu:
+                {{ product.features.shoe_material|default:"Chưa rõ" }}
+            </p>
+
+            {% endif %}
+
+            <p class="muted small">
+                Căn cứ nhãn gợi ý:
+                {{ product.features.label_evidence|default:"Chưa cập nhật" }}
+            </p>
+
+            {% if product.source_url %}
+            <p>
+                <a
+                    href="{{ product.source_url }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Nguồn thông số ↗
+                </a>
+            </p>
+            {% endif %}
+
+        </div>
+
+        {% endif %}
+            </div>
+    <!-- KET THUC COT TRAI -->
 
     <!-- THONG TIN SAN PHAM -->
     <section class="detail-copy">
@@ -424,73 +497,7 @@ data-surface="{{ v.surface }}"
     ></div>
 </div>
 
-        <!-- THONG SO SAN PHAM -->
-        {% if product.features %}
-
-        <div class="panel">
-            <h3>Thông số & thuộc tính</h3>
-
-            {% if product.category.slug == 'racket' %}
-
-            <p>
-                Trọng lượng:
-                {{ product.features.racket_weight_grams|default:"Chưa có" }} g
-            </p>
-
-            <p>
-                Độ cứng:
-                {{ product.features.racket_flex|default:"Chưa có" }}
-            </p>
-
-            <p>
-                Điểm cân bằng:
-                {{ product.features.racket_balance|default:"Chưa có" }}
-            </p>
-
-            <p>
-                Trình độ phù hợp:
-                {{ product.features.racket_levels|join:", "|default:"Chưa rõ" }}
-            </p>
-
-            <p>
-                Mục đích:
-                {{ product.features.racket_purposes|join:", "|default:"Chưa rõ" }}
-            </p>
-
-            {% else %}
-
-            <p>
-                Kiểu cổ:
-                {{ product.features.shoe_collar|default:"Chưa rõ" }}
-            </p>
-
-            <p>
-                Chất liệu:
-                {{ product.features.shoe_material|default:"Chưa rõ" }}
-            </p>
-
-            {% endif %}
-
-            <p class="muted small">
-                Căn cứ nhãn gợi ý:
-                {{ product.features.label_evidence|default:"Chưa cập nhật" }}
-            </p>
-
-            {% if product.source_url %}
-            <p>
-                <a
-                    href="{{ product.source_url }}"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    Nguồn thông số ↗
-                </a>
-            </p>
-            {% endif %}
-
-        </div>
-
-        {% endif %}
+        
 
     </section>
 
