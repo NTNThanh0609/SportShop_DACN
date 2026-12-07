@@ -361,42 +361,42 @@
                 Kích cỡ / Loại sân / Giá bán
             </label>
 
-            <select name="variant_id" id="variant" required>
-                <option value="">-- Chọn biến thể --</option>
-                data-stock="{{ v.stock }}"
-data-size="{{ v.size }}"
-data-surface="{{ v.surface }}"
+          
+<select name="variant_id" id="variant" required>
+    <option value="">-- Chọn biến thể --</option>
 
-                {% for v in product.variants.all %}
-                <option
-                    value="{{ v.pk }}"
-                    data-price="{{ v.price|floatformat:0 }}"
-                >
-                    {{ v.sku }}
+    {% for v in product.variants.all %}
+    <option
+        value="{{ v.pk }}"
+        data-price="{{ v.price|floatformat:0 }}"
+        data-stock="{{ v.stock }}"
+        data-size="{{ v.size }}"
+        data-surface="{{ v.surface }}"
+    >
+        {{ v.sku }}
 
-                    {% if v.size %}
-                    • Size {{ v.size }}
-                    {% endif %}
+        {% if v.size %}
+            • Size {{ v.size }}
+        {% endif %}
 
-                    {% if v.surface %}
-                    • {{ v.surface }}
-                    {% endif %}
+        {% if v.surface %}
+            • {{ v.surface }}
+        {% endif %}
 
-                    {% if v.option %}
-                    • {{ v.option }}
-                    {% endif %}
+        {% if v.option %}
+            • {{ v.option }}
+        {% endif %}
 
-                    — {{ v.price|vnd }}
-                    
-                  {% if v.stock < 1 %}
-                    — HẾT HÀNG
-                {% else %}
-                    — Còn {{ v.stock }}
-                {% endif %}
+        — {{ v.price|vnd }}
 
-                </option>
-                {% endfor %}
-            </select>
+        {% if v.stock < 1 %}
+            — HẾT HÀNG
+        {% else %}
+            — Còn {{ v.stock }}
+        {% endif %}
+    </option>
+    {% endfor %}
+</select>
 
             <!-- GIA TIEN CAP NHAT THEO BIEN THE -->
             <p
@@ -419,66 +419,137 @@ data-surface="{{ v.surface }}"
                 required
             >
 
-            <button type="submit" class="btn btn-full">
-                Thêm vào giỏ hàng
-            </button>
+          
+<button
+    type="submit"
+    class="btn btn-full"
+    id="legacy-add-button"
+    disabled
+>
+    Thêm vào giỏ hàng
+</button>
+
 
         </form>
 
-        <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            const variantSelect = document.getElementById("variant");
-            const priceDisplay = document.getElementById(
-                "legacy-selected-price"
+       
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const variantSelect =
+        document.getElementById("variant");
+
+    const priceDisplay =
+        document.getElementById("legacy-selected-price");
+
+    const buyButton =
+        document.getElementById("legacy-add-button");
+
+    if (!variantSelect || !priceDisplay || !buyButton) {
+        return;
+    }
+
+    const moneyFormatter = new Intl.NumberFormat("vi-VN");
+
+    function updateVariant() {
+        const option =
+            variantSelect.options[variantSelect.selectedIndex];
+
+        const stock = Number(option?.dataset.stock || 0);
+        const hasSelection = Boolean(option?.value);
+        const inStock = hasSelection && stock > 0;
+
+        // Khong cho mua khi chua chon hoac het hang
+        buyButton.disabled = !inStock;
+
+        if (!hasSelection) {
+            priceDisplay.textContent =
+                "Chọn biến thể để xem giá";
+
+            document.dispatchEvent(
+                new Event("sportshop:variant-available")
             );
 
-            if (!variantSelect || !priceDisplay) {
-                return;
-            }
+            return;
+        }
 
-            const moneyFormatter = new Intl.NumberFormat("vi-VN", {
-                maximumFractionDigits: 0
-            });
+        if (!inStock) {
+            priceDisplay.textContent =
+                "Biến thể này đã hết hàng";
 
-            function updateVariantPrice() {
-                const selectedOption =
-                    variantSelect.options[variantSelect.selectedIndex];
+            document.dispatchEvent(
+                new CustomEvent(
+                    "sportshop:variant-unavailable",
+                    {
+                        detail: {
+                            size: option.dataset.size || "",
+                            surface: option.dataset.surface || ""
+                        }
+                    }
+                )
+            );
 
-                if (!selectedOption || !selectedOption.value) {
-                    priceDisplay.textContent =
-                        "Chọn biến thể để xem giá";
-                    return;
-                }
+            return;
+        }
 
-                const rawPrice = selectedOption.dataset.price;
-                const amount = Number(rawPrice);
+        // Chon SKU con hang: an goi y thay the
+        document.dispatchEvent(
+            new Event("sportshop:variant-available")
+        );
 
-                if (!rawPrice || !Number.isFinite(amount)) {
-                    priceDisplay.textContent =
-                        "Giá sản phẩm chưa được cập nhật";
-                    return;
-                }
+        const amount = Number(option.dataset.price);
 
+        if (!Number.isFinite(amount)) {
+            buyButton.disabled = true;
+            priceDisplay.textContent =
+                "Giá sản phẩm chưa được cập nhật";
+            return;
+        }
+
+        priceDisplay.textContent =
+            "Giá bán: " +
+            moneyFormatter.format(amount) +
+            " đ";
+    }
+
+    variantSelect.addEventListener(
+        "change",
+        updateVariant
+    );
+
+    variantSelect.closest("form").addEventListener(
+        "submit",
+        function (event) {
+            const option =
+                variantSelect.options[variantSelect.selectedIndex];
+
+            if (
+                !option?.value ||
+                Number(option.dataset.stock || 0) < 1
+            ) {
+                event.preventDefault();
+                buyButton.disabled = true;
                 priceDisplay.textContent =
-                    "Giá bán: " + moneyFormatter.format(amount) + " đ";
+                    "Không thể mua biến thể đã hết hàng.";
             }
+        }
+    );
 
-            variantSelect.addEventListener(
-                "change",
-                updateVariantPrice
-            );
+    updateVariant();
+});
+</script>
 
-            updateVariantPrice();
-        });
-        </script>
 
         {% endif %}
 
 
+
+    </section>
+</div>
+
 <!-- GOI Y THAY THE CHO SKU HET HANG -->
 <div
     id="ss-alt-on-demand"
-    class="ss-alt-on-demand"
+    class="ss-alt-on-demand ss-similar"
     data-url="{% url 'catalog:alternatives' product.slug %}"
     hidden
 >
@@ -497,11 +568,6 @@ data-surface="{{ v.surface }}"
     ></div>
 </div>
 
-        
-
-    </section>
-
-</div>
 
 <!-- SPORTSHOP - SAN PHAM TUONG TU -->
 <section
