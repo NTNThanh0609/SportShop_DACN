@@ -10,6 +10,15 @@ from django.contrib.staticfiles import finders
 from django.templatetags.static import static
 from django.utils.text import slugify
 
+from decimal import Decimal
+
+from recommender.forms import RecommendForm
+from recommender.services import (
+    SHOE_KINDS,
+    preferences_for,
+    score_variant,
+)
+
 def available_products():
     return Product.objects.filter(is_active=True).select_related('category').annotate(
         min_price=Min('variants__price', filter=Q(variants__is_active=True, variants__stock__gt=0))
@@ -67,6 +76,67 @@ def product_detail(request, slug):
     )
 
     variants = list(product.variants.all())
+    
+    # SPORTSHOP SMART FIT - V1
+    personal_match = None
+    fit_checked = False
+
+    saved_needs = request.session.get(
+        "sportshop_recommend_needs"
+    )
+
+    if isinstance(saved_needs, dict):
+        saved_form = RecommendForm(saved_needs)
+
+        if saved_form.is_valid():
+            needs = saved_form.cleaned_data
+
+            if needs["kind"] == product.category.slug:
+                fit_checked = True
+
+                preferences = preferences_for(
+                    needs["kind"],
+                    needs,
+                )
+
+                candidates = [
+                    variant
+                    for variant in variants
+                    if (
+                        variant.is_active
+                        and variant.stock > 0
+                        and variant.price <= Decimal(needs["budget"])
+                        and (
+                            needs["kind"] not in SHOE_KINDS
+                            or (
+                                variant.size == needs["size"]
+                                and variant.surface == needs["surface"]
+                            )
+                        )
+                    )
+                ]
+
+                scored = [
+                    score_variant(
+                        variant,
+                        needs,
+                        preferences,
+                    )
+                    for variant in candidates
+                ]
+
+                # SKU diem cao nhat, neu bang diem
+                # thi uu tien gia thap hon.
+                personal_match = min(
+                    scored,
+                    key=lambda item: (
+                        -(item.score or 0),
+                        item.variant.price,
+                        item.variant.sku,
+                    ),
+                    default=None,
+                )
+
     image_by_color = {}
 
     # Tim anh theo slug san pham va ten mau
@@ -139,13 +209,17 @@ def product_detail(request, slug):
         product.image_url,
     )
 
+    
     context = {
-        'product': product,
-        'color_options': color_options,
-        'use_color_picker': use_color_picker,
-        'variants_data': variants_data,
-        'main_image': main_image,
+        "product": product,
+        "color_options": color_options,
+        "use_color_picker": use_color_picker,
+        "variants_data": variants_data,
+        "main_image": main_image,
+        "personal_match": personal_match,
+        "fit_checked": fit_checked,
     }
+
     context.update(product_reviews_context(request, product))
     return render(request, 'catalog/detail.html', context)
 

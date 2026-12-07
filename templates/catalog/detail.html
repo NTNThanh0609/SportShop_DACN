@@ -81,6 +81,97 @@
         </p>
 
         <p>{{ product.description }}</p>
+
+<!-- SPORTSHOP SMART FIT -->
+{% if fit_checked %}
+
+<section class="ss-smart-fit" aria-labelledby="smart-fit-title">
+
+    <span class="ss-smart-fit__eyebrow">
+        SPORTSHOP SMART FIT
+    </span>
+
+    <h3 id="smart-fit-title">
+        Sản phẩm này có phù hợp với bạn?
+    </h3>
+
+    {% if personal_match %}
+
+        {% if personal_match.score is not None %}
+
+        <div class="ss-smart-fit__score">
+            <strong>
+                {{ personal_match.score }}/100
+            </strong>
+
+            <span>
+                Khớp
+                {{ personal_match.matched_preferences }}/{{ personal_match.total_preferences }}
+                tiêu chí ưu tiên
+            </span>
+        </div>
+
+        {% else %}
+
+        <p class="ss-smart-fit__matched">
+            Đáp ứng các điều kiện bắt buộc
+        </p>
+
+        {% endif %}
+
+        <p>
+            <strong>Biến thể phù hợp:</strong>
+            {{ personal_match.variant.sku }}
+            —
+            {{ personal_match.variant.price|vnd }}
+        </p>
+
+        <h4>Vì sao sản phẩm phù hợp?</h4>
+
+        <ul>
+            {% for reason in personal_match.reasons %}
+            <li>{{ reason }}</li>
+            {% endfor %}
+        </ul>
+
+        {% if personal_match.caveats %}
+        <details class="ss-smart-fit__caveats">
+            <summary>Những điểm cần lưu ý</summary>
+
+            <ul>
+                {% for caveat in personal_match.caveats %}
+                <li>{{ caveat }}</li>
+                {% endfor %}
+            </ul>
+        </details>
+        {% endif %}
+
+        <p class="ss-smart-fit__note">
+            Điểm thể hiện tỷ lệ tiêu chí ưu tiên khớp,
+            không phải xác suất bạn sẽ thích sản phẩm.
+        </p>
+
+    {% else %}
+
+        <p class="ss-smart-fit__unavailable">
+            Hiện chưa có biến thể đáp ứng đồng thời
+            ngân sách, kích cỡ, loại sân (nếu áp dụng)
+            và điều kiện còn hàng của bạn.
+        </p>
+
+    {% endif %}
+
+    <a
+        class="ss-smart-fit__link"
+        href="{% url 'recommender:form' %}"
+    >
+        Điều chỉnh nhu cầu của bạn →
+    </a>
+
+</section>
+
+{% endif %}
+
         {% include 'wishlist/_button.html' with product=product %}
 
 

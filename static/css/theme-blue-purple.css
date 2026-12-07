@@ -1364,3 +1364,106 @@ th, td {
     line-height: 1.7;
     white-space: pre-wrap;
 }
+
+/* SPORTSHOP SMART FIT - V1 */
+
+.ss-smart-fit {
+    margin: 20px 0;
+    padding: 22px;
+    background: #f8f6ff;
+    border: 1px solid #dcd3fb;
+    border-radius: 16px;
+}
+
+.ss-smart-fit__eyebrow {
+    display: block;
+    margin-bottom: 7px;
+    color: #7141c9;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.ss-smart-fit h3 {
+    margin: 0 0 16px;
+    color: #292348;
+    font-size: 19px;
+}
+
+.ss-smart-fit h4 {
+    margin: 18px 0 8px;
+    font-size: 14px;
+    color: #42346f;
+}
+
+.ss-smart-fit__score {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.ss-smart-fit__score strong {
+    padding: 11px 15px;
+    background: #e7f7ed;
+    border-radius: 12px;
+    color: #14794d;
+    font-size: 23px;
+    font-weight: 850;
+}
+
+.ss-smart-fit__score span {
+    font-size: 13px;
+    color: #504775;
+    font-weight: 700;
+}
+
+.ss-smart-fit__matched {
+    color: #14794d;
+    font-weight: 800;
+}
+
+.ss-smart-fit ul {
+    margin: 8px 0 15px;
+    padding-left: 20px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.ss-smart-fit li {
+    margin-bottom: 4px;
+}
+
+.ss-smart-fit__caveats {
+    margin: 14px 0;
+    color: #745b36;
+    font-size: 13px;
+}
+
+.ss-smart-fit__caveats summary {
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.ss-smart-fit__note {
+    color: #77758d;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.ss-smart-fit__unavailable {
+    padding: 12px;
+    background: #fff4eb;
+    color: #91602f;
+    border-radius: 9px;
+    font-size: 13px;
+}
+
+.ss-smart-fit__link {
+    display: inline-block;
+    margin-top: 10px;
+    color: #6737bd;
+    font-size: 13px;
+    font-weight: 750;
+}
