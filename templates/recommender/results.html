@@ -1,6 +1,6 @@
 
 {% extends 'base.html' %}
-
+{% load vn_money %}
 {% block title %}Kết quả gợi ý{% endblock %}
 
 {% block content %}
@@ -30,7 +30,7 @@
             Giày cầu lông
         {% endif %}
 
-        • Ngân sách ≤ {{ needs.budget }} đ
+        • Ngân sách ≤ {{ needs.budget|vnd }}
         • Quy tắc {{ rules_version }}.
     </p>
 
@@ -117,8 +117,36 @@
             </p>
 
             <div class="ss-result-price">
-                {{ item.variant.price|floatformat:0 }} đ
+              {{ item.variant.price|vnd }}
             </div>
+
+
+{% if item.score is not None %}
+
+<p class="ss-match-summary">
+    Phù hợp
+    <strong>
+        {{ item.matched_preferences }}/{{ item.total_preferences }}
+    </strong>
+    tiêu chí ưu tiên bạn đã chọn.
+
+    <span>
+        Điểm {{ item.score }}/100 thể hiện tỷ lệ
+        tiêu chí khớp, không phải xác suất
+        bạn sẽ thích sản phẩm.
+    </span>
+</p>
+
+{% else %}
+
+<p class="ss-match-summary">
+    Sản phẩm đáp ứng các điều kiện bắt buộc.
+    Do bạn chưa chọn sở thích ưu tiên,
+    kết quả được sắp xếp theo giá tăng dần.
+</p>
+
+{% endif %}
+
 
             <h3>Vì sao được đề xuất?</h3>
 
@@ -139,6 +167,22 @@
                 </ul>
 
             {% endif %}
+
+
+{% if item.product.features.label_evidence %}
+
+<details class="ss-evidence">
+    <summary>
+        Xem căn cứ gán nhãn sản phẩm
+    </summary>
+
+    <p>
+        {{ item.product.features.label_evidence }}
+    </p>
+</details>
+
+{% endif %}
+
 
             <a class="btn btn-small"
                href="{{ item.product.get_absolute_url }}">

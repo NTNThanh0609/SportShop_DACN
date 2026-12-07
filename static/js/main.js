@@ -173,11 +173,14 @@ document.addEventListener('DOMContentLoaded', function () {
       ['FG', 'Sân cỏ tự nhiên (FG)'],
       ['IC', 'Sân trong nhà (IC)'],
     ];
-    const indoorShoeSurfaces = [
-      ['', 'Chọn loại sân'],
-      ['PVC_WOOD', 'Thảm PVC, sàn gỗ'],
-      ['CONCRETE', 'Sân bê tông'],
-    ];
+   
+const indoorShoeSurfaces = [
+  ['', 'Chọn loại sân'],
+  ['IC', 'Sân trong nhà (IC)'],
+  ['PVC_WOOD', 'Thảm PVC, sàn gỗ'],
+  ['CONCRETE', 'Sân bê tông'],
+];
+
 
     function changeQuestions() {
       const isShoes = ['shoes', 'volleyball-shoes', 'badminton-shoes'].includes(kind.value);

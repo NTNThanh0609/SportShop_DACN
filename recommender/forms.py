@@ -19,11 +19,14 @@ SURFACES = [
 ]
 
 # Giay bong chuyen va giay cau long: 2 loai san rieng.
+
 INDOOR_SHOE_SURFACES = [
     ('', 'Chọn loại sân'),
+    ('IC', 'Sân trong nhà (IC)'),
     ('PVC_WOOD', 'Thảm PVC, sàn gỗ'),
     ('CONCRETE', 'Sân bê tông'),
 ]
+
 COLLARS = [('', 'Không ưu tiên'), ('low', 'Cổ thấp'), ('high', 'Cổ cao')]
 MATERIALS = [('', 'Không ưu tiên'), ('synthetic', 'Da tổng hợp'), ('leather', 'Da tự nhiên'), ('knit', 'Vải dệt')]
 

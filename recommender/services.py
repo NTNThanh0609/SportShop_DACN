@@ -8,8 +8,9 @@ from decimal import Decimal
 from catalog.models import ProductVariant
 
 
-RULES_VERSION = 'v1-equal-weights'
+RULES_VERSION = 'v2-top3-equal-weights'
 SHOE_KINDS = ('shoes', 'volleyball-shoes', 'badminton-shoes')
+
 
 
 @dataclass
@@ -18,6 +19,8 @@ class Recommendation:
     score: int | None
     reasons: list[str]
     caveats: list[str]
+    matched_preferences: int = 0
+    total_preferences: int = 0
 
     @property
     def product(self):
@@ -49,45 +52,88 @@ def filter_variants(needs):
         qs = qs.filter(size=needs['size'], surface=needs['surface'])
     return qs.order_by('id')
 
+
 def score_variant(variant, needs, preferences):
-    reasons = [f'Giá {variant.price:,.0f} đ không vượt ngân sách']
-    if needs['kind'] in SHOE_KINDS:
-        reasons.append(f'Có đúng cỡ {variant.size} và loại sân {variant.surface}')
-    features = getattr(variant.product, 'features', None)
+    price_text = f"{int(variant.price):,}".replace(",", ".")
+
+    reasons = [
+        f"Giá {price_text} đ không vượt ngân sách"
+    ]
+
+    if needs["kind"] in SHOE_KINDS:
+        reasons.append(
+            f"Có đúng cỡ {variant.size} "
+            f"và loại sân {variant.surface}"
+        )
+
+    features = getattr(variant.product, "features", None)
     caveats = []
+
     if not preferences:
-        return Recommendation(variant=variant, score=None, reasons=reasons, caveats=caveats)
+        return Recommendation(
+            variant=variant,
+            score=None,
+            reasons=reasons,
+            caveats=caveats,
+            matched_preferences=0,
+            total_preferences=0,
+        )
+
     hits = 0
+
     for key, requested in preferences.items():
-        if key == 'level':
+
+        if key == "level":
             actual = features.racket_levels if features else []
             match = requested in actual
             known = bool(actual)
-            label = 'Trình độ'
-        elif key == 'purpose':
+            label = "Trình độ"
+
+        elif key == "purpose":
             actual = features.racket_purposes if features else []
             match = requested in actual
             known = bool(actual)
-            label = 'Mục đích'
-        elif key == 'collar':
-            actual = features.shoe_collar if features else ''
+            label = "Mục đích"
+
+        elif key == "collar":
+            actual = features.shoe_collar if features else ""
             match = requested == actual
             known = bool(actual)
-            label = 'Kiểu cổ'
+            label = "Kiểu cổ"
+
         else:
-            actual = features.shoe_material if features else ''
+            actual = features.shoe_material if features else ""
             match = requested == actual
             known = bool(actual)
-            label = 'Chất liệu'
+            label = "Chất liệu"
+
         if match:
             hits += 1
-            reasons.append(f'{label} khớp: {LABELS.get(requested, requested)}')
+            reasons.append(
+                f"{label} khớp: "
+                f"{LABELS.get(requested, requested)}"
+            )
+
         elif not known:
-            caveats.append(f'{label}: chưa có dữ liệu để xác nhận')
+            caveats.append(
+                f"{label}: chưa có dữ liệu để xác nhận"
+            )
+
         else:
-            caveats.append(f'{label}: không khớp sở thích ưu tiên')
+            caveats.append(
+                f"{label}: không khớp sở thích ưu tiên"
+            )
+
     score = round(100 * hits / len(preferences))
-    return Recommendation(variant=variant, score=score, reasons=reasons, caveats=caveats)
+
+    return Recommendation(
+        variant=variant,
+        score=score,
+        reasons=reasons,
+        caveats=caveats,
+        matched_preferences=hits,
+        total_preferences=len(preferences),
+    )
 
 
 def recommend(needs, *, baseline=False):
@@ -107,5 +153,5 @@ def recommend(needs, *, baseline=False):
             best[variant.product_id] = item
     results = list(best.values())
     results.sort(key=lambda x: (-(x.score or 0), x.variant.price, x.variant.product_id))
-    return results[:10]
+    return results[:3]
 

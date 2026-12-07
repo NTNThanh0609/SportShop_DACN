@@ -1316,3 +1316,51 @@ th, td {
     .payment-fieldset .payment-choice .payment-qr-preview {padding: 12px 8px;}
     .payment-fieldset .payment-qr-preview img {width: min(100%, 245px);}
 }
+
+/* SPORTSHOP RECOMMENDER V2 */
+
+.ss-match-summary {
+    margin: 10px 0 18px;
+    padding: 12px 14px;
+    border: 1px solid #ded6fa;
+    border-radius: 10px;
+    background: #f7f4ff;
+    color: #514578;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.ss-match-summary strong {
+    color: #6738c4;
+    font-weight: 800;
+}
+
+.ss-match-summary span {
+    display: block;
+    margin-top: 5px;
+    color: #77758d;
+    font-size: 12px;
+}
+
+.ss-evidence {
+    margin: 14px 0 18px;
+    border: 1px solid #e5dff5;
+    border-radius: 10px;
+    padding: 11px 13px;
+    background: #faf9ff;
+}
+
+.ss-evidence summary {
+    cursor: pointer;
+    color: #6738c4;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.ss-evidence p {
+    margin: 10px 0 0;
+    color: #646178;
+    font-size: 12px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+}
