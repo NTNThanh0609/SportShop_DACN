@@ -1467,3 +1467,179 @@ th, td {
     font-size: 13px;
     font-weight: 750;
 }
+
+/* SPORTSHOP SMART COMPARE */
+
+.ssc-start {
+    margin-top: 20px;
+}
+
+.ssc-start p {
+    color: #77758d;
+    font-size: 12px;
+}
+
+.ssc-page {
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+.ssc-scroll {
+    overflow-x: auto;
+    border: 1px solid #e5def9;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 8px 26px rgba(65, 40, 120, .06);
+}
+
+.ssc-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.ssc-table th,
+.ssc-table td {
+    padding: 16px;
+    border-bottom: 1px solid #ece8f8;
+    vertical-align: top;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.ssc-table thead th {
+    background: #f8f6ff;
+}
+
+.ssc-table thead th:first-child {
+    width: 150px;
+}
+
+.ssc-table tbody th {
+    width: 150px;
+    color: #4f417e;
+    font-size: 13px;
+    background: #faf9ff;
+}
+
+.ssc-table tbody td {
+    color: #3f3953;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.ssc-table tbody tr:last-child th,
+.ssc-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.ssc-rank {
+    display: block;
+    color: #7141c9;
+    font-size: 11px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.ssc-top,
+.ssc-cheapest {
+    display: inline-block;
+    padding: 4px 9px;
+    border-radius: 30px;
+    background: #e5f7ed;
+    color: #18764d;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.ssc-image {
+    display: block;
+    width: 120px;
+    height: 110px;
+    object-fit: contain;
+    margin: 14px 0;
+    border-radius: 12px;
+    background: white;
+}
+
+.ssc-name {
+    display: block;
+    margin: 10px 0 5px;
+    color: #282245;
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+.ssc-price {
+    display: block;
+    margin-bottom: 8px;
+    color: #6934c5;
+    font-size: 20px;
+    white-space: nowrap;
+}
+
+.ssc-score {
+    color: #16804f;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.ssc-reasons,
+.ssc-caveats {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.ssc-reasons li,
+.ssc-caveats li {
+    margin-bottom: 7px;
+}
+
+.ssc-caveats {
+    color: #92602e;
+}
+
+.ssc-notice,
+.ssc-disclaimer {
+    margin: 18px 0;
+    padding: 13px 15px;
+    border-radius: 10px;
+    background: #f6f3ff;
+    color: #665981;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+@media (max-width: 760px) {
+    .ssc-table {
+        min-width: 760px;
+    }
+
+    .ssc-table th,
+    .ssc-table td {
+        padding: 12px;
+    }
+}
+
+/* SMART COMPARE - FIX TABLE LABEL OVERFLOW */
+
+.ssc-table thead th:first-child {
+    width: 190px;
+}
+
+.ssc-table tbody th {
+    width: 190px;
+    white-space: normal !important;
+    overflow-wrap: break-word;
+    line-height: 1.6;
+}
+
+.ssc-table tbody td {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.ssc-table .ssc-price {
+    white-space: nowrap;
+}

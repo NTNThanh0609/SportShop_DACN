@@ -1,0 +1,270 @@
+
+{% extends "base.html" %}
+{% load vn_money %}
+
+{% block title %}Smart Compare{% endblock %}
+
+{% block content %}
+
+<section class="ssc-page" data-smart-compare>
+
+    <div class="page-heading">
+        <div class="eyebrow">
+            SPORTSHOP SMART COMPARE
+        </div>
+
+        <h1>So sánh thông minh theo nhu cầu</h1>
+
+        <p>
+            Nhóm: {{ kind_label }}
+            • Ngân sách: {{ needs.budget|vnd }}
+        </p>
+
+        <p class="muted small">
+            Xếp hạng theo {{ rules_version }}.
+            Ưu tiên điểm phù hợp, sau đó
+            đến giá bán thấp hơn.
+        </p>
+
+        <a
+            class="text-link"
+            href="{% url 'recommender:form' %}"
+        >
+            ← Điều chỉnh nhu cầu
+        </a>
+    </div>
+
+    {% if comparisons %}
+
+    {% if comparisons|length == 1 %}
+    <p class="ssc-notice">
+        Hiện chỉ có một sản phẩm đáp ứng
+        các điều kiện bạn đã chọn.
+    </p>
+    {% endif %}
+
+    <div class="ssc-scroll">
+
+        <table class="ssc-table">
+
+            <thead>
+                <tr>
+                    <th scope="col">
+                        Tiêu chí
+                    </th>
+
+                    {% for row in comparisons %}
+                    <th scope="col">
+
+                        <span class="ssc-rank">
+                            Xếp hạng #{{ row.rank }}
+                        </span>
+
+                        {% if row.is_top_ranked %}
+                        <span class="ssc-top">
+                            Ưu tiên theo thuật toán
+                        </span>
+                        {% endif %}
+
+                        {% if row.item.product.image_url %}
+                        <img
+                            class="ssc-image"
+                            src="{{ row.item.product.image_url }}"
+                            alt="{{ row.item.product.name }}"
+                            loading="lazy"
+                        >
+                        {% endif %}
+
+                        <strong class="ssc-name">
+                            {{ row.item.product.name }}
+                        </strong>
+
+                        <small>
+                            {{ row.item.product.brand }}
+                        </small>
+
+                    </th>
+                    {% endfor %}
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <th scope="row">Giá bán</th>
+
+                    {% for row in comparisons %}
+                    <td>
+                        <strong class="ssc-price">
+                            {{ row.item.variant.price|vnd }}
+                        </strong>
+
+                        {% if row.is_cheapest %}
+                        <span class="ssc-cheapest">
+                            Giá thấp nhất
+                        </span>
+                        {% endif %}
+                    </td>
+                    {% endfor %}
+                </tr>
+
+                <tr>
+                    <th scope="row">
+                        Chênh lệch với giá thấp nhất
+                    </th>
+
+                    {% for row in comparisons %}
+                    <td>
+                        {% if row.is_cheapest %}
+                            Không chênh lệch
+                        {% else %}
+                            +{{ row.price_difference|vnd }}
+                        {% endif %}
+                    </td>
+                    {% endfor %}
+                </tr>
+
+                <tr>
+                    <th scope="row">Điểm phù hợp</th>
+
+                    {% for row in comparisons %}
+                    <td>
+                        {% if row.item.score is not None %}
+                        <strong class="ssc-score">
+                            {{ row.item.score }}/100
+                        </strong>
+                        {% else %}
+                        Không chấm điểm
+                        {% endif %}
+                    </td>
+                    {% endfor %}
+                </tr>
+
+                <tr>
+                    <th scope="row">
+                        Tiêu chí ưu tiên khớp
+                    </th>
+
+                    {% for row in comparisons %}
+                    <td>
+                        {% if row.item.score is not None %}
+                            {{ row.item.matched_preferences }}/{{ row.item.total_preferences }}
+                            tiêu chí
+                        {% else %}
+                            Chưa chọn sở thích ưu tiên
+                        {% endif %}
+                    </td>
+                    {% endfor %}
+                </tr>
+
+                <tr>
+                    <th scope="row">Biến thể phù hợp</th>
+
+                    {% for row in comparisons %}
+                    <td>
+                        <strong>
+                            {{ row.item.variant.sku }}
+                        </strong>
+
+                        {% if row.item.variant.size %}
+                        <p>Cỡ: {{ row.item.variant.size }}</p>
+                        {% endif %}
+
+                        {% if row.item.variant.surface %}
+                        <p>Sân: {{ row.item.variant.surface }}</p>
+                        {% endif %}
+
+                        <small>
+                            Còn {{ row.item.variant.stock }}
+                            sản phẩm
+                        </small>
+                    </td>
+                    {% endfor %}
+                </tr>
+
+                <tr>
+                    <th scope="row">
+                        Vì sao được đề xuất?
+                    </th>
+
+                    {% for row in comparisons %}
+                    <td>
+                        <ul class="ssc-reasons">
+                            {% for reason in row.item.reasons %}
+                            <li>{{ reason }}</li>
+                            {% endfor %}
+                        </ul>
+                    </td>
+                    {% endfor %}
+                </tr>
+
+                <tr>
+                    <th scope="row">
+                        Điểm cần lưu ý
+                    </th>
+
+                    {% for row in comparisons %}
+                    <td>
+                        {% if row.item.caveats %}
+                        <ul class="ssc-caveats">
+                            {% for note in row.item.caveats %}
+                            <li>{{ note }}</li>
+                            {% endfor %}
+                        </ul>
+                        {% else %}
+                        Không ghi nhận tiêu chí ưu tiên
+                        chưa phù hợp.
+                        {% endif %}
+                    </td>
+                    {% endfor %}
+                </tr>
+
+                <tr>
+                    <th scope="row">Lựa chọn</th>
+
+                    {% for row in comparisons %}
+                    <td>
+                        <a
+                            class="btn btn-small"
+                            href="{{ row.item.product.get_absolute_url }}"
+                        >
+                            Xem sản phẩm →
+                        </a>
+                    </td>
+                    {% endfor %}
+                </tr>
+
+            </tbody>
+        </table>
+
+    </div>
+
+    <p class="ssc-disclaimer">
+        Điểm số thể hiện tỷ lệ tiêu chí ưu tiên khớp
+        theo quy tắc gợi ý, không phải xác suất mua hàng.
+        Kết quả chỉ dựa trên dữ liệu sản phẩm hiện có.
+    </p>
+
+    {% else %}
+
+    <div class="empty-state">
+        <h2>Chưa có sản phẩm phù hợp</h2>
+
+        <p>
+            Hãy điều chỉnh ngân sách hoặc
+            các điều kiện lựa chọn.
+        </p>
+
+        <a
+            class="btn"
+            href="{% url 'recommender:form' %}"
+        >
+            Chọn lại nhu cầu
+        </a>
+    </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

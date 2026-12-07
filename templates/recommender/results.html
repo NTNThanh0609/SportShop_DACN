@@ -38,6 +38,26 @@
         ← Điều chỉnh nhu cầu
     </a>
 
+{% if items|length > 1 %}
+
+<div class="ssc-start">
+    <a
+        href="{% url 'recommender:compare' %}"
+        class="btn"
+        data-smart-compare-link
+    >
+        ⚖ So sánh thông minh
+        {{ items|length }} sản phẩm
+    </a>
+
+    <p>
+        Đối chiếu điểm phù hợp, giá bán
+        và lý do đề xuất trước khi lựa chọn.
+    </p>
+</div>
+
+{% endif %}
+
 </div>
 
 <!-- DANH SACH SAN PHAM GOI Y -->
