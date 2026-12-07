@@ -1,0 +1,93 @@
+
+{% load vn_money %}
+
+<div class="ss-alt-grid">
+
+    {% for item in similar_items %}
+
+    <article class="ss-alt-card">
+
+        <a
+            class="ss-alt-image"
+            href="{{ item.product.get_absolute_url }}"
+        >
+            {% if item.product.image_url %}
+                <img
+                    src="{{ item.product.image_url }}"
+                    alt="{{ item.product.name }}"
+                    loading="lazy"
+                >
+            {% else %}
+                <span aria-hidden="true">
+                    {{ item.product.emoji }}
+                </span>
+            {% endif %}
+        </a>
+
+        <div class="ss-alt-info">
+
+            <small>
+                {{ item.product.category.name }}
+            </small>
+
+            <h3>
+                <a href="{{ item.product.get_absolute_url }}">
+                    {{ item.product.name }}
+                </a>
+            </h3>
+
+            <strong class="ss-alt-price">
+                {{ item.variant.price|vnd }}
+            </strong>
+
+            <p class="ss-alt-stock">
+                ✓ Còn {{ item.variant.stock }} sản phẩm
+            </p>
+
+            {% if item.variant.size or item.variant.surface %}
+            <p class="ss-alt-variant">
+                {% if item.variant.size %}
+                    Cỡ {{ item.variant.size }}
+                {% endif %}
+
+                {% if item.variant.surface %}
+                    • Sân {{ item.variant.surface }}
+                {% endif %}
+            </p>
+            {% endif %}
+
+            {% if item.score is not None %}
+            <p class="ss-alt-score">
+                Phù hợp {{ item.score }}/100
+            </p>
+            {% endif %}
+
+            <ul class="ss-alt-reasons">
+                {% for reason in item.reasons|slice:":2" %}
+                <li>{{ reason }}</li>
+                {% endfor %}
+            </ul>
+
+            <a
+                class="ss-alt-link"
+                href="{{ item.product.get_absolute_url }}"
+            >
+                Xem sản phẩm →
+            </a>
+
+        </div>
+
+    </article>
+
+    {% empty %}
+
+    <p class="ss-alt-empty">
+        Hiện chưa có sản phẩm thay thế còn hàng
+        đáp ứng các điều kiện này.
+        Bạn có thể điều chỉnh nhu cầu hoặc
+        lựa chọn kích cỡ khác.
+    </p>
+
+    {% endfor %}
+
+</div>

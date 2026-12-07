@@ -89,6 +89,19 @@ document.addEventListener('DOMContentLoaded', () => {
       ? 'Chọn kích cỡ để mua màu ' + name
       : 'Màu này hiện hết hàng';
 
+    if (available.length > 0) {
+      document.dispatchEvent(
+        new Event('sportshop:variant-available')
+      );
+    } else {
+      document.dispatchEvent(
+        new CustomEvent(
+          'sportshop:variant-unavailable',
+          { detail: {} }
+        )
+      );
+    }
+
     // Tao nut size dua tren SKU trong database
     matches.forEach(variant => {
       const button = document.createElement('button');
@@ -101,7 +114,12 @@ document.addEventListener('DOMContentLoaded', () => {
         variant.surface || ''
       ].filter(Boolean).join(' · ');
 
-      button.disabled = variant.stock < 1;
+      
+      if (variant.stock < 1) {
+        button.classList.add('is-sold-out');
+        button.textContent += ' · Hết hàng';
+      }
+
       button.setAttribute('aria-pressed', 'false');
 
       button.addEventListener('click', () => {
@@ -112,6 +130,41 @@ document.addEventListener('DOMContentLoaded', () => {
 
         button.classList.add('active');
         button.setAttribute('aria-pressed', 'true');
+
+        // Size da het hang: khong cho mua
+        if (variant.stock < 1) {
+          selectedId.value = '';
+          addButton.disabled = true;
+
+          price.textContent = 'Tạm hết hàng';
+
+          skuText.textContent =
+            'SKU: ' + variant.sku + ' · Hết hàng';
+
+          notice.textContent =
+            'Biến thể này đã hết hàng. ' +
+            'Hãy xem sản phẩm thay thế bên dưới.';
+
+          document.dispatchEvent(
+            new CustomEvent(
+              'sportshop:variant-unavailable',
+              {
+                detail: {
+                  size: variant.size || '',
+                  surface: variant.surface || ''
+                }
+              }
+            )
+          );
+
+          return;
+        }
+
+        // Bien the con hang
+        document.dispatchEvent(
+          new Event('sportshop:variant-available')
+        );
+
 
         // Quan trong: SKU gui len gio hang
         selectedId.value = String(variant.id);

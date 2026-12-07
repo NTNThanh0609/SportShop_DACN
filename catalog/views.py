@@ -4,7 +4,8 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.db.models import Prefetch
 from .models import Category, Product, ProductVariant
 from reviews.services import product_reviews_context
-
+from django.views.decorators.http import require_GET
+from .similar import find_alternatives
 
 from django.contrib.staticfiles import finders
 from django.templatetags.static import static
@@ -77,6 +78,22 @@ def product_detail(request, slug):
 
     variants = list(product.variants.all())
     
+    # San pham tuong tu tren trang chi tiet
+    saved_preferences = request.session.get(
+        "sportshop_recommend_needs"
+    )
+
+    similar_items = find_alternatives(
+        product,
+        saved_preferences,
+        limit=4,
+    )
+
+    all_out_of_stock = not any(
+        variant.stock > 0
+        for variant in variants
+    )
+
     # SPORTSHOP SMART FIT - V1
     personal_match = None
     fit_checked = False
@@ -218,6 +235,8 @@ def product_detail(request, slug):
         "main_image": main_image,
         "personal_match": personal_match,
         "fit_checked": fit_checked,
+        "similar_items": similar_items,
+        "all_out_of_stock": all_out_of_stock,
     }
 
     context.update(product_reviews_context(request, product))
@@ -241,3 +260,32 @@ def compare(request):
         return redirect('catalog:products')
     products.sort(key=lambda p: ids.index(p.pk))
     return render(request, 'catalog/compare.html', {'products': products})
+
+@require_GET
+def alternative_suggestions(request, slug):
+    product = get_object_or_404(
+        Product.objects.select_related("category"),
+        slug=slug,
+        is_active=True,
+    )
+
+    size = request.GET.get("size", "").strip()[:12]
+    surface = request.GET.get("surface", "").strip()[:12]
+
+    similar_items = find_alternatives(
+        product,
+        request.session.get(
+            "sportshop_recommend_needs"
+        ),
+        size=size,
+        surface=surface,
+        limit=4,
+    )
+
+    return render(
+        request,
+        "catalog/_alternative_cards.html",
+        {
+            "similar_items": similar_items,
+        },
+    )

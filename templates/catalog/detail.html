@@ -290,12 +290,14 @@
 
             <select name="variant_id" id="variant" required>
                 <option value="">-- Chọn biến thể --</option>
+                data-stock="{{ v.stock }}"
+data-size="{{ v.size }}"
+data-surface="{{ v.surface }}"
 
                 {% for v in product.variants.all %}
                 <option
                     value="{{ v.pk }}"
                     data-price="{{ v.price|floatformat:0 }}"
-                    {% if v.stock < 1 %}disabled{% endif %}
                 >
                     {{ v.sku }}
 
@@ -312,7 +314,13 @@
                     {% endif %}
 
                     — {{ v.price|vnd }}
+                    
+                  {% if v.stock < 1 %}
+                    — HẾT HÀNG
+                {% else %}
                     — Còn {{ v.stock }}
+                {% endif %}
+
                 </option>
                 {% endfor %}
             </select>
@@ -394,6 +402,28 @@
         {% endif %}
 
 
+<!-- GOI Y THAY THE CHO SKU HET HANG -->
+<div
+    id="ss-alt-on-demand"
+    class="ss-alt-on-demand"
+    data-url="{% url 'catalog:alternatives' product.slug %}"
+    hidden
+>
+    <h3>
+        Sản phẩm bạn chọn hiện đã hết hàng
+    </h3>
+
+    <p>
+        Dưới đây là những lựa chọn thay thế
+        đang còn hàng.
+    </p>
+
+    <div
+        id="ss-alt-on-demand-content"
+        aria-live="polite"
+    ></div>
+</div>
+
         <!-- THONG SO SAN PHAM -->
         {% if product.features %}
 
@@ -466,6 +496,46 @@
 
 </div>
 
+<!-- SPORTSHOP - SAN PHAM TUONG TU -->
+<section
+    class="ss-similar"
+    id="similar-products"
+    aria-labelledby="similar-products-title"
+>
+
+    <div class="ss-similar-heading">
+
+        <span class="eyebrow">
+            GỢI Ý DÀNH CHO BẠN
+        </span>
+
+        {% if all_out_of_stock %}
+        <h2 id="similar-products-title">
+            Sản phẩm này tạm hết hàng
+        </h2>
+
+        <p>
+            Hãy tham khảo những sản phẩm
+            thay thế hiện còn hàng.
+        </p>
+
+        {% else %}
+        <h2 id="similar-products-title">
+            Có thể bạn cũng thích
+        </h2>
+
+        <p>
+            Khám phá những sản phẩm
+            tương tự đang được kinh doanh.
+        </p>
+        {% endif %}
+
+    </div>
+
+    {% include "catalog/_alternative_cards.html" %}
+
+</section>
+
 {% include 'reviews/_section.html' %}
 
 {% if use_color_picker %}
@@ -474,7 +544,10 @@
     src="{% static 'js/product-colors.js' %}"
 ></script>
 {% endif %}
-
+<script
+    defer
+    src="{% static 'js/product-alternatives.js' %}"
+></script>
 <script defer src="{% static 'js/reviews.js' %}"></script>
 
 {% endblock %}
