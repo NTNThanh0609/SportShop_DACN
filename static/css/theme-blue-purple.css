@@ -1855,10 +1855,10 @@ th, td {
     .ss-alt-image {
         flex-basis: 95px;
         width: 95px;
-        height: 118px;
-    }
+            height: 118px;
+        }
 
-    .ss-alt-price {
+        .ss-alt-price {
         font-size: 17px;
     }
 }
@@ -2041,5 +2041,23 @@ th, td {
 
     .ss-similar .ss-alt-image {
         height: 180px;
+    }
+}
+
+/* Can giua cac san pham thay the khi het hang */
+
+.ss-alt-on-demand.ss-similar .ss-alt-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(210px, 250px)
+    );
+    justify-content: center;
+    gap: 18px;
+}
+
+@media (max-width: 600px) {
+    .ss-alt-on-demand.ss-similar .ss-alt-grid {
+        grid-template-columns: minmax(0, 1fr);
     }
 }
