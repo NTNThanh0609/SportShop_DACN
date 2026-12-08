@@ -204,8 +204,9 @@
         </div>
 
         <p class="ssod__track-disclaimer">
-            Các bước thể hiện trạng thái hiện tại;
-            chưa lưu thời gian chuyển từng bước.
+           Các bước thể hiện trạng thái hiện tại.
+Thời gian cập nhật chi tiết được ghi trong
+phần lịch sử xử lý đơn hàng bên dưới.
         </p>
     </section>
 
@@ -724,11 +725,14 @@
                         <span>Người nhận</span>
 
                         <strong>
-                            {% if transfer_info.owner %}
-                                {{ transfer_info.owner }}
-                            {% else %}
-                                NGUYEN TUAN NHAT THANH
-                            {% endif %}
+                           
+{% if transfer_info.owner %}
+    {{ transfer_info.owner }}
+{% else %}
+    Chưa cấu hình người nhận thanh toán.
+    Vui lòng xác minh trước khi chuyển tiền.
+{% endif %}
+
                         </strong>
 
                         {% if transfer_info.configured %}
