@@ -95,6 +95,15 @@ if IS_HOSTED:
 
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
+    
+    # Chi ap dung cho Vercel Production
+    SECURE_SSL_REDIRECT = True
+
+    # HSTS thu nghiem 1 gio
+    SECURE_HSTS_SECONDS = 3600
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = False
+    SECURE_HSTS_PRELOAD = False
+
 
 
 # ============================================
