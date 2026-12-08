@@ -20,3 +20,505 @@
 .transfer-box h4 {margin:0 0 12px;color:#3730a3;}
 .transfer-box p {margin:8px 0;font-size:13px;}
 @media(max-width:760px) {.checkout-estimate p {font-size:19px}.payment-choice{padding:13px}.cart-layout .summary {position:static;}}
+
+/* SPORTSHOP_ORDER_QR_LAYOUT_V2 - Full width QR payment after order summary */
+.order-detail-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
+    align-items: start;
+}
+.order-detail-layout > .order-payment-section {
+    grid-column: 1 / -1;
+    min-width: 0;
+}
+.order-payment-section .qr-payment-box {
+    margin: 0;
+    padding: 22px;
+    max-width: none;
+}
+.order-payment-section .qr-payment-box > h4 {
+    font-size: 19px;
+}
+.order-payment-columns {
+    display: grid;
+    grid-template-columns: minmax(230px, 350px) minmax(0, 1fr);
+    gap: 26px;
+    align-items: start;
+    margin-top: 18px;
+}
+.order-payment-qr,
+.order-payment-details {
+    min-width: 0;
+}
+.order-payment-section .qr-payment-media {
+    width: 100%;
+    max-width: 350px;
+    margin: 0 auto;
+}
+.order-payment-section .order-payment-details {
+    min-width: 0;
+}
+.order-payment-section .qr-payment-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.order-payment-section .qr-payment-facts strong {
+    overflow-wrap: anywhere;
+}
+@media (max-width: 860px) {
+    .order-detail-layout { grid-template-columns: 1fr; }
+    .order-detail-layout > .order-payment-section { grid-column: 1; }
+    .order-payment-columns { grid-template-columns: 1fr; }
+    .order-payment-section .qr-payment-facts { grid-template-columns: 1fr; }
+    .order-payment-section .qr-payment-box { padding: 14px; }
+}
+/* SPORTSHOP - FIX FULL WIDTH PAYMENT LAYOUT */
+
+@media (min-width: 861px) {
+
+    .cart-layout.order-detail-layout {
+        display: grid !important;
+        grid-template-columns:
+            minmax(0, 1fr) minmax(300px, 360px) !important;
+        gap: 22px;
+        align-items: start;
+    }
+
+    .cart-layout.order-detail-layout > .order-payment-section {
+        grid-column: 1 / -1 !important;
+        grid-row: 2;
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+    }
+
+    .order-payment-section .order-payment-columns {
+        display: grid !important;
+        grid-template-columns:
+            minmax(260px, 350px) minmax(0, 1fr) !important;
+        gap: 30px;
+        align-items: start;
+    }
+}
+
+.order-payment-section {
+    width: 100%;
+}
+
+.order-payment-section .qr-payment-box {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 24px;
+}
+
+.order-payment-section .qr-payment-media {
+    width: 100%;
+    max-width: 350px;
+    margin: 0 auto;
+}
+
+.order-payment-section .order-payment-details {
+    min-width: 0;
+}
+
+@media (max-width: 860px) {
+
+    .cart-layout.order-detail-layout {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .cart-layout.order-detail-layout > .order-payment-section {
+        grid-column: 1 !important;
+        width: 100%;
+    }
+
+    .order-payment-section .order-payment-columns {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+    }
+}
+/* ==========================================
+   SPORTSHOP - FIX QR LAYOUT OVERLAP
+   ========================================== */
+
+/* Chi tiet don hang: khong ghim cot thong tin */
+
+.cart-layout.order-detail-layout > aside.summary {
+    position: static !important;
+    top: auto !important;
+    z-index: auto !important;
+    align-self: start;
+}
+
+/* QR chiem tron chieu ngang hang thu hai */
+
+@media (min-width: 861px) {
+
+    .cart-layout.order-detail-layout {
+        display: grid !important;
+        grid-template-columns:
+            minmax(0, 1fr) minmax(300px, 360px) !important;
+        gap: 22px;
+        align-items: start;
+    }
+
+    .cart-layout.order-detail-layout > .order-payment-section {
+        grid-column: 1 / -1 !important;
+        grid-row: 2 !important;
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+/* Tren dien thoai: xep thanh mot cot */
+
+@media (max-width: 860px) {
+
+    .cart-layout.order-detail-layout {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .cart-layout.order-detail-layout > .order-payment-section {
+        grid-column: 1 !important;
+        grid-row: auto !important;
+    }
+
+    .order-payment-section .order-payment-columns {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+}
+/* ==========================================
+   SPORTSHOP - ORDER DETAIL BEAUTY LAYOUT
+   ========================================== */
+
+.order-detail-page {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 24px 16px 48px;
+}
+
+.cart-layout.order-detail-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(320px, 380px);
+    gap: 24px;
+    align-items: start;
+}
+
+/* Card chung */
+.order-card,
+.order-payment-section,
+.cart-layout.order-detail-layout > .cart-items,
+.cart-layout.order-detail-layout > aside.summary {
+    background: #ffffff;
+    border: 1px solid #e8e8f2;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(39, 21, 89, 0.06);
+}
+
+/* Khối sản phẩm */
+.cart-layout.order-detail-layout > .cart-items {
+    padding: 18px 18px 12px;
+}
+
+/* Khối thông tin bên phải */
+.cart-layout.order-detail-layout > aside.summary {
+    padding: 18px;
+    position: static !important;
+    top: auto !important;
+}
+
+/* Khối QR full width */
+.cart-layout.order-detail-layout > .order-payment-section {
+    grid-column: 1 / -1;
+    padding: 22px;
+    margin-top: 4px;
+}
+
+/* Header khối QR */
+.order-payment-section h3,
+.order-payment-section h4 {
+    margin: 0 0 8px;
+    font-size: 24px;
+    font-weight: 800;
+    color: #342a7a;
+}
+
+.order-payment-section .payment-note-top,
+.order-payment-section p:first-of-type {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+/* 2 cột trong phần thanh toán */
+.order-payment-columns {
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+}
+
+/* Cột QR */
+.qr-payment-box,
+.qr-payment-media {
+    background: #faf9ff;
+    border: 1px solid #ece6ff;
+    border-radius: 18px;
+    padding: 18px;
+}
+
+.qr-payment-media img {
+    width: 100%;
+    max-width: 260px;
+    display: block;
+    margin: 0 auto;
+    border-radius: 14px;
+}
+
+/* Cột thông tin thanh toán */
+.order-payment-details {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.order-payment-details .payee-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1f1f39;
+}
+
+.payment-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.payment-info-item {
+    background: #fbfbff;
+    border: 1px solid #ececf6;
+    border-radius: 16px;
+    padding: 16px;
+}
+
+.payment-info-label {
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 8px;
+}
+
+.payment-info-value {
+    font-size: 16px;
+    font-weight: 700;
+    color: #25204f;
+}
+
+.payment-info-value.amount {
+    font-size: 32px;
+    line-height: 1.2;
+    color: #6d28d9;
+}
+
+.payment-transfer-code {
+    display: inline-block;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: #f3edff;
+    color: #5b21b6;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+/* Hướng dẫn */
+.payment-guide-box {
+    background: #fffaf0;
+    border: 1px solid #f3d9a5;
+    border-radius: 16px;
+    padding: 16px 18px;
+    color: #5b4a1f;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+/* Tiêu đề trang */
+.order-detail-page h1,
+.order-detail-page .page-title {
+    font-size: 48px;
+    line-height: 1.1;
+    font-weight: 900;
+    color: #10243f;
+    margin-bottom: 10px;
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+    .cart-layout.order-detail-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .cart-layout.order-detail-layout > .order-payment-section {
+        grid-column: 1;
+    }
+
+    .order-payment-columns {
+        grid-template-columns: 1fr;
+    }
+
+    .payment-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .order-detail-page h1,
+    .order-detail-page .page-title {
+        font-size: 36px;
+    }
+}
+
+@media (max-width: 640px) {
+    .order-detail-page {
+        padding: 18px 12px 36px;
+    }
+
+    .payment-info-value.amount {
+        font-size: 26px;
+    }
+}
+/* SPORTSHOP - ORDER DETAIL STRUCTURE FIX */
+
+.order-detail-page {
+    width: 100%;
+    max-width: none;
+    padding: 0 0 40px;
+}
+
+.order-detail-page .order-detail-layout > section.panel:first-child {
+    min-width: 0;
+    padding: 24px;
+    border-radius: 18px;
+}
+
+.order-detail-page .order-detail-layout > aside.summary {
+    position: static !important;
+    top: auto !important;
+    padding: 24px;
+    border-radius: 18px;
+}
+
+.order-detail-page .order-detail-layout > .order-payment-section {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+    margin-top: 0;
+}
+
+.order-detail-page .order-payment-columns {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+}
+
+@media (max-width: 860px) {
+    .order-detail-page .order-detail-layout {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .order-detail-page .order-detail-layout > .order-payment-section {
+        grid-column: 1;
+    }
+
+    .order-detail-page .order-payment-columns {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* SPORTSHOP CHECKOUT - QR PAYMENT PREVIEW */
+
+.payment-choice > span {
+    display: block;
+    flex: 1;
+    min-width: 0;
+}
+
+.payment-choice > span > strong {
+    display: block;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.payment-choice > span > small {
+    display: block;
+    margin-top: 5px;
+    line-height: 1.6;
+}
+
+/* Mac dinh an QR chua duoc chon */
+.payment-choice .payment-qr-preview {
+    display: none;
+    margin-top: 16px;
+    padding: 18px;
+    background: #ffffff;
+    border: 1px solid #ddd6fe;
+    border-radius: 14px;
+    text-align: center;
+    justify-items: center;
+    gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Chi hien QR cua phuong thuc dang chon */
+.payment-choice:has(input[type="radio"]:checked)
+.payment-qr-preview {
+    display: grid;
+}
+
+.payment-choice .payment-qr-preview > strong {
+    font-size: 15px;
+    font-weight: 800;
+    color: #43328f;
+}
+
+.payment-choice .payment-qr-preview img {
+    display: block;
+    width: 220px;
+    height: 220px;
+    max-width: 100%;
+    object-fit: contain;
+    padding: 10px;
+    border: 1px solid #eeeaf8;
+    border-radius: 12px;
+    background: white;
+}
+
+.payment-choice .payment-qr-preview small {
+    display: block;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #535d73;
+}
+
+.payment-choice .payment-qr-preview-warning {
+    padding: 12px;
+    background: #fff8e8;
+    border: 1px solid #f5dfab;
+    border-radius: 10px;
+    color: #8a5d1f !important;
+    text-align: left;
+}
+
+@media (max-width: 600px) {
+    .payment-choice {
+        padding: 12px;
+    }
+
+    .payment-choice .payment-qr-preview {
+        padding: 12px;
+    }
+
+    .payment-choice .payment-qr-preview img {
+        width: 190px;
+        height: 190px;
+    }
+}
