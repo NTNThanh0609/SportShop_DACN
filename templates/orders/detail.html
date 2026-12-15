@@ -643,18 +643,36 @@ phần lịch sử xử lý đơn hàng bên dưới.
 
                         {% if order.payment_method == 'bank' %}
 
-                            <a
-                                href="{% static 'images/payments/bank-qr.png' %}"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label="Mở ảnh QR ngân hàng kích thước lớn"
-                            >
-                                <img
-                                    src="{% static 'images/payments/bank-qr.png' %}"
-                                    alt="Mã QR nhận chuyển khoản ngân hàng của SportShop"
-                                    loading="lazy"
-                                >
-                            </a>
+                            {% if order.payment_method == 'bank' %}
+
+    {% if transfer_info.qr_url %}
+
+        <a
+            href="{{ transfer_info.qr_url }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Mở mã VietQR của đơn hàng"
+        >
+            <img
+                src="{{ transfer_info.qr_url }}"
+                alt="VietQR thanh toán đơn hàng SportShop"
+                loading="lazy"
+            >
+        </a>
+
+    {% else %}
+
+        <div class="ssod__notice ssod__notice--warning">
+            <strong>Chưa thể tạo VietQR</strong>
+            <p>
+                Thông tin tài khoản ngân hàng chưa được
+                cấu hình đầy đủ. Vui lòng liên hệ cửa hàng.
+            </p>
+        </div>
+
+    {% endif %}
+
+{% elif order.payment_method == 'momo' %}
 
                         {% elif order.payment_method == 'momo' %}
 
@@ -725,7 +743,7 @@ phần lịch sử xử lý đơn hàng bên dưới.
                         <span>Người nhận</span>
 
                         <strong>
-                           
+
 {% if transfer_info.owner %}
     {{ transfer_info.owner }}
 {% else %}
@@ -779,51 +797,77 @@ phần lịch sử xử lý đơn hàng bên dưới.
                         </ol>
                     </div>
 
-                    <!-- THONG BAO KHACH DA THANH TOAN -->
-                    {% if order.payment_reported_at %}
+<!-- THONG BAO THANH TOAN THEO PHUONG THUC -->
 
-                        <div
-                            class="ssod__payment-reported"
-                            role="status"
-                        >
-                            <strong>
-                                ✓ Đã gửi thông báo thanh toán
-                            </strong>
+{% if order.payment_method == 'bank' %}
 
-                            <p>
-                                Gửi lúc
-                                {{ order.payment_reported_at|date:'d/m/Y H:i' }}.
-                                Cửa hàng sẽ đối soát tiền thực nhận.
-                                Đơn hàng chưa được xác nhận đã thanh toán.
-                            </p>
-                        </div>
+    <!-- Ngan hang: cho doi soat tu dong -->
+    <div class="ssod__notice" role="status">
+        <strong>Đang chờ xác nhận chuyển khoản</strong>
 
-                    {% else %}
+        <p>
+            Sau khi chuyển khoản thành công, bạn không cần
+            bấm nút xác nhận thủ công.
 
-                        <form
-                            class="ssod__payment-report-form"
-                            method="post"
-                            action="{% url 'orders:report_payment' order.pk %}"
-                            onsubmit="return confirm('Bạn đã hoàn tất chuyển khoản trong ứng dụng ngân hàng hoặc MoMo? SportShop sẽ ghi nhận thông báo và chờ cửa hàng kiểm tra tiền thực nhận.')"
-                        >
-                            {% csrf_token %}
+            Khi SportShop nhận và xác thực được thông báo
+            giao dịch từ ngân hàng qua SePay, đơn hàng
+            sẽ được cập nhật sang trạng thái
+            <strong>Đã thanh toán</strong>.
+        </p>
 
-                            <button
-                                class="ssod__payment-report-btn"
-                                type="submit"
-                            >
-                                ✓ Tôi đã thanh toán
-                            </button>
+        <p>
+            Lưu ý: Tính năng này chỉ hoạt động khi
+            kết nối SePay đã được cấu hình và kích hoạt.
+        </p>
+    </div>
 
-                            <p>
-                                Chỉ bấm sau khi giao dịch đã hoàn tất
-                                trong ứng dụng ngân hàng hoặc MoMo.
-                                Nút này không tự chuyển trạng thái
-                                đơn thành Đã thanh toán.
-                            </p>
-                        </form>
+{% elif order.payment_method == 'momo' %}
 
-                    {% endif %}
+    <!-- MoMo: giu thong bao thanh toan thu cong -->
+    {% if order.payment_reported_at %}
+
+        <div
+            class="ssod__payment-reported"
+            role="status"
+        >
+            <strong>✓ Đã gửi thông báo thanh toán</strong>
+
+            <p>
+                Gửi lúc
+                {{ order.payment_reported_at|date:'d/m/Y H:i' }}.
+                Cửa hàng sẽ đối soát tiền thực nhận.
+                Đơn hàng chưa được xác nhận đã thanh toán.
+            </p>
+        </div>
+
+    {% else %}
+
+        <form
+            class="ssod__payment-report-form"
+            method="post"
+            action="{% url 'orders:report_payment' order.pk %}"
+            onsubmit="return confirm('Bạn đã hoàn tất chuyển tiền qua MoMo? Cửa hàng sẽ kiểm tra tiền thực nhận trước khi xác nhận.')"
+        >
+            {% csrf_token %}
+
+            <button
+                class="ssod__payment-report-btn"
+                type="submit"
+            >
+                ✓ Tôi đã thanh toán
+            </button>
+
+            <p>
+                Chỉ bấm sau khi chuyển tiền MoMo thành công.
+                Nút này không tự chuyển trạng thái đơn hàng
+                sang Đã thanh toán.
+            </p>
+        </form>
+
+    {% endif %}
+
+{% endif %}
+
 
                     <p
                         class="ssod__copy-feedback"
@@ -832,19 +876,49 @@ phần lịch sử xử lý đơn hàng bên dưới.
                     ></p>
                 </div>
             </div>
+<!-- LUU Y THANH TOAN -->
+{% if order.payment_method == 'bank' %}
 
-            <!-- LUU Y THANH TOAN -->
-            <div class="ssod__notice ssod__notice--warning">
-                <strong>Lưu ý:</strong>
+    {% if transfer_info.qr_url %}
+        <div class="ssod__notice ssod__notice--warning">
+            <strong>Lưu ý khi chuyển khoản:</strong>
+            Mã VietQR được tạo theo số tiền và mã đơn hàng.
 
-                Đây là mã QR tĩnh, không tự điền số tiền/mã đơn
-                và không xác nhận giao dịch tự động.
+            Vui lòng kiểm tra chính xác tên người nhận,
+            số tài khoản, số tiền và nội dung chuyển khoản
+            trong ứng dụng ngân hàng trước khi xác nhận.
 
-                Đơn hàng chỉ chuyển sang
-                <strong>Đã thanh toán</strong>
-                sau khi quản trị viên kiểm tra tiền thực nhận.
-            </div>
+            Hệ thống hiện chưa kích hoạt xác nhận thanh toán
+            tự động. Đơn hàng chỉ được đánh dấu
+            <strong>Đã thanh toán</strong>
+            sau khi giao dịch được đối soát.
+        </div>
+    {% else %}
+        <div class="ssod__notice ssod__notice--warning">
+            <strong>Chưa thể thanh toán:</strong>
+            Thông tin ngân hàng chưa được cấu hình đầy đủ
+            để tạo VietQR hợp lệ.
 
+            Vui lòng không chuyển tiền cho đơn hàng này
+            cho đến khi cửa hàng cập nhật thông tin.
+        </div>
+    {% endif %}
+
+{% elif order.payment_method == 'momo' %}
+
+    <div class="ssod__notice ssod__notice--warning">
+        <strong>Lưu ý thanh toán MoMo:</strong>
+        Đây là mã QR tĩnh, chưa tự điền số tiền
+        hoặc nội dung theo mã đơn hàng.
+
+        Hãy kiểm tra thông tin người nhận trước khi chuyển tiền.
+        Giao dịch MoMo hiện được đối soát thủ công,
+        chưa xác nhận tự động.
+    </div>
+
+{% endif %}
+
+        {% endif %}
         {% endif %}
     </section>
 </div>
@@ -977,5 +1051,87 @@ phần lịch sử xử lý đơn hàng bên dưới.
 
 })();
 </script>
+
+
+<!-- SPORTSHOP - AUTO PAYMENT STATUS -->
+{% if order.payment_method == 'bank' and order.payment_status == 'pending' and order.status != 'cancelled' %}
+
+<script>
+(function () {
+    "use strict";
+
+    const statusUrl = "{% url 'orders:payment_status' order.pk %}";
+
+    let checking = false;
+
+    async function checkPaymentStatus() {
+        if (document.hidden || checking) {
+            return;
+        }
+
+        checking = true;
+
+        try {
+            const response = await fetch(statusUrl, {
+                method: "GET",
+                credentials: "same-origin",
+                cache: "no-store",
+                headers: {
+                    "Accept": "application/json"
+                }
+            });
+
+            if (!response.ok) {
+                return;
+            }
+
+            const data = await response.json();
+
+            if (
+                data.paid === true ||
+                data.order_status === "cancelled"
+            ) {
+                window.location.reload();
+            }
+
+        } catch (error) {
+            console.warn(
+                "Khong the kiem tra trang thai thanh toan",
+                error
+            );
+        } finally {
+            checking = false;
+        }
+    }
+
+    // Kiem tra moi 5 giay khi trang dang hien thi
+    const timer = window.setInterval(
+        checkPaymentStatus,
+        5000
+    );
+
+    // Kiem tra ngay khi nguoi dung quay lai tab
+    document.addEventListener(
+        "visibilitychange",
+        function () {
+            if (!document.hidden) {
+                checkPaymentStatus();
+            }
+        }
+    );
+
+    // Don timer khi roi trang
+    window.addEventListener(
+        "pagehide",
+        function () {
+            window.clearInterval(timer);
+        },
+        { once: true }
+    );
+
+})();
+</script>
+
+{% endif %}
 
 {% endblock %}

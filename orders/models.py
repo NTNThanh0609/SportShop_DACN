@@ -41,13 +41,26 @@ class Order(models.Model):
         "Giao d\u1ef1 ki\u1ebfn \u0111\u1ebfn ng\u00e0y", null=True, blank=True
     )
     payment_confirmed_at = models.DateTimeField(
-        "X\u00e1c nh\u1eadn thanh to\u00e1n l\u00fac", null=True, blank=True
+        "Xác nhận thanh toán lúc", null=True, blank=True
     )
 
-    # SS_PAYMENT_REPORT_V1 - A customer report is NOT proof of payment.
-    payment_reported_at = models.DateTimeField(
-        "Khách báo đã chuyển tiền lúc", null=True, blank=True,
+    # Ma giao dich ngan hang do SePay cung cap.
+    # UNIQUE ngan mot giao dich duoc gan cho nhieu don hang.
+    bank_transaction_id = models.CharField(
+        "Mã giao dịch ngân hàng",
+        max_length=80,
+        unique=True,
+        null=True,
+        blank=True,
     )
+
+    # Khach tu bao da chuyen tien - khong phai bang chung thanh toan.
+    payment_reported_at = models.DateTimeField(
+        "Khách báo đã chuyển tiền lúc",
+        null=True,
+        blank=True,
+    )
+
 
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name='orders')
     request_key = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
