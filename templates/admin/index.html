@@ -132,7 +132,7 @@
 {% if stats.can_stock %}
 <a
     class="ss-stat-card"
-    href="{% url 'admin:catalog_productvariant_changelist' %}?stock__lte=5"
+    href="{% url 'admin:catalog_productvariant_changelist' %}?stock_level=low"
 >
 
     <span class="ss-stat-icon ss-stat-amber">
@@ -197,6 +197,91 @@
         {% endfor %}
 
     </div>
+
+</section>
+
+{% endif %}
+
+<!-- THONG KE DOANH THU THEO THANG -->
+{% if stats.can_orders %}
+
+<section class="ss-monthly-revenue">
+
+    <div class="ss-section-heading">
+        <h2>Doanh thu theo tháng</h2>
+
+        <p>
+            Thống kê 12 tháng gần nhất dựa trên
+            những đơn đã hoàn tất và xác nhận thanh toán.
+        </p>
+    </div>
+
+    <!-- BA THE THONG KE -->
+    <div class="ss-monthly-kpis">
+
+        <div class="ss-monthly-kpi">
+            <span>Tháng hiện tại</span>
+
+            <strong>
+                {{ stats.revenue_this_month|sportshop_vnd }}
+            </strong>
+        </div>
+
+        <div class="ss-monthly-kpi">
+            <span>Tháng trước</span>
+
+            <strong>
+                {{ stats.revenue_last_month|sportshop_vnd }}
+            </strong>
+        </div>
+
+        <div class="ss-monthly-kpi">
+            <span>Tổng 12 tháng</span>
+
+            <strong>
+                {{ stats.revenue_12_months|sportshop_vnd }}
+            </strong>
+        </div>
+
+    </div>
+
+    <!-- BIEU DO THEO THANG -->
+    <div class="ss-monthly-chart">
+
+        {% for item in stats.monthly_revenue %}
+
+        <div class="ss-monthly-row">
+
+            <span class="ss-month-label">
+                {{ item.label }}
+            </span>
+
+            <div class="ss-month-track">
+                <div
+                    class="ss-month-fill"
+                    style="width: {{ item.percent }}%"
+                ></div>
+            </div>
+
+            <strong class="ss-month-amount">
+                {{ item.amount|sportshop_vnd }}
+            </strong>
+
+            <span class="ss-month-orders">
+                {{ item.orders }} đơn
+            </span>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <p class="ss-monthly-note">
+        Chỉ số tính theo tháng xác nhận thanh toán
+        của các đơn hiện đã hoàn tất và đã thanh toán.
+        Không bao gồm đơn hủy hoặc đơn chưa thanh toán.
+    </p>
 
 </section>
 
