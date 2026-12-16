@@ -202,51 +202,141 @@
 
 {% endif %}
 
-<!-- THONG KE DOANH THU THEO THANG -->
+
+<!-- SPORTSHOP V4 - DOANH THU THEO NAM -->
 {% if stats.can_orders %}
 
 <section class="ss-monthly-revenue">
 
-    <div class="ss-section-heading">
-        <h2>Doanh thu theo tháng</h2>
+    <!-- TIEU DE VA CHON NAM -->
+    <div class="ss-revenue-header">
 
-        <p>
-            Thống kê 12 tháng gần nhất dựa trên
-            những đơn đã hoàn tất và xác nhận thanh toán.
-        </p>
+        <div class="ss-section-heading">
+            <h2>Thống kê doanh thu SportShop</h2>
+
+            <p>
+                Theo dõi doanh thu, tăng trưởng và
+                số lượng đơn hoàn tất theo từng năm.
+            </p>
+        </div>
+
+        <form
+            method="get"
+            action="{% url 'admin:index' %}"
+            class="ss-revenue-year-form"
+        >
+
+            <label for="ss-revenue-year">
+                Năm thống kê
+            </label>
+
+            <select
+                name="year"
+                id="ss-revenue-year"
+                onchange="this.form.submit()"
+            >
+                {% for year in stats.year_options %}
+
+                <option
+                    value="{{ year }}"
+                    {% if year == stats.selected_year %}selected{% endif %}
+                >
+                    {{ year }}
+                </option>
+
+                {% endfor %}
+            </select>
+
+            <noscript>
+                <button type="submit">
+                    Xem thống kê
+                </button>
+            </noscript>
+
+        </form>
+
     </div>
 
-    <!-- BA THE THONG KE -->
+    <!-- CAC THE THONG KE -->
     <div class="ss-monthly-kpis">
 
         <div class="ss-monthly-kpi">
-            <span>Tháng hiện tại</span>
+            <span>
+                {{ stats.compare_current_label }}
+            </span>
 
             <strong>
-                {{ stats.revenue_this_month|sportshop_vnd }}
+                {{ stats.compare_current_amount|sportshop_vnd }}
             </strong>
         </div>
 
         <div class="ss-monthly-kpi">
-            <span>Tháng trước</span>
+            <span>
+                {{ stats.compare_previous_label }}
+            </span>
 
             <strong>
-                {{ stats.revenue_last_month|sportshop_vnd }}
+                {{ stats.compare_previous_amount|sportshop_vnd }}
             </strong>
         </div>
 
         <div class="ss-monthly-kpi">
-            <span>Tổng 12 tháng</span>
+            <span>
+                Tổng giá trị năm {{ stats.selected_year }}
+            </span>
 
             <strong>
-                {{ stats.revenue_12_months|sportshop_vnd }}
+                {{ stats.revenue_year_total|sportshop_vnd }}
             </strong>
+        </div>
+
+        <div class="ss-monthly-kpi">
+            <span>
+                Đơn hoàn tất trong năm
+            </span>
+
+            <strong>
+                {{ stats.revenue_year_orders }} đơn
+            </strong>
+        </div>
+
+        <div class="ss-monthly-kpi ss-growth-card">
+            <span>
+                Tăng trưởng so với tháng trước
+            </span>
+
+            <strong class="ss-growth-{{ stats.revenue_growth_class }}">
+                {{ stats.revenue_growth_text }}
+            </strong>
+
+            <small>
+                {{ stats.compare_current_label }}
+                so với {{ stats.compare_previous_label }}
+            </small>
         </div>
 
     </div>
 
-    <!-- BIEU DO THEO THANG -->
+    <!-- BIEU DO DOANH THU -->
+    <div class="ss-section-heading">
+        <h2>
+            Biểu đồ doanh thu năm {{ stats.selected_year }}
+        </h2>
+
+        <p>
+            Giá trị ghi nhận theo tháng xác nhận
+            thanh toán, kèm số đơn hoàn tất.
+        </p>
+    </div>
+
     <div class="ss-monthly-chart">
+
+        <div class="ss-monthly-table-head">
+            <span>Tháng</span>
+            <span>Biểu đồ doanh thu</span>
+            <span>Giá trị</span>
+            <span>Đơn hoàn tất</span>
+        </div>
 
         {% for item in stats.monthly_revenue %}
 
@@ -268,7 +358,7 @@
             </strong>
 
             <span class="ss-month-orders">
-                {{ item.orders }} đơn
+                {{ item.completed_orders }} đơn
             </span>
 
         </div>
@@ -277,15 +367,32 @@
 
     </div>
 
+    <div class="ss-revenue-footer">
+        <span>
+            Tổng năm {{ stats.selected_year }}
+        </span>
+
+        <strong>
+            {{ stats.revenue_year_total|sportshop_vnd }}
+        </strong>
+
+        <strong>
+            {{ stats.revenue_year_orders }} đơn hoàn tất
+        </strong>
+    </div>
+
     <p class="ss-monthly-note">
-        Chỉ số tính theo tháng xác nhận thanh toán
-        của các đơn hiện đã hoàn tất và đã thanh toán.
-        Không bao gồm đơn hủy hoặc đơn chưa thanh toán.
+        Doanh thu chỉ gồm các đơn hiện đã hoàn tất,
+        đã thanh toán và có thời điểm xác nhận thanh toán.
+        Số đơn hoàn tất được thống kê theo lịch sử
+        chuyển trạng thái. Các tháng không có dữ liệu
+        được hiển thị bằng 0.
     </p>
 
 </section>
 
 {% endif %}
+
 
   <!-- NOI DUNG CHINH -->
   <div class="ss-content-grid">
