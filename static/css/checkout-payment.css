@@ -433,7 +433,7 @@
     }
 }
 
-/* SPORTSHOP CHECKOUT - QR PAYMENT PREVIEW */
+/* SPORTSHOP - PAYMENT METHOD OPTIONS */
 
 .payment-choice > span {
     display: block;
@@ -453,72 +453,8 @@
     line-height: 1.6;
 }
 
-/* Mac dinh an QR chua duoc chon */
-.payment-choice .payment-qr-preview {
-    display: none;
-    margin-top: 16px;
-    padding: 18px;
-    background: #ffffff;
-    border: 1px solid #ddd6fe;
-    border-radius: 14px;
-    text-align: center;
-    justify-items: center;
-    gap: 10px;
-    width: 100%;
-    box-sizing: border-box;
-}
-
-/* Chi hien QR cua phuong thuc dang chon */
-.payment-choice:has(input[type="radio"]:checked)
-.payment-qr-preview {
-    display: grid;
-}
-
-.payment-choice .payment-qr-preview > strong {
-    font-size: 15px;
-    font-weight: 800;
-    color: #43328f;
-}
-
-.payment-choice .payment-qr-preview img {
-    display: block;
-    width: 220px;
-    height: 220px;
-    max-width: 100%;
-    object-fit: contain;
-    padding: 10px;
-    border: 1px solid #eeeaf8;
-    border-radius: 12px;
-    background: white;
-}
-
-.payment-choice .payment-qr-preview small {
-    display: block;
-    font-size: 12px;
-    line-height: 1.6;
-    color: #535d73;
-}
-
-.payment-choice .payment-qr-preview-warning {
-    padding: 12px;
-    background: #fff8e8;
-    border: 1px solid #f5dfab;
-    border-radius: 10px;
-    color: #8a5d1f !important;
-    text-align: left;
-}
-
 @media (max-width: 600px) {
     .payment-choice {
         padding: 12px;
-    }
-
-    .payment-choice .payment-qr-preview {
-        padding: 12px;
-    }
-
-    .payment-choice .payment-qr-preview img {
-        width: 190px;
-        height: 190px;
     }
 }

@@ -1,5 +1,4 @@
 {% extends 'base.html' %}
-{% load static %}
 {% load vn_money %}
 {% block title %}Xác nhận đặt hàng{% endblock %}
 {% block content %}
@@ -45,33 +44,26 @@
                     {{ option.tag }}
                     <span>
                         <strong>{{ option.choice_label }}</strong>
-                        {% if option.data.value == 'cod' %}
-                        <small>Tr&#7843; ti&#7873;n khi nh&#7853;n h&#224;ng (m&#244; ph&#7887;ng).</small>
-                        {% elif option.data.value == 'bank' %}
-                        <small>Chuy&#7875;n kho&#7843;n tr&#432;&#7899;c, x&#225;c nh&#7853;n th&#7911; c&#244;ng.</small>
-                        
-                        <!-- SPORTSHOP_CHECKOUT_QR_PREVIEW_V1 bank -->
-                        <span class="payment-qr-preview" aria-label="Xem truoc QR ngan hang">
-                            <strong>QR ngân hàng - xem trước</strong>
-                            <img src="{% static 'images/payments/bank-qr.png' %}"
-                                 alt="QR ngân hàng nhận chuyển khoản SportShop"
-                                 loading="lazy">
-                            <small>Số tiền tạm tính: <strong>{{ total|vnd }}</strong></small>
-                            <small class="payment-qr-preview-warning">Chưa chuyển tiền ở bước này. Hãy xác nhận đặt hàng trước để có mã đơn và số tiền chính xác.</small>
-                        </span>
+{% if option.data.value == 'cod' %}
+    <small>
+        Thanh toán bằng tiền mặt khi nhận hàng.
+    </small>
+
+{% elif option.data.value == 'bank' %}
+    <small>
+        Sau khi xác nhận đặt hàng, hệ thống sẽ
+        hiển thị VietQR với số tiền và nội dung
+        chuyển khoản theo mã đơn hàng.
+    </small>
+
 {% elif option.data.value == 'momo' %}
-                        <small>V&#237; MoMo: h&#432;&#7899;ng d&#7851;n chuy&#7875;n ti&#7873;n th&#7911; c&#244;ng; ch&#432;a t&#237;ch h&#7907;p API.</small>
-                        
-                        <!-- SPORTSHOP_CHECKOUT_QR_PREVIEW_V1 momo -->
-                        <span class="payment-qr-preview" aria-label="Xem truoc QR MoMo">
-                            <strong>QR MoMo - xem trước</strong>
-                            <img src="{% static 'images/payments/momo-qr.png' %}"
-                                 alt="QR MoMo nhận chuyển tiền SportShop"
-                                 loading="lazy">
-                            <small>Số tiền tạm tính: <strong>{{ total|vnd }}</strong></small>
-                            <small class="payment-qr-preview-warning">Chưa chuyển tiền ở bước này. Hãy xác nhận đặt hàng trước để có mã đơn và số tiền chính xác.</small>
-                        </span>
+    <small>
+        Thanh toán qua ví MoMo.
+        Xem thông tin thanh toán sau khi đặt hàng.
+        Hiện chưa tích hợp xác nhận tự động MoMo.
+    </small>
 {% endif %}
+
                     </span>
                 </label>
                 {% endfor %}
