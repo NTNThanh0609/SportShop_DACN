@@ -110,6 +110,7 @@ if IS_HOSTED:
 # 4. CAC UNG DUNG DJANGO
 # ============================================
 
+
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
@@ -119,13 +120,14 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
 
     "accounts",
-    "catalog",
+    "catalog.apps.CatalogConfig",
     "cart",
-    "orders",
+    "orders.apps.OrdersConfig",
     "recommender",
     "wishlist.apps.WishlistConfig",
     "reviews.apps.ReviewsConfig",
 ]
+
 
 
 

@@ -1,0 +1,1157 @@
+
+/* ==========================================
+   SPORTSHOP ADMIN - BLUE PURPLE THEME
+   ========================================== */
+
+:root,
+html[data-theme="light"],
+html[data-theme="auto"],
+html[data-theme="dark"] {
+  --ss-blue: #2563eb;
+  --ss-indigo: #6366f1;
+  --ss-purple: #9333ea;
+  --ss-ink: #252052;
+  --ss-muted: #64748b;
+  --ss-line: #e5e3fa;
+
+  --ss-gradient: linear-gradient(
+    120deg,
+    #2563eb 0%,
+    #6366f1 50%,
+    #9333ea 100%
+  );
+
+  --primary: #4338ca;
+  --secondary: #5b21b6;
+  --accent: #6366f1;
+  --primary-fg: #fff;
+
+  --body-fg: #252052;
+  --body-bg: #f7f6ff;
+  --body-quiet-color: #64748b;
+  --body-loud-color: #252052;
+
+  --header-bg: #4338ca;
+  --header-color: #fff;
+
+  --breadcrumbs-bg: #ecebff;
+  --breadcrumbs-fg: #4338ca;
+
+  --link-fg: #5147bb;
+  --link-hover-color: #7425c7;
+
+  --default-button-bg: #4338ca;
+  --button-bg: #6366f1;
+  --button-hover-bg: #4f46e5;
+
+  --hairline-color: #e5e3fa;
+  --border-color: #e5e3fa;
+  --darkened-bg: #f3f1ff;
+  --selected-bg: #efecff;
+  --selected-row: #f0edff;
+  --module-bg: #fff;
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background: #f7f6ff !important;
+}
+
+body {
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+}
+
+/* THANH HEADER */
+
+#header {
+  min-height: 78px;
+  padding: 14px 28px;
+  background: linear-gradient(
+    120deg,
+    #1e3a8a,
+    #4338ca 52%,
+    #6b21a8
+  ) !important;
+
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  flex-wrap: wrap;
+
+  box-shadow: 0 4px 24px rgba(67, 56, 202, .15);
+}
+
+#branding {
+  float: none;
+  flex: 0 0 auto;
+}
+
+#branding h1,
+#branding h1 a,
+#site-name a {
+  color: white !important;
+}
+
+/* LOGO SPORTSHOP */
+
+.ss-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none !important;
+}
+
+.ss-brand-icon {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  border-radius: 14px;
+  background: #fff;
+  color: #4338ca;
+  font-size: 23px;
+  font-weight: 900;
+}
+
+.ss-brand-words {
+  color: white;
+  font-size: 24px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -.8px;
+  white-space: nowrap;
+}
+
+.ss-brand-words > span {
+  color: #e9d5ff;
+}
+
+.ss-brand-words small {
+  display: block;
+  color: #dbeafe;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-top: 5px;
+}
+
+/* TAI KHOAN QUAN TRI */
+
+#user-tools {
+  margin: 0 0 0 auto;
+  padding: 0;
+  text-transform: none;
+  font-size: 12px;
+  color: #e9d5ff;
+}
+
+#user-tools a,
+#user-tools button {
+  color: white !important;
+}
+
+#user-tools button {
+  background: none;
+  border: 0;
+}
+
+/* THANH MENU */
+
+#nav-global {
+  display: flex;
+  align-items: center;
+}
+
+.ss-admin-links {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.ss-admin-links a {
+  color: #e0e7ff !important;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 9px 13px;
+  border-radius: 10px;
+}
+
+.ss-admin-links a:hover {
+  background: rgba(255,255,255,.15);
+  color: white !important;
+}
+
+.ss-admin-links .ss-view-site {
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.22);
+}
+
+/* NOI DUNG DJANGO ADMIN */
+
+div.breadcrumbs {
+  background: #eeedff !important;
+  color: #5b21b6 !important;
+  padding: 14px 28px;
+}
+
+div.breadcrumbs a {
+  color: #4338ca !important;
+}
+
+#content {
+  padding: 28px 30px 48px;
+}
+
+#content h1 {
+  color: var(--ss-ink);
+  font-weight: 760;
+}
+
+#content-main {
+  width: 100%;
+  max-width: none;
+}
+
+#content-related {
+  width: auto;
+  float: none;
+  margin: 0;
+}
+
+/* CARD VA BANG QUAN LY */
+
+#content .module,
+#changelist,
+#changelist-filter,
+#changelist .actions,
+.inline-group,
+.submit-row {
+  border: 1px solid var(--ss-line);
+  border-radius: 15px;
+  box-shadow: 0 8px 24px rgba(99,102,241,.06);
+}
+
+#content .module {
+  overflow: hidden;
+}
+
+#content .module h2,
+#content .module caption,
+.inline-group h2 {
+  background: #efedff;
+  color: #3730a3;
+  padding: 14px 18px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+#content .module table {
+  background: white;
+}
+
+#content .module td,
+#content .module th {
+  border-bottom: 1px solid #f0edfc;
+  padding: 12px 15px;
+}
+
+#changelist .results table thead th {
+  background: #eeedff;
+  color: #312e81;
+}
+
+#changelist .results tr:nth-child(even) {
+  background: #faf9ff;
+}
+
+#changelist .results tr:hover {
+  background: #f0edff;
+}
+
+/* BO LOC */
+
+#changelist-filter {
+  background: #fff !important;
+  overflow: hidden;
+}
+
+#changelist-filter h2 {
+  padding: 13px 16px;
+  background: var(--ss-gradient);
+  color: white;
+}
+
+/* INPUT */
+
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="url"],
+input[type="password"],
+select,
+textarea,
+.vTextField {
+  background: white;
+  border: 1px solid #c7d2fe;
+  border-radius: 9px;
+  padding: 9px 12px;
+  color: #252052;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid #c4b5fd;
+  border-color: #8b5cf6;
+}
+
+/* BUTTON */
+
+.button,
+input[type="submit"],
+.submit-row input,
+a.button,
+.object-tools a {
+  border-radius: 9px;
+  font-weight: 700;
+}
+
+.button,
+input[type="submit"],
+.submit-row input,
+a.button {
+  background: var(--ss-gradient);
+  color: #fff;
+  border: 0;
+}
+
+.submit-row input.default {
+  background: var(--ss-gradient);
+}
+
+.object-tools a {
+  background: var(--ss-gradient);
+}
+
+.object-tools a:hover {
+  background: #5147bb;
+}
+
+/* MENU BEN TRAI */
+
+#nav-sidebar {
+  background: #fff;
+  border-right: 1px solid var(--ss-line);
+}
+
+#nav-sidebar .current-model,
+#nav-sidebar .current-app .section {
+  background: #eeedff;
+}
+
+#nav-sidebar a {
+  color: #3d377e;
+}
+
+#nav-sidebar a:hover {
+  color: #6d28d9;
+}
+
+.toggle-nav-sidebar {
+  background: #fff;
+  border-right: 1px solid var(--ss-line);
+}
+
+/* ==========================================
+   DASHBOARD
+   ========================================== */
+
+.ss-dashboard {
+  width: 100%;
+  max-width: 1480px;
+  margin: 0 auto;
+}
+
+/* BANNER CHAO MUNG */
+
+.ss-welcome {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 31px 34px;
+  border-radius: 22px;
+
+  background: linear-gradient(
+    115deg,
+    #e0efff,
+    #ebe8ff 52%,
+    #f4e8ff
+  );
+
+  border: 1px solid #d8d8fb;
+  box-shadow: 0 10px 26px rgba(99,102,241,.08);
+  margin-bottom: 23px;
+}
+
+.ss-eyebrow {
+  color: #6d28d9;
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 1.8px;
+}
+
+.ss-welcome h1 {
+  font-size: 30px;
+  line-height: 1.25;
+  margin: 10px 0 !important;
+}
+
+.ss-welcome p {
+  margin: 0;
+  color: #665e87;
+  font-size: 14px;
+}
+
+.ss-welcome-action a {
+  display: inline-flex;
+  padding: 13px 19px;
+  background: var(--ss-gradient);
+  color: white !important;
+  border-radius: 11px;
+  text-decoration: none;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+/* CAC THE THONG KE */
+
+.ss-overview {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 25px;
+}
+
+.ss-stat-card {
+  position: relative;
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 22px 23px;
+
+  background: white;
+  border: 1px solid var(--ss-line);
+  border-radius: 18px;
+  text-decoration: none !important;
+  box-shadow: 0 6px 22px rgba(99,102,241,.06);
+
+  transition: transform .2s, box-shadow .2s;
+}
+
+.ss-stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(99,102,241,.12);
+}
+
+.ss-stat-icon {
+  position: absolute;
+  top: 18px;
+  right: 19px;
+  width: 40px;
+  height: 40px;
+
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  font-size: 21px;
+}
+
+.ss-stat-blue {
+  background: #e7efff;
+  color: #2563eb;
+}
+
+.ss-stat-purple {
+  background: #f0e7ff;
+  color: #9333ea;
+}
+
+.ss-stat-amber {
+  background: #fff4dd;
+  color: #b77912;
+}
+
+.ss-stat-green {
+  background: #def8ee;
+  color: #14805a;
+}
+
+.ss-stat-label {
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.ss-stat-number {
+  display: block;
+  font-size: 34px;
+  line-height: 1.3;
+  font-weight: 850;
+  color: #252052;
+  letter-spacing: -1px;
+  margin: 8px 0 12px;
+}
+
+.ss-stat-hint {
+  color: #5b4ac4;
+  font-size: 11px;
+  font-weight: 700;
+  margin-top: auto;
+}
+
+/* BO CUC 2 COT */
+
+.ss-content-grid {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.65fr)
+    minmax(290px, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.ss-section {
+  background: white;
+  border: 1px solid var(--ss-line);
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 8px 24px rgba(99,102,241,.06);
+}
+
+.ss-section-heading {
+  margin-bottom: 20px;
+}
+
+.ss-section-heading h2 {
+  font-size: 20px;
+  color: #252052;
+  margin: 0 0 6px;
+  font-weight: 800;
+}
+
+.ss-section-heading p {
+  color: #64748b;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* MODULE QUAN LY */
+
+.ss-app-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.ss-app-card {
+  border: 1px solid #eae6fb;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fcfbff;
+}
+
+.ss-app-heading {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  padding: 14px 15px;
+  background: #f0edff;
+}
+
+.ss-app-symbol {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: white;
+  color: #5b21b6;
+  font-size: 18px;
+}
+
+.ss-app-heading h3 {
+  font-size: 14px;
+  font-weight: 800;
+  margin: 0;
+  color: #373072;
+}
+
+.ss-app-items {
+  padding: 3px 12px 8px;
+}
+
+.ss-app-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  border-bottom: 1px solid #f0edfb;
+  font-size: 12px;
+}
+
+.ss-app-row:last-child {
+  border-bottom: 0;
+}
+
+.ss-app-row > a:first-child {
+  min-width: 0;
+  flex: 1;
+  padding: 12px 2px;
+  color: #4338ca;
+  text-decoration: none;
+  font-weight: 650;
+}
+
+.ss-app-row > a:first-child span {
+  float: right;
+}
+
+.ss-app-row .ss-add-link {
+  flex-shrink: 0;
+  color: #6d28d9;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* DON HANG GAN DAY */
+
+.ss-recent-order {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none !important;
+  border-bottom: 1px solid #f0edfb;
+  padding: 13px 0;
+}
+
+.ss-recent-order:hover {
+  background: #faf9ff;
+}
+
+.ss-order-circle {
+  flex-shrink: 0;
+  background: #eeeaff;
+  color: #5b21b6;
+  padding: 8px 9px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.ss-order-details {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ss-order-details strong {
+  font-size: 12px;
+  color: #252052;
+}
+
+.ss-order-details small {
+  font-size: 11px;
+  color: #64748b;
+}
+
+.ss-order-badge {
+  background: #eff0ff;
+  color: #5147bb;
+  padding: 6px 8px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.ss-order-badge.is-done {
+  background: #ddf6e9;
+  color: #158057;
+}
+
+.ss-order-badge.is-cancel {
+  background: #fee8e8;
+  color: #ad3838;
+}
+
+.ss-order-badge.is-pending {
+  background: #fff2d9;
+  color: #a66b12;
+}
+
+.ss-all-link {
+  display: inline-block;
+  margin-top: 19px;
+  color: #5b21b6;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* GHI CHU */
+
+.ss-tips {
+  margin-top: 24px;
+  border-radius: 13px;
+  padding: 17px 18px;
+  background: linear-gradient(
+    110deg,
+    #eef5ff,
+    #f5ecff
+  );
+}
+
+.ss-tips strong {
+  color: #373072;
+  font-size: 13px;
+}
+
+.ss-tips p {
+  color: #6d6490;
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.ss-empty {
+  padding: 15px 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1250px) {
+  .ss-overview {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .ss-content-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  #header {
+    padding: 15px 18px;
+    gap: 12px;
+  }
+
+  #nav-global {
+    order: 3;
+    width: 100%;
+  }
+
+  #content {
+    padding: 18px;
+  }
+
+  .ss-app-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 670px) {
+  #header {
+    align-items: flex-start;
+  }
+
+  #user-tools {
+    width: 100%;
+    margin: 0;
+  }
+
+  .ss-admin-links a {
+    font-size: 11px;
+    padding: 7px 8px;
+  }
+
+  .ss-welcome {
+    padding: 24px 20px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ss-overview {
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+
+  .ss-stat-card {
+    min-height: 130px;
+    padding: 15px;
+  }
+
+  .ss-stat-number {
+    font-size: 27px;
+  }
+
+  .ss-content-grid,
+  .ss-app-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ss-section {
+    padding: 16px;
+  }
+
+  #content {
+    padding: 13px;
+  }
+}
+
+@media (max-width: 420px) {
+  .ss-overview {
+    grid-template-columns: 1fr;
+  }
+
+  .ss-welcome h1 {
+    font-size: 22px;
+  }
+}
+
+/* SPORTSHOP - HOAN THIEN SIDEBAR */
+
+#nav-sidebar {
+    background: #ffffff !important;
+    border-right: 1px solid #e5e3fa;
+}
+
+/* Tieu de tung nhom */
+#nav-sidebar .module caption {
+    background: linear-gradient(
+        120deg,
+        #2563eb,
+        #6366f1,
+        #9333ea
+    ) !important;
+
+    padding: 12px 14px;
+    border-radius: 8px 8px 0 0;
+}
+
+/* Chu tren nen tim */
+#nav-sidebar .module caption a,
+#nav-sidebar .module caption a.section {
+    color: #ffffff !important;
+    background: transparent !important;
+    font-weight: 800;
+    font-size: 12px;
+}
+
+/* Ten chuc nang */
+#nav-sidebar .module th a {
+    color: #373072 !important;
+    font-weight: 650;
+}
+
+/* Hieu ung khi di chuot */
+#nav-sidebar .module tr:hover {
+    background: #f0edff;
+}
+
+#nav-sidebar .module tr:hover th a {
+    color: #6d28d9 !important;
+}
+
+/* Khung tim kiem menu */
+#nav-filter {
+    border: 1px solid #c7d2fe !important;
+    border-radius: 9px !important;
+    padding: 10px !important;
+    margin-bottom: 12px;
+}
+
+/* =====================================
+   SPORTSHOP ADMIN V2
+   ===================================== */
+
+/* GRID THONG KE 6 THE */
+
+.ss-overview {
+    display: grid;
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.ss-money {
+    font-size: 26px !important;
+    letter-spacing: -0.6px;
+}
+
+/* BIEU DO DON HANG */
+
+.ss-order-analytics {
+    margin-bottom: 25px;
+    padding: 26px 30px;
+    border-radius: 20px;
+    border: 1px solid #e5e3fa;
+    background: #ffffff;
+
+    box-shadow: 0 8px 24px
+        rgba(99, 102, 241, 0.06);
+}
+
+.ss-chart-list {
+    display: grid;
+    gap: 17px;
+    margin-top: 24px;
+}
+
+.ss-chart-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+    color: #373072;
+    font-size: 13px;
+}
+
+.ss-chart-label strong {
+    color: #5147bb;
+}
+
+.ss-chart-track {
+    width: 100%;
+    height: 11px;
+    overflow: hidden;
+    background: #eeedff;
+    border-radius: 20px;
+}
+
+.ss-chart-fill {
+    height: 100%;
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+.ss-chart-fill.pending {
+    background: #f59e0b;
+}
+
+.ss-chart-fill.confirmed {
+    background: #6366f1;
+}
+
+.ss-chart-fill.shipping {
+    background: #2563eb;
+}
+
+.ss-chart-fill.completed {
+    background: #10b981;
+}
+
+.ss-chart-fill.cancelled {
+    background: #ef4444;
+}
+
+/* CANH BAO TON KHO */
+
+.ss-stock-alert {
+    margin-top: 26px;
+    padding: 18px;
+    border: 1px solid #fde5ac;
+    border-radius: 15px;
+    background: #fffbf1;
+}
+
+.ss-stock-alert h3 {
+    margin: 0 0 12px;
+    color: #895c10;
+    font-size: 15px;
+}
+
+.ss-stock-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    text-decoration: none;
+    border-bottom: 1px solid #f5e8c7;
+}
+
+.ss-stock-row:last-child {
+    border-bottom: 0;
+}
+
+.ss-stock-name {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.ss-stock-name strong {
+    font-size: 12px;
+    color: #4338ca;
+}
+
+.ss-stock-name small {
+    font-size: 11px;
+    color: #8b795b;
+}
+
+.ss-stock-quantity {
+    flex-shrink: 0;
+    padding: 6px 9px;
+    border-radius: 9px;
+    background: #ffedd5;
+    color: #9a3412;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+/* SIDEBAR */
+
+#nav-sidebar .module caption,
+#nav-sidebar .module caption a {
+    color: #fff !important;
+}
+
+#nav-sidebar .module caption a:hover {
+    color: #fff !important;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1200px) {
+    .ss-overview {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .ss-overview {
+        grid-template-columns: 1fr;
+    }
+
+    .ss-order-analytics {
+        padding: 18px;
+    }
+}
+
+/* ============================================
+   SPORTSHOP - FIX BANG QUAN LY DON HANG
+   ============================================ */
+
+/* Cho phep cuon ngang bang khi can */
+#changelist .results {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+/* Giup bang giu du chieu rong */
+#changelist .results table {
+    width: max-content;
+    min-width: 100%;
+    table-layout: auto;
+}
+
+/* Khong de cac cot bi ep qua nho */
+#changelist .results th,
+#changelist .results td {
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+/* Sua nhan trang thai thanh toan */
+#changelist
+.results
+td.field-trang_thai_thanh_toan span {
+    display: inline-block !important;
+    white-space: nowrap !important;
+    line-height: 1.5;
+}
+
+/* Sua nhan trang thai don hang */
+#changelist
+.results
+td.field-trang_thai_don span {
+    display: inline-block !important;
+    white-space: nowrap !important;
+    line-height: 1.5;
+}
+
+/* Tang khoang cach giua cac cot */
+#changelist .results th,
+#changelist .results td {
+    padding: 13px 15px;
+}
+
+/* SPORTSHOP - CHI TIET DON HANG */
+
+.change-form #content-main fieldset.module {
+    background: #ffffff;
+    border: 1px solid #e5e3fa;
+    border-radius: 16px;
+    margin-bottom: 22px;
+    overflow: hidden;
+}
+
+.change-form #content-main fieldset.module h2 {
+    padding: 16px 20px;
+    background: linear-gradient(
+        110deg,
+        #eff6ff,
+        #f3e8ff
+    );
+    color: #4338ca;
+    font-weight: 800;
+}
+
+.change-form #content-main .form-row {
+    padding: 14px 20px;
+    border-bottom: 1px solid #f0edfc;
+}
+
+.change-form #content-main .readonly {
+    color: #252052;
+    font-weight: 600;
+}
+
+.change-form #content-main .inline-group {
+    border-radius: 16px;
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+.change-form #content-main .inline-group h2 {
+    background: #eeedff;
+    color: #4338ca;
+}

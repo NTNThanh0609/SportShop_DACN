@@ -1,0 +1,82 @@
+
+{% extends "admin/base.html" %}
+{% load static i18n %}
+
+{% block title %}
+  {% if title %}{{ title }} | {% endif %}
+  SportShop Admin
+{% endblock %}
+
+{% block extrahead %}
+    {{ block.super }}
+
+    <!-- Favicon SportShop -->
+    <link
+        rel="icon"
+        type="image/svg+xml"
+        href="{% static 'images/favicon.svg' %}?v=4"
+    >
+
+    <meta
+        name="theme-color"
+        content="#4338ca"
+    >
+{% endblock %}
+ 
+{% block extrastyle %}
+  {{ block.super }}
+  <link
+    rel="stylesheet"
+    href="{% static 'css/sportshop-admin.css' %}?v=1"
+  >
+{% endblock %}
+
+{% block branding %}
+<div id="site-name">
+  <a
+    href="{% url 'admin:index' %}"
+    class="ss-brand"
+    aria-label="SportShop - Trang quản trị"
+  >
+    <span class="ss-brand-icon">S</span>
+
+    <span class="ss-brand-words">
+      Sport<span>Shop</span>
+      <small>ADMIN PANEL</small>
+    </span>
+  </a>
+</div>
+{% endblock %}
+
+{% block nav-global %}
+{% if user.is_authenticated %}
+<nav class="ss-admin-links" aria-label="Điều hướng nhanh">
+
+  <a href="{% url 'admin:index' %}">
+    Tổng quan
+  </a>
+
+  {% if perms.catalog.view_product or perms.catalog.change_product %}
+  <a href="{% url 'admin:catalog_product_changelist' %}">
+    Sản phẩm
+  </a>
+  {% endif %}
+
+  {% if perms.orders.view_order or perms.orders.change_order %}
+  <a href="{% url 'admin:orders_order_changelist' %}">
+    Đơn hàng
+  </a>
+  {% endif %}
+
+  <a
+    class="ss-view-site"
+    href="{% url 'catalog:home' %}"
+    target="_blank"
+    rel="noopener"
+  >
+    Xem website ↗
+  </a>
+
+</nav>
+{% endif %}
+{% endblock %}

@@ -2,7 +2,7 @@ from django.contrib import admin, messages
 from django.core.exceptions import ValidationError
 from .models import Order, OrderItem, OrderStatusHistory
 from .services import change_status, mark_payment_received, clear_customer_payment_report
-
+from django.utils.html import format_html
 
 class OrderItemInline(admin.TabularInline):
     model = OrderItem
@@ -99,7 +99,83 @@ class PaymentReportedFilter(admin.SimpleListFilter):
 
 @admin.register(Order)
 class OrderAdmin(admin.ModelAdmin):
-    list_display = ('id', 'user', 'status', 'payment_method', 'payment_status', 'payment_report_flag', 'estimated_delivery_to', 'total', 'created_at')
+    
+    list_display = (
+        "id",
+        "user",
+        "trang_thai_don",
+        "phuong_thuc_thanh_toan",
+        "trang_thai_thanh_toan",
+        "payment_report_flag",
+        "tong_tien_vnd",
+        "created_at",
+    )
+    
+    fieldsets = (
+        (
+            "1. THÔNG TIN KHÁCH HÀNG",
+            {
+                "fields": (
+                    "user",
+                    "recipient_name",
+                    "phone",
+                    "address",
+                    "note",
+                )
+            },
+        ),
+        (
+            "2. TRẠNG THÁI ĐƠN HÀNG",
+            {
+                "fields": (
+                    "status",
+                    "payment_method",
+                    "payment_status",
+                    "payment_reported_at",
+                    "payment_confirmed_at",
+                )
+            },
+        ),
+        (
+            "3. GIÁ TRỊ VÀ GIAO HÀNG",
+            {
+                "fields": (
+                    "total",
+                    "shipping_fee",
+                    "estimated_delivery_from",
+                    "estimated_delivery_to",
+                )
+            },
+        ),
+        (
+            "4. THÔNG TIN HỆ THỐNG",
+            {
+                "classes": ("collapse",),
+                "fields": (
+                    "request_key",
+                    "created_at",
+                    "updated_at",
+                ),
+            },
+        ),
+    )
+
+    @admin.display(
+        description="Phương thức",
+        ordering="payment_method"
+    )
+    def phuong_thuc_thanh_toan(self, obj):
+        labels = {
+            "cod": "COD",
+            "bank": "Chuyển khoản",
+            "momo": "MoMo",
+        }
+
+        return labels.get(
+            obj.payment_method,
+            obj.get_payment_method_display()
+        )
+
     list_filter = ('status', 'payment_method', 'payment_status', PaymentReportedFilter, 'created_at')
     search_fields = ('id', 'user__username', 'recipient_name', 'phone')
     inlines = [
@@ -130,3 +206,95 @@ class OrderAdmin(admin.ModelAdmin):
 
     def has_delete_permission(self, request, obj=None):
         return False
+
+    @admin.display(
+        description="Trạng thái đơn hàng",
+        ordering="status"
+    )
+    def trang_thai_don(self, obj):
+        colors = {
+            "pending": ("#fff3cd", "#946200"),
+            "confirmed": ("#e0e7ff", "#4338ca"),
+            "shipping": ("#dbeafe", "#1d4ed8"),
+            "completed": ("#d1fae5", "#047857"),
+            "cancelled": ("#fee2e2", "#b91c1c"),
+        }
+
+        bg, color = colors.get(
+            obj.status, ("#f1f5f9", "#475569")
+        )
+
+        return format_html(
+            '<span style="background:{};color:{};'
+            'padding:6px 12px;border-radius:20px;'
+            'font-size:12px;font-weight:700;">{}</span>',
+            bg, color, obj.get_status_display()
+        )
+
+    @admin.display(
+        description="Thanh toán",
+        ordering="payment_status"
+    )
+    def trang_thai_thanh_toan(self, obj):
+        colors = {
+            "paid": ("#d1fae5", "#047857"),
+            "unpaid": ("#fee2e2", "#b91c1c"),
+            "pending": ("#fff3cd", "#946200"),
+            "refund_due": ("#ffedd5", "#9a3412"),
+        }
+
+        bg, color = colors.get(
+            obj.payment_status,
+            ("#f1f5f9", "#475569")
+        )
+
+        return format_html(
+            '<span style="background:{};color:{};'
+            'padding:6px 12px;border-radius:20px;'
+            'font-size:12px;font-weight:700;">{}</span>',
+            bg, color, obj.get_payment_status_display()
+        )
+
+    @admin.display(
+        description="Tổng tiền (VNĐ)",
+        ordering="total"
+    )
+    def tong_tien_vnd(self, obj):
+        amount = f"{obj.total:,.0f}".replace(",", ".")
+
+        return format_html(
+            "<strong>{} ₫</strong>",
+            amount
+        )
+
+    def changelist_view(self, request, extra_context=None):
+        extra_context = extra_context or {}
+
+        extra_context["title"] = (
+            "Quản lý đơn hàng SportShop"
+        )
+
+        return super().changelist_view(
+            request,
+            extra_context=extra_context
+        )
+
+    def change_view(
+        self,
+        request,
+        object_id,
+        form_url="",
+        extra_context=None,
+    ):
+        extra_context = extra_context or {}
+
+        extra_context["title"] = (
+            f"Chi tiết đơn hàng #{object_id}"
+        )
+
+        return super().change_view(
+            request,
+            object_id,
+            form_url,
+            extra_context,
+        )

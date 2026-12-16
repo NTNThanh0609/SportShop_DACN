@@ -1,0 +1,408 @@
+
+{% extends "admin/base_site.html" %}
+{% load i18n sportshop_admin %}
+
+{% block content %}
+
+{% sportshop_dashboard_stats as stats %}
+
+<div class="ss-dashboard">
+
+  <!-- PHAN CHAO MUNG -->
+  <section class="ss-welcome">
+
+    <div class="ss-welcome-text">
+      <span class="ss-eyebrow">
+        TRUNG TÂM QUẢN TRỊ SPORTSHOP
+      </span>
+
+      <h1>
+        Chào mừng trở lại,
+        {{ request.user.get_username }}!
+      </h1>
+
+      <p>
+        Quản lý hoạt động cửa hàng,
+        sản phẩm và đơn hàng tại một nơi.
+      </p>
+    </div>
+
+    <div class="ss-welcome-action">
+      <a
+        href="{% url 'catalog:home' %}"
+        target="_blank"
+        rel="noopener"
+      >
+        Xem cửa hàng ↗
+      </a>
+    </div>
+
+  </section>
+
+  <!-- CAC THE THONG KE -->
+  <section class="ss-overview">
+
+    {% if stats.can_products %}
+    <a
+      class="ss-stat-card"
+      href="{% url 'admin:catalog_product_changelist' %}"
+    >
+      <span class="ss-stat-icon ss-stat-blue">▣</span>
+      <span class="ss-stat-label">Sản phẩm</span>
+      <strong class="ss-stat-number">
+        {{ stats.products }}
+      </strong>
+      <span class="ss-stat-hint">
+        Xem danh sách sản phẩm →
+      </span>
+    </a>
+    {% endif %}
+
+    {% if stats.can_orders %}
+    <a
+      class="ss-stat-card"
+      href="{% url 'admin:orders_order_changelist' %}"
+    >
+      <span class="ss-stat-icon ss-stat-purple">▤</span>
+      <span class="ss-stat-label">Tổng đơn hàng</span>
+      <strong class="ss-stat-number">
+        {{ stats.orders }}
+      </strong>
+      <span class="ss-stat-hint">
+        Xem tất cả đơn hàng →
+      </span>
+    </a>
+
+    <a
+      class="ss-stat-card"
+      href="{% url 'admin:orders_order_changelist' %}?status__exact=pending"
+    >
+      <span class="ss-stat-icon ss-stat-amber">◷</span>
+      <span class="ss-stat-label">Chờ xác nhận</span>
+      <strong class="ss-stat-number">
+        {{ stats.pending }}
+      </strong>
+      <span class="ss-stat-hint">
+        Kiểm tra đơn đang chờ →
+      </span>
+    </a>
+    {% endif %}
+
+    {% if stats.can_users %}
+    <a
+      class="ss-stat-card"
+      href="{% url 'admin:auth_user_changelist' %}"
+    >
+      <span class="ss-stat-icon ss-stat-green">♙</span>
+      <span class="ss-stat-label">Khách hàng</span>
+      <strong class="ss-stat-number">
+        {{ stats.customers }}
+      </strong>
+      <span class="ss-stat-hint">
+        Xem tài khoản khách hàng →
+      </span>
+    </a>
+    {% endif %}
+
+<!-- GIA TRI DON HOAN TAT -->
+{% if stats.can_orders %}
+<div class="ss-stat-card">
+
+    <span class="ss-stat-icon ss-stat-green">
+        ₫
+    </span>
+
+    <span class="ss-stat-label">
+        Giá trị đơn hoàn tất
+    </span>
+
+    <strong class="ss-stat-number ss-money">
+        {{ stats.completed_amount|sportshop_vnd }}
+    </strong>
+
+    <span class="ss-stat-hint">
+        Tổng giá trị các đơn đã hoàn tất
+    </span>
+
+</div>
+{% endif %}
+
+
+<!-- CANH BAO TON KHO -->
+{% if stats.can_stock %}
+<a
+    class="ss-stat-card"
+    href="{% url 'admin:catalog_productvariant_changelist' %}?stock__lte=5"
+>
+
+    <span class="ss-stat-icon ss-stat-amber">
+        !
+    </span>
+
+    <span class="ss-stat-label">
+        SKU tồn kho thấp
+    </span>
+
+    <strong class="ss-stat-number">
+        {{ stats.low_stock_count }}
+    </strong>
+
+    <span class="ss-stat-hint">
+        Xem các biến thể còn tối đa 5 sản phẩm
+    </span>
+
+</a>
+{% endif %}
+
+  </section>
+
+{% if stats.can_orders %}
+
+<section class="ss-order-analytics">
+
+    <div class="ss-section-heading">
+        <h2>Phân bổ trạng thái đơn hàng</h2>
+
+        <p>
+            Tổng quan tình hình xử lý đơn hàng
+            trong hệ thống.
+        </p>
+    </div>
+
+    <div class="ss-chart-list">
+
+        {% for item in stats.status_bars %}
+
+        <div class="ss-chart-item">
+
+            <div class="ss-chart-label">
+                <span>{{ item.label }}</span>
+                <strong>
+                    {{ item.count }} đơn
+                    ({{ item.percent }}%)
+                </strong>
+            </div>
+
+            <div class="ss-chart-track">
+
+                <div
+                    class="ss-chart-fill {{ item.css_class }}"
+                    style="width: {{ item.percent }}%"
+                ></div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endif %}
+
+  <!-- NOI DUNG CHINH -->
+  <div class="ss-content-grid">
+
+    <!-- QUAN LY CUA HANG -->
+    <section class="ss-section ss-manage">
+
+      <div class="ss-section-heading">
+        <h2>Quản lý cửa hàng</h2>
+        <p>
+          Truy cập nhanh các chức năng
+          được phân quyền.
+        </p>
+      </div>
+
+      {% if app_list %}
+      <div class="ss-app-grid">
+
+        {% for app in app_list %}
+        <div class="ss-app-card">
+
+          <div class="ss-app-heading">
+            <span class="ss-app-symbol">
+              {% if app.app_label == 'catalog' %}
+                ◈
+              {% elif app.app_label == 'orders' %}
+                ▤
+              {% elif app.app_label == 'auth' %}
+                ♙
+              {% elif app.app_label == 'reviews' %}
+                ★
+              {% else %}
+                ▣
+              {% endif %}
+            </span>
+
+            <h3>{{ app.name }}</h3>
+          </div>
+
+          <div class="ss-app-items">
+
+            {% for model in app.models %}
+            <div class="ss-app-row">
+
+              {% if model.admin_url %}
+                <a href="{{ model.admin_url }}">
+                  {{ model.name }}
+                  <span>→</span>
+                </a>
+              {% else %}
+                <span>{{ model.name }}</span>
+              {% endif %}
+
+              {% if model.add_url %}
+                <a
+                  class="ss-add-link"
+                  href="{{ model.add_url }}"
+                >
+                  + Thêm
+                </a>
+              {% endif %}
+
+            </div>
+            {% endfor %}
+
+          </div>
+
+        </div>
+        {% endfor %}
+
+      </div>
+      {% else %}
+      <p class="ss-empty">
+        Tài khoản chưa được cấp quyền
+        quản lý dữ liệu.
+      </p>
+      {% endif %}
+
+    </section>
+
+    <!-- DON HANG GAN DAY -->
+    <aside class="ss-section ss-right-panel">
+
+      <div class="ss-section-heading">
+        <h2>Đơn hàng gần đây</h2>
+        <p>
+          Dữ liệu cập nhật trực tiếp
+          từ hệ thống.
+        </p>
+      </div>
+
+      {% if stats.can_orders %}
+
+        {% for order in stats.recent_orders %}
+
+        <a
+          class="ss-recent-order"
+          href="{% url 'admin:orders_order_change' order.pk %}"
+        >
+
+          <span class="ss-order-circle">
+            #{{ order.pk }}
+          </span>
+
+          <span class="ss-order-details">
+            <strong>
+              {{ order.recipient_name|truncatechars:24 }}
+            </strong>
+
+            <small>
+              {{ order.created_at|date:'d/m/Y H:i' }}
+            </small>
+          </span>
+
+          <span class="ss-order-badge
+            {% if order.status == 'completed' %}is-done
+            {% elif order.status == 'cancelled' %}is-cancel
+            {% elif order.status == 'pending' %}is-pending
+            {% endif %}">
+            {{ order.get_status_display }}
+          </span>
+
+        </a>
+
+        {% empty %}
+          <p class="ss-empty">
+            Chưa có đơn hàng nào.
+          </p>
+        {% endfor %}
+
+        <a
+          class="ss-all-link"
+          href="{% url 'admin:orders_order_changelist' %}"
+        >
+          Xem toàn bộ đơn hàng →
+        </a>
+
+      {% else %}
+
+      <p class="ss-empty">
+        Bạn chưa có quyền xem đơn hàng.
+      </p>
+
+      {% endif %}
+
+{% if stats.can_stock %}
+
+<div class="ss-stock-alert">
+
+    <h3>
+        <span>⚠</span>
+        SKU cần chú ý
+    </h3>
+
+    {% for variant in stats.low_stock_items %}
+
+    <a
+        class="ss-stock-row"
+        href="{% url 'admin:catalog_productvariant_change' variant.pk %}"
+    >
+
+        <span class="ss-stock-name">
+            <strong>
+                {{ variant.product.name|truncatechars:30 }}
+            </strong>
+
+            <small>
+                SKU: {{ variant.sku }}
+            </small>
+        </span>
+
+        <span class="ss-stock-quantity">
+            Còn {{ variant.stock }}
+        </span>
+
+    </a>
+
+    {% empty %}
+
+    <p class="ss-empty">
+        Không có SKU nào dưới ngưỡng cảnh báo.
+    </p>
+
+    {% endfor %}
+
+</div>
+
+{% endif %}
+
+      <div class="ss-tips">
+        <strong>Gợi ý quản lý</strong>
+        <p>
+          Kiểm tra tồn kho SKU và các đơn chờ
+          xác nhận thường xuyên để xử lý
+          đơn hàng kịp thời.
+        </p>
+      </div>
+
+    </aside>
+
+  </div>
+
+</div>
+
+{% endblock %}

@@ -11,5 +11,6 @@ urlpatterns = [
     path("wishlist/", include("wishlist.urls")),
     path("reviews/", include("reviews.urls")),
 ]
-admin.site.site_header = 'SportShop - Quan tri cua hang'
-admin.site.site_title = 'SportShop Admin'
+admin.site.site_header = "SportShop - Quản trị cửa hàng"
+admin.site.site_title = "SportShop Admin"
+admin.site.index_title = "Tổng quan hoạt động cửa hàng"
