@@ -154,79 +154,110 @@ def product_detail(request, slug):
                     default=None,
                 )
 
+
+    # ==========================================
+    # SPORTSHOP - CHON MAU SAN PHAM V2
+    # ==========================================
+
+    # Xac dinh thu muc chua anh san pham
+    # Uu tien lay tu image_url trong database
+
+    image_folder = product.slug
+
+    image_url = (product.image_url or "").split("?", 1)[0]
+
+    static_prefix = "/static/images/products/"
+
+    if image_url.startswith(static_prefix):
+        relative_path = image_url[len(static_prefix):]
+        parts = relative_path.split("/")
+
+        if len(parts) >= 2 and parts[0]:
+            image_folder = parts[0]
+
     image_by_color = {}
 
-    # Tim anh theo slug san pham va ten mau
     for variant in variants:
-        color = variant.option.strip()
 
-        if not color or color in image_by_color:
+        # Lay ten mau tu du lieu SKU
+        color = variant.option.strip() or "Chưa gán màu"
+
+        # Moi mau chi can tao mot lua chon
+        if color in image_by_color:
             continue
 
-        color_file = slugify(
-            color.replace('đ', 'd').replace('Đ', 'D')
-        )
+        image = ""
 
-        image_by_color[color] = ''
+        # Tim anh rieng cua mau neu co
+        if variant.option.strip():
 
-        for extension in ('webp', 'jpg', 'jpeg', 'png'):
-            path = (
-                f'images/products/{product.slug}/'
-                f'{color_file}.{extension}'
+            color_file = slugify(
+                color.replace("đ", "d").replace("Đ", "D")
             )
 
-            if finders.find(path):
-                image_by_color[color] = static(path)
-                break
+            for extension in (
+                "webp", "jpg", "jpeg", "png"
+            ):
+
+                
+                path = (
+                    f"images/products/{image_folder}/"
+                    f"{color_file}.{extension}"
+                )
 
 
-    # Du phong cho san pham chi co mot mau.
-    # Neu Vercel khong tim thay anh qua staticfiles,
-    # su dung anh chinh cua san pham.
-    if (
-        len(image_by_color) == 1
-        and not any(image_by_color.values())
-        and product.image_url
-    ):
-        only_color = next(iter(image_by_color))
-        image_by_color[only_color] = product.image_url
+                if finders.find(path):
+                    image = static(path)
+                    break
 
+        image_by_color[color] = image
+
+    # Danh sach mau, khong bat buoc co anh
     color_options = [
-        {'name': color, 'image': image}
+        {
+            "name": color,
+            "image": image,
+        }
         for color, image in image_by_color.items()
     ]
 
-    # Neu chua gan mau cho tat ca SKU,
-    # giu giao dien chon SKU cu.
+    # Hien bang mau neu co it nhat mot SKU
+    # da duoc gan thong tin mau.
     use_color_picker = (
         bool(variants)
-        and all(v.option.strip() for v in variants)
-        and any(c['image'] for c in color_options)
+        and any(
+            variant.option.strip()
+            for variant in variants
+        )
     )
 
+    # Du lieu SKU cho JavaScript
     variants_data = [
         {
-            'id': v.pk,
-            'color': v.option.strip(),
-            'size': v.size,
-            'surface': v.surface,
-            'sku': v.sku,
-            'price': int(v.price),
-            'stock': v.stock,
+            "id": variant.pk,
+            "color": (
+                variant.option.strip()
+                or "Chưa gán màu"
+            ),
+            "size": variant.size,
+            "surface": variant.surface,
+            "sku": variant.sku,
+            "price": int(variant.price),
+            "stock": variant.stock,
         }
-        for v in variants
+        for variant in variants
     ]
 
+    # Anh hien thi ban dau
     main_image = next(
         (
-            c['image']
-            for c in color_options
-            if c['image']
+            color["image"]
+            for color in color_options
+            if color["image"]
         ),
         product.image_url,
     )
 
-    
     context = {
         "product": product,
         "color_options": color_options,

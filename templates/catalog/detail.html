@@ -24,14 +24,24 @@
     <div class="detail-visual product-gallery">
 
         <div class="gallery-stage">
-            <img
-                id="gallery-main-image"
-                src="{{ main_image }}"
-                alt="{{ product.name }}"
-            >
-            <span id="gallery-fallback" hidden>
-                {{ product.emoji }}
-            </span>
+          
+<img
+    id="gallery-main-image"
+    {% if main_image %}
+        src="{{ main_image }}"
+    {% else %}
+        hidden
+    {% endif %}
+    alt="{{ product.name }}"
+>
+
+<span
+    id="gallery-fallback"
+    {% if main_image %}hidden{% endif %}
+>
+    {{ product.emoji }}
+</span>
+
         </div>
 
         <div class="gallery-thumbs">
@@ -251,12 +261,15 @@
         <!-- GIAO DIEN CHON MAU -->
         {% if use_color_picker %}
 
-        <form
-            method="post"
-            action="{% url 'cart:add' %}"
-            class="panel form-panel"
-            id="color-buy-form"
-        >
+        
+ <form
+    method="post"
+    action="{% url 'cart:add' %}"
+    class="panel form-panel"
+    id="color-buy-form"
+    data-fallback-image="{{ product.image_url }}"
+>
+ 
             {% csrf_token %}
 
             {{ variants_data|json_script:"product-variant-data" }}
@@ -306,6 +319,18 @@
                 {% endfor %}
 
             </div>
+
+<p
+    id="color-image-notice"
+    class="muted small"
+    hidden
+>
+    Màu này chưa có ảnh riêng.
+    Ảnh đang hiển thị (nếu có) là ảnh
+    minh họa chung của sản phẩm.
+    Vui lòng dựa vào tên màu khi chọn mua.
+</p>
+
 
             <label>Kích cỡ / loại sân</label>
 
